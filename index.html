@@ -9001,6 +9001,7 @@ function initMediaPreviews() {
         const previewTarget = node.classList.contains('gallery-item') ? node.querySelector('.gallery-thumb') : node;
         if (!previewTarget) return;
         const probe = new Image();
+        probe.decoding = 'async';
         probe.onload = function () {
             previewTarget.style.backgroundImage = 'url("' + imageSrc + '")';
             if (previewTarget.closest && previewTarget.closest('.home-rail')) {
