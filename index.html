@@ -7735,6 +7735,16 @@ html body #faq .lg-hero-title {
     --lgx-tint2: rgba(35, 31, 55, 0.94);
   }
 }
+
+/* ===== พื้นหลังเต็มจอ: หน้าที่เนื้อหาสั้น (สั่งซื้อ/ติดต่อเรา) ไม่ให้มีแถบขาวด้านล่าง ===== */
+html body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+html:has(body.dark-theme) {
+  background-color: #171526;
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
