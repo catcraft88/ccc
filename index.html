@@ -7665,14 +7665,14 @@ html body .ccat-peek.is-ready .ccat-paws { animation: ccatPaws 0.75s 0.4s backwa
 /* ===== v82: รีวิวข้อความจากลูกค้า (Shopee) หน้าแรก + หน้าแทททู ===== */
 html body .ccc-tr {
   --rail-bleed: 18px;
-  --tr-card: min(76%, 270px);
+  --tr-card: min(72%, 250px);
   min-width: 0;
   margin-top: 18px;
 }
 html body .ccc-tr[hidden] { display: none; }
 html body .ccc-tr--page { margin-top: 4px; }
 @media (min-width: 768px) {
-  html body .ccc-tr { --rail-bleed: 20px; --tr-card: 250px; }
+  html body .ccc-tr { --rail-bleed: 20px; --tr-card: 236px; }
 }
 html body .ccc-tr-head {
   display: flex;
@@ -7721,8 +7721,6 @@ html body .ccc-tr-rail {
   overflow-y: hidden;
   margin-inline: calc(-1 * var(--rail-bleed));
   padding: 6px var(--rail-bleed) 18px;
-  scroll-padding-inline: var(--rail-bleed);
-  scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -7739,13 +7737,11 @@ html body .ccc-tr-card {
   box-sizing: border-box;
   padding: 12px 13px;
   border-radius: 18px;
-  scroll-snap-align: start;
-  background: var(--lg-fill-card);
-  -webkit-backdrop-filter: var(--lg-blur-soft);
-  backdrop-filter: var(--lg-blur-soft);
+  background: var(--tr-fill, rgba(255, 255, 255, 0.72));
   border: 1px solid var(--lg-edge);
   box-shadow: var(--lg-spec), 0 4px 12px rgba(70, 50, 140, 0.1);
 }
+body.dark-theme .ccc-tr-card { --tr-fill: rgba(48, 41, 76, 0.72); }
 body.dark-theme .ccc-tr-card { box-shadow: var(--lg-spec), 0 4px 12px rgba(0, 0, 0, 0.3); }
 html body .ccc-tr-who {
   display: flex;
@@ -7849,20 +7845,6 @@ html body .ccc-tr-more {
   cursor: pointer;
 }
 html body .ccc-tr-more[hidden] { display: none; }
-html body .ccc-tr-prod {
-  margin-top: auto;
-  align-self: flex-start;
-  max-width: 100%;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: var(--fs-xs);
-  color: var(--lg-accent-text);
-  background: rgba(167, 148, 230, 0.14);
-  border: 1px solid rgba(167, 148, 230, 0.22);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 html body .ccc-tr-nav {
   display: none;
 }
@@ -8230,7 +8212,7 @@ try {
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
       <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
-      <a class="ccc-tr-all" href="https://shopee.co.th/buyer/66064118/rating?shop_id=66062662" target="_blank" rel="noopener noreferrer">ดูทั้งหมดบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail" tabindex="0" role="region" aria-label="รีวิวจากลูกค้า ปัดซ้ายขวาเพื่ออ่านรีวิวถัดไป"></div>
@@ -8280,7 +8262,7 @@ try {
     <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
       <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
-      <a class="ccc-tr-all" href="https://shopee.co.th/buyer/66064118/rating?shop_id=66062662" target="_blank" rel="noopener noreferrer">ดูทั้งหมดบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail" tabindex="0" role="region" aria-label="รีวิวจากลูกค้า ปัดซ้ายขวาเพื่ออ่านรีวิวถัดไป"></div>
@@ -14222,7 +14204,6 @@ cccWithData(function (D) {
             more.setAttribute('aria-expanded', String(open));
         });
         a.appendChild(more);
-        if (r.product) a.appendChild(el('span', 'ccc-tr-prod', r.product));
         return a;
     }
     function markOverflow(rail) {
