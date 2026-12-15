@@ -7518,6 +7518,92 @@ html body .pcx-page .pcx-bar.open { border-radius: 28px !important; padding-left
   html body .pcx-page .pcx-bar { padding: 10px 10px 10px 26px !important; }
   html body .pcx-page .pcx-bar.open { padding-left: 22px !important; border-radius: 30px !important; }
 }
+/* v79: ช่อง "วางที่อยู่" (ขั้นที่ 4) */
+html body .addr-paste {
+  margin: 4px 0 18px;
+  padding: 14px 14px 12px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(240, 234, 255, 0.42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(167, 148, 230, 0.28), 0 8px 22px rgba(80, 60, 160, 0.08);
+}
+html body.dark-theme .addr-paste {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(167, 148, 230, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(205, 191, 255, 0.16);
+}
+html body .addr-paste-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: "Mitr", sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--lgx-deep, #6f5fb8);
+}
+html body.dark-theme .addr-paste-title { color: #cdbfff; }
+html body .addr-paste-ic {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(160deg, #b29df0, #8a6fdc);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 10px rgba(128, 98, 214, 0.3);
+}
+html body .addr-paste-ic svg { width: 18px; height: 18px; display: block; }
+html body .addr-paste-hint {
+  margin: 6px 0 10px;
+  font-size: var(--fs-sm, 0.875rem);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+html body .addr-paste-field { margin: 0; }
+html body .addr-paste-field textarea {
+  min-height: 96px;
+  line-height: 1.55;
+}
+html body .addr-paste-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+html body .addr-paste-btn {
+  flex: none;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #fff;
+  font-family: "Mitr", sans-serif;
+  font-weight: 500;
+  font-size: 0.98rem;
+  text-shadow: 0 1px 2px rgba(70, 45, 150, 0.3);
+  background:
+    radial-gradient(120% 90% at 25% -20%, rgba(255, 255, 255, 0.45), transparent 55%),
+    linear-gradient(160deg, rgba(168, 144, 238, 0.86), rgba(128, 98, 214, 0.84));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -8px 16px -10px rgba(70, 40, 160, 0.35), 0 6px 16px rgba(128, 98, 214, 0.28);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+html body .addr-paste-btn:active { transform: scale(0.96); }
+html body .addr-paste-btn:disabled { opacity: 0.7; }
+html body .addr-paste-msg {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-sm, 0.875rem);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+html body .addr-paste-msg.ok { color: #3d9a6a; }
+html body .addr-paste-msg.warn { color: #c4708a; }
+html body.dark-theme .addr-paste-msg.ok { color: #7fd6a6; }
+html body.dark-theme .addr-paste-msg.warn { color: #ffb3c2; }
+@keyframes addrFilled { 0% { box-shadow: 0 0 0 0 rgba(128, 98, 214, 0.45); } 100% { box-shadow: 0 0 0 10px rgba(128, 98, 214, 0); } }
+html body .order-field .addr-filled { animation: addrFilled 0.9s ease-out; }
+@media (prefers-reduced-motion: reduce) { html body .order-field .addr-filled { animation: none; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
@@ -8286,6 +8372,15 @@ try {
       <div class="order-builder-box delivery-info-box" style="margin-top: var(--gap-section);">
         <h2>ข้อมูลสำหรับจัดส่ง</h2>
         <p class="ship-privacy-note">ข้อมูลนี้ใช้เพื่อจัดส่งสินค้าเท่านั้น และบันทึกไว้ในเครื่องนี้เพื่อให้ไม่ต้องกรอกใหม่</p>
+        <div class="addr-paste">
+          <label class="addr-paste-title" for="addrPasteInput"><span class="addr-paste-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></svg></span>วางที่อยู่</label>
+          <p class="addr-paste-hint">วางชื่อ เบอร์โทร และที่อยู่ทั้งหมดในช่องนี้ ระบบจะแยกลงช่องด้านล่างให้</p>
+          <div class="order-field addr-paste-field"><textarea id="addrPasteInput" rows="3" placeholder="เช่น สมชาย ใจดี 081-234-5678&#10;99/9 ม.3 ต.ลาดยาว อ.จตุจักร กทม. 10900"></textarea></div>
+          <div class="addr-paste-row">
+            <button type="button" class="addr-paste-btn" id="addrPasteBtn">แยกลงช่อง</button>
+            <p class="addr-paste-msg" id="addrPasteMsg" aria-live="polite"></p>
+          </div>
+        </div>
         <div class="order-form-grid">
           <div class="order-field">
             <label for="receiverNameInput">ชื่อผู้รับ</label>
@@ -11441,7 +11536,12 @@ cccWithData(function (D) {
         if (!response.ok) throw new Error('address-data-response');
         return response.json();
     }
-    async function tryUpgradeThaiAddressDataFromCDN() {
+    let thaiAddressUpgradePromise = null;
+    function tryUpgradeThaiAddressDataFromCDN() {
+        if (!thaiAddressUpgradePromise) thaiAddressUpgradePromise = upgradeThaiAddressData();
+        return thaiAddressUpgradePromise;
+    }
+    async function upgradeThaiAddressData() {
         if (!window.fetch) return;
         try {
             const rows = await fetchJson('address.json');
@@ -11456,6 +11556,11 @@ cccWithData(function (D) {
             if (mapped.length > thaiAddressList.length) {
                 thaiAddressList = mapped;
                 thaiAddressLoaded = true;
+                // ถ้าลูกค้ากำลังพิมพ์อยู่ระหว่างโหลด ให้แสดงรายการแนะนำจากข้อมูลชุดเต็มทันที
+                const active = document.activeElement;
+                if (active && active.closest && active.closest('.address-autocomplete-field') && active.value) {
+                    renderAddressSuggestions(active);
+                }
             }
         } catch (error) {}
         setAddressStatus('เลือกจากรายการแนะนำ หรือพิมพ์เองได้ทุกช่อง', 'ready');
@@ -11467,7 +11572,6 @@ cccWithData(function (D) {
         thaiAddressLoaded = thaiAddressList.length > 0;
         thaiAddressLoading = false;
         setAddressStatus('เลือกจากรายการแนะนำ หรือพิมพ์เองได้ทุกช่อง', 'ready');
-        tryUpgradeThaiAddressDataFromCDN();
     }
     function clearAddressSuggestions() {
         const { suggestions: suggestions } = getAddressInputs();
@@ -11554,8 +11658,261 @@ cccWithData(function (D) {
         suggestions._matches = matches;
         suggestions.classList.add('open');
     }
+    // ===== วางที่อยู่ทั้งก้อน → แยกชื่อ / เบอร์ / ที่อยู่ / ตำบล / อำเภอ / จังหวัด / รหัสไปรษณีย์ =====
+    function cccParseThaiAddress(rawText, rows) {
+        const result = { name: '', phone: '', address: '', subdistrict: '', district: '', province: '', postcode: '', ambiguous: false };
+        let text = String(rawText || '')
+            .replace(/[๐-๙]/g, (d) => String('๐๑๒๓๔๕๖๗๘๙'.indexOf(d)))
+            .replace(/\r/g, '')
+            .replace(/[​ \t]/g, ' ');
+        const compact = (v) => String(v || '').replace(/\s/g, '');
+
+        // 1) เบอร์โทร: 0812345678 / 081-234-5678 / 081 234 5678 / (081)2345678 / +66 81 234 5678 / 6681...
+        const phoneRe = /(?<!\d)(?:\+?\s?66[\s\-.]*\(?0?\)?|\(?0)(?:[\s\-.)]*\d){8,9}(?!\d)/g;
+        let m;
+        while ((m = phoneRe.exec(text))) {
+            let digits = m[0].replace(/\D/g, '');
+            if (digits.startsWith('66')) digits = '0' + digits.slice(2).replace(/^0/, '');
+            const mobile = /^0[689]\d{8}$/.test(digits);
+            const land = /^0[2-7]\d{7}$/.test(digits);
+            if (!mobile && !land) continue;
+            result.phone = mobile
+                ? digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6)
+                : digits.slice(0, 2) + '-' + digits.slice(2, 5) + '-' + digits.slice(5);
+            text = text.slice(0, m.index) + '\n' + text.slice(m.index + m[0].length);
+            break;
+        }
+        text = text.replace(/(?:เบอร์โทรศัพท์|เบอร์โทร|โทรศัพท์|เบอร์|โทร\.?|tel\.?|mobile|phone)\s*[:：]?\s*(?=\s|$|,)/gi, ' ');
+
+        // 2) รหัสไปรษณีย์: ตัวเลข 5 หลักที่มีอยู่จริง (เอาตัวสุดท้าย)
+        const knownPost = new Set(rows.map((r) => r.postcode));
+        const posts = [...text.matchAll(/(?<!\d)(\d{5})(?!\d)/g)].filter((x) => knownPost.has(x[1]));
+        if (posts.length) {
+            const p = posts[posts.length - 1];
+            result.postcode = p[1];
+            text = text.slice(0, p.index) + '\n' + text.slice(p.index + 5);
+        }
+
+        // 3) ตำบล / อำเภอ / จังหวัด: เทียบกับรายชื่อจริงทั้งประเทศ
+        let flat = compact(text)
+            .replace(/(^|[^ก-๙])([ตอจ])\.?(?=[ก-๙])/g, (all, b, c) => b + c + '.')
+            .replace(/กทม|กรุงเทพฯ|กรุงเทพมหานคร|กรุงเทพ|bangkok|bkk/gi, 'กรุงเทพมหานคร');
+        const tagged = (prefixes, name) => prefixes.some((p) => flat.includes(p + name));
+        const SUB_P = ['ตำบล', 'ต.', 'แขวง'];
+        const DIS_P = ['อำเภอ', 'อ.', 'เขต'];
+        const PRO_P = ['จังหวัด', 'จ.'];
+        const pool = result.postcode ? rows.filter((r) => r.postcode === result.postcode) : rows;
+        let best = [];
+        let bestScore = 0;
+        pool.forEach((r) => {
+            const sub = compact(r.subdistrict);
+            const dis = compact(r.district);
+            const pro = compact(r.province);
+            // "อ.เมือง" + จังหวัด = อำเภอเมือง{จังหวัด}
+            const disShort = dis.startsWith('เมือง') ? 'เมือง' : '';
+            const proHit = flat.includes(pro);
+            let disHit = flat.includes(dis) || (disShort && proHit && DIS_P.some((p) => flat.includes(p + disShort)));
+            // ตำบลชื่อเดียวกับอำเภอ (เช่น จตุจักร/จตุจักร): ต้องมี ต./แขวง นำหน้า หรือเขียนชื่อซ้ำสองครั้ง
+            const plainSub = sub.length >= 3 && flat.includes(sub) && (sub !== dis || flat.split(sub).length > 2);
+            const subHit = tagged(SUB_P, sub) || plainSub;
+            let score = 0;
+            if (subHit) score += tagged(SUB_P, sub) ? 5 : 4;
+            if (disHit) score += tagged(DIS_P, dis) ? 4 : 3;
+            if (proHit) score += 2;
+            if (result.postcode) score += 3;
+            // ต้องเจอตำบล + อย่างน้อยอีกหนึ่งอย่าง จึงนับว่าแน่ใจ
+            if (!subHit || score < 7) return;
+            if (score > bestScore) {
+                bestScore = score;
+                best = [r];
+            } else if (score === bestScore) best.push(r);
+        });
+        let place = null;
+        if (best.length === 1) place = best[0];
+        else if (best.length > 1) {
+            result.ambiguous = true;
+            const same = (k) => best.every((r) => r[k] === best[0][k]);
+            if (same('province')) result.province = best[0].province;
+            if (same('district')) result.district = best[0].district;
+            if (same('postcode') && !result.postcode) result.postcode = best[0].postcode;
+        } else if (result.postcode && pool.length) {
+            // เจอแค่รหัสไปรษณีย์: เติมจังหวัด / อำเภอ ถ้าทุกตำบลในรหัสนี้อยู่ที่เดียวกัน
+            const same = (k) => pool.every((r) => r[k] === pool[0][k]);
+            if (same('province')) result.province = pool[0].province;
+            if (same('district')) result.district = pool[0].district;
+            result.ambiguous = pool.length > 1;
+            if (pool.length === 1) place = pool[0];
+        } else {
+            // ไม่มีรหัสไปรษณีย์และหาตำบลไม่เจอ: ลองหาจังหวัด / อำเภอ อย่างเดียว
+            const provs = [...new Set(rows.map((r) => r.province))].filter((p) => flat.includes(compact(p)));
+            if (provs.length === 1) {
+                result.province = provs[0];
+                const dists = [...new Set(rows.filter((r) => r.province === provs[0]).map((r) => r.district))].filter(
+                    (d) => flat.includes(compact(d)),
+                );
+                if (dists.length === 1) result.district = dists[0];
+            }
+        }
+        if (!place) {
+            // ยังระบุไม่ได้ แต่เขียน ต./แขวง หรือ อ./เขต ไว้ชัด: ใส่ชื่อไว้ในช่องให้ลูกค้าเลือกจากรายการแนะนำ
+            const pick = (re, key) => {
+                if (result[key]) return;
+                const mm = text.match(re);
+                if (mm && rows.some((r) => r[key] === mm[1])) {
+                    result[key] = mm[1];
+                    result.ambiguous = true;
+                }
+            };
+            pick(/(?:ตำบล|แขวง|ต\.)\s*([ก-๙]+)/, 'subdistrict');
+            pick(/(?:อำเภอ|เขต|อ\.)\s*([ก-๙]+)/, 'district');
+        }
+        if (place) {
+            result.subdistrict = place.subdistrict;
+            result.district = place.district;
+            result.province = place.province;
+            result.postcode = place.postcode;
+        }
+
+        // ตัดส่วนตำบล / อำเภอ / จังหวัด ออกจากข้อความ (ทั้งแบบมีและไม่มีคำนำหน้า)
+        const esc = (v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const loose = (v) => esc(v).split('').join('\\s*');
+        const cut = (name, prefixes, plainToo) => {
+            if (!name) return;
+            const pre = prefixes.map((p) => (p.length === 1 ? esc(p) + '\\s*\\.?' : esc(p))).join('|');
+            const re = new RegExp('(?:' + pre + ')\\s*\\.?\\s*' + loose(name), 'g');
+            const before = text;
+            text = text.replace(re, '\n');
+            if (plainToo && text === before) {
+                const idx = text.lastIndexOf(name);
+                if (idx >= 0) text = text.slice(0, idx) + '\n' + text.slice(idx + name.length);
+            }
+        };
+        cut(result.subdistrict, ['ตำบล', 'แขวง', 'ต'], true);
+        cut(result.district, ['อำเภอ', 'เขต', 'อ'], true);
+        if (result.district.startsWith('เมือง')) cut('เมือง', ['อำเภอ', 'อ'], false);
+        cut(result.province, ['จังหวัด', 'จ'], true);
+        if (result.province === 'กรุงเทพมหานคร') text = text.replace(/กทม\.?|กรุงเทพฯ|กรุงเทพ(?!มหานคร)|bangkok|bkk/gi, '\n');
+        text = text.replace(/(?:^|\s)(?:อ\.?\s*)?เมือง(?=\s|,|$)/g, (s) => (result.district.startsWith('เมือง') ? ' ' : s));
+
+        // 4) ชื่อผู้รับ / ที่อยู่: บรรทัดที่ไม่มีตัวเลขและไม่ใช่คำที่อยู่ = ชื่อ
+        text = text
+            .replace(/(?:ชื่อผู้รับ|ชื่อ-สกุล|ชื่อ - สกุล|ชื่อ-นามสกุล|ชื่อ|ผู้รับ|ที่อยู่จัดส่ง|ที่อยู่|ส่งที่|จัดส่ง|address|name)\s*[:：]/gi, '\n')
+            .replace(/(^|\n|\s)(?:ชื่อผู้รับ|ชื่อ|ผู้รับ|ที่อยู่จัดส่ง|ที่อยู่|ส่งที่)(?=\s)/g, '$1\n');
+        const ADDR_WORD = /หมู่|ม\.|ซ\.|ซอย|ถ\.|ถนน|หมู่บ้าน|มบ\.|คอนโด|อาคาร|ห้อง|ชั้น|ตึก|เลขที่|บ้านเลข|ตรอก|แยก|ตำบล|อำเภอ|แขวง|เขต|จังหวัด|ต\.|อ\.|จ\./;
+        const lines = text
+            .split(/\n|,|，/)
+            .map((l) => l.replace(/\s+/g, ' ').trim())
+            .filter((l) => l && !/^[\s\-–:/.]+$/.test(l));
+        const rest = [];
+        lines.forEach((l) => {
+            if (!result.name && !/\d/.test(l) && !ADDR_WORD.test(l) && l.length <= 60) {
+                result.name = l;
+                return;
+            }
+            if (!result.name) {
+                // ชื่อขึ้นต้นบรรทัดเดียวกับที่อยู่: "สมชาย ใจดี 99/9 ม.3 ..."
+                const mm = l.match(/^([^\d]+?)\s+(?=\d|บ้านเลขที่|เลขที่|หมู่|ม\.|ซ\.|ซอย|ถ\.|ถนน|คอนโด|อาคาร)/);
+                if (mm && !ADDR_WORD.test(mm[1]) && mm[1].length <= 60 && mm[1].trim().split(/\s+/).length <= 4) {
+                    result.name = mm[1].trim();
+                    l = l.slice(mm[0].length);
+                }
+            }
+            rest.push(l);
+        });
+        result.name = result.name.replace(/^[(\[]\s*|\s*[)\]]$/g, '').replace(/^(?:คุณ|k\.|ค\.)\s*/i, '').trim();
+        result.address = rest
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .replace(/\s+([,.)])/g, '$1')
+            .replace(/^[\s,:\-–]+|[\s,:\-–]+$/g, '')
+            .trim();
+        return result;
+    }
+    function initAddressPaste() {
+        const box = document.getElementById('addrPasteInput');
+        const btn = document.getElementById('addrPasteBtn');
+        const msg = document.getElementById('addrPasteMsg');
+        if (!box || !btn || !msg) return;
+        const fields = {
+            name: ['receiverNameInput', 'ชื่อผู้รับ'],
+            phone: ['receiverPhoneInput', 'เบอร์โทร'],
+            address: ['receiverAddressInput', 'บ้านเลขที่'],
+            subdistrict: ['receiverSubdistrictInput', 'ตำบล'],
+            district: ['receiverDistrictInput', 'อำเภอ'],
+            province: ['receiverProvinceInput', 'จังหวัด'],
+            postcode: ['receiverPostcodeInput', 'รหัสไปรษณีย์'],
+        };
+        const say = (text, type) => {
+            msg.textContent = text;
+            msg.className = 'addr-paste-msg' + (type ? ' ' + type : '');
+        };
+        async function run() {
+            const text = box.value.trim();
+            if (!text) {
+                say('วางที่อยู่ลงในช่องก่อนนะ', 'warn');
+                box.focus();
+                return;
+            }
+            btn.disabled = true;
+            await tryUpgradeThaiAddressDataFromCDN();
+            btn.disabled = false;
+            const r = cccParseThaiAddress(text, thaiAddressList);
+            // เจอข้อมูลพื้นที่: ช่องพื้นที่ที่หาไม่เจอให้ว่างไว้ ไม่ค้างค่าจากที่อยู่เดิม
+            const placeKeys = ['subdistrict', 'district', 'province', 'postcode'];
+            if (placeKeys.some((k) => r[k])) {
+                placeKeys.forEach(function (k) {
+                    const el = document.getElementById(fields[k][0]);
+                    if (el && !r[k]) el.value = '';
+                });
+            }
+            const missing = [];
+            Object.keys(fields).forEach(function (key) {
+                const el = document.getElementById(fields[key][0]);
+                if (!el) return;
+                if (r[key]) {
+                    el.value = r[key];
+                    el.classList.remove('input-error', 'addr-filled');
+                    void el.offsetWidth;
+                    el.classList.add('addr-filled');
+                } else missing.push(fields[key][1]);
+            });
+            clearAddressSuggestions();
+            saveMetaFromInputs();
+            if (missing.length === Object.keys(fields).length) {
+                say('อ่านข้อมูลไม่ได้ ลองกรอกในช่องด้านล่างแทนนะ', 'warn');
+                return;
+            }
+            if (r.ambiguous) {
+                say('เติมให้แล้ว · เลือกตำบลจากรายการแนะนำอีกครั้งนะ', 'warn');
+                const target = ['subdistrict', 'postcode', 'district']
+                    .filter((k) => r[k])
+                    .map((k) => document.getElementById(fields[k][0]))[0];
+                // รอให้คลิกปุ่มจบก่อน ไม่อย่างนั้นตัวปิดรายการเมื่อคลิกนอกช่องจะปิดรายการทันที
+                if (target)
+                    setTimeout(function () {
+                        target.focus();
+                        renderAddressSuggestions(target);
+                    }, 60);
+                return;
+            }
+            say(
+                missing.length
+                    ? 'เติมให้แล้ว ตรวจอีกครั้งนะ · ยังขาด: ' + missing.join(', ')
+                    : 'เติมให้ครบแล้ว ตรวจความถูกต้องอีกครั้งนะ',
+                missing.length ? 'warn' : 'ok',
+            );
+        }
+        box.addEventListener('focus', function () {
+            tryUpgradeThaiAddressDataFromCDN();
+        });
+        box.addEventListener('paste', function () {
+            setTimeout(run, 0);
+        });
+        btn.addEventListener('click', run);
+    }
     function initThaiAddressAutocomplete() {
         const inputs = getAddressInputs();
+        initAddressPaste();
         if (!inputs.suggestions) return;
         loadThaiAddressData();
         const addressFields = [inputs.subdistrict, inputs.district, inputs.province, inputs.postcode].filter(Boolean);
@@ -11565,6 +11922,8 @@ cccWithData(function (D) {
                 saveMetaFromInputs();
             });
             input.addEventListener('focus', function () {
+                // โหลด address.json (ตำบลทั้งประเทศ) เมื่อเริ่มกรอกที่อยู่ครั้งแรกเท่านั้น
+                tryUpgradeThaiAddressDataFromCDN();
                 if (input.value) renderAddressSuggestions(input);
             });
         });
