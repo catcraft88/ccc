@@ -7665,14 +7665,14 @@ html body .ccat-peek.is-ready .ccat-paws { animation: ccatPaws 0.75s 0.4s backwa
 /* ===== v82: รีวิวข้อความจากลูกค้า (Shopee) หน้าแรก + หน้าแทททู ===== */
 html body .ccc-tr {
   --rail-bleed: 18px;
-  --tr-card: min(82%, 300px);
+  --tr-card: min(76%, 270px);
   min-width: 0;
   margin-top: 18px;
 }
 html body .ccc-tr[hidden] { display: none; }
 html body .ccc-tr--page { margin-top: 4px; }
 @media (min-width: 768px) {
-  html body .ccc-tr { --rail-bleed: 20px; --tr-card: 300px; }
+  html body .ccc-tr { --rail-bleed: 20px; --tr-card: 250px; }
 }
 html body .ccc-tr-head {
   display: flex;
@@ -7734,10 +7734,11 @@ html body .ccc-tr-card {
   flex: 0 0 var(--tr-card);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
-  padding: 14px 15px 13px;
-  border-radius: 20px;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border-radius: 18px;
   scroll-snap-align: start;
   background: var(--lg-fill-card);
   -webkit-backdrop-filter: var(--lg-blur-soft);
@@ -7756,11 +7757,11 @@ html body .ccc-tr-ava {
   flex: none;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   font-family: "Mitr", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   color: #fff;
   background: linear-gradient(140deg, hsl(var(--h, 260) 70% 74%), hsl(calc(var(--h, 260) + 30) 62% 62%));
@@ -7792,8 +7793,8 @@ html body .ccc-tr-meta .ccc-tr-stars {
 }
 html body .ccc-tr-text {
   margin: 0;
-  font-size: var(--fs-base);
-  line-height: 1.65;
+  font-size: 13.5px;
+  line-height: 1.6;
   color: var(--text-main);
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -7807,6 +7808,10 @@ html body .ccc-tr-card.is-open .ccc-tr-text {
   display: block;
   -webkit-line-clamp: unset;
   line-clamp: none;
+}
+html body .ccc-tr-text.is-empty {
+  font-style: italic;
+  color: var(--text-muted);
 }
 html body .ccc-tr-more {
   align-self: flex-start;
@@ -14098,7 +14103,6 @@ cccWithData(function (D) {
 (function () {
     const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-tr[data-tr-cat]'));
     if (!sections.length || !window.fetch) return;
-    const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const AUTO_MS = 6000;
 
@@ -14112,10 +14116,6 @@ cccWithData(function (D) {
         let h = 0;
         for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
         return 230 + (h % 90); // โทนม่วง-ชมพู
-    }
-    function fmtDate(iso) {
-        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
-        return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : '';
     }
     function card(r) {
         const a = el('article', 'ccc-tr-card');
@@ -14131,12 +14131,11 @@ cccWithData(function (D) {
         st.setAttribute('role', 'img');
         st.setAttribute('aria-label', n + ' ดาว');
         meta.appendChild(st);
-        meta.appendChild(document.createTextNode(fmtDate(r.date)));
         nm.appendChild(meta);
         who.appendChild(ava);
         who.appendChild(nm);
         a.appendChild(who);
-        a.appendChild(el('p', 'ccc-tr-text', r.text || ''));
+        a.appendChild(r.text ? el('p', 'ccc-tr-text', r.text) : el('p', 'ccc-tr-text is-empty', 'ให้คะแนนเต็ม 5 ดาว'));
         const more = el('button', 'ccc-tr-more', 'อ่านต่อ');
         more.type = 'button';
         more.hidden = true;
@@ -14222,7 +14221,7 @@ cccWithData(function (D) {
         fetch('reviews.json', { cache: 'no-cache' })
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(function (data) {
-                const all = data && Array.isArray(data.reviews) ? data.reviews.filter(function (r) { return r && r.text; }) : [];
+                const all = data && Array.isArray(data.reviews) ? data.reviews.filter(function (r) { return r && (r.text || r.stars); }) : [];
                 if (!all.length) return;
                 sections.forEach(function (sec) {
                     const cat = sec.getAttribute('data-tr-cat');
