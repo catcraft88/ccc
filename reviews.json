@@ -1,0 +1,193 @@
+{
+ "_note": "รีวิวจริงจาก Shopee (ข้อความตามต้นฉบับ) ชื่อลูกค้าปิดบางส่วน เพิ่มรีวิวใหม่ไว้บนสุด; text ว่างได้ (รีวิวให้ดาวอย่างเดียว); date ใช้เรียงลำดับ ไม่แสดงบนเว็บ; cat = หมวดสินค้า (tattoo, polaroid, ...); photo = รูปรีวิว (รูปย่ออยู่ในโฟลเดอร์ thumb/ ชื่อเดียวกัน)",
+ "reviews": [
+  {
+   "name": "sz***5u",
+   "date": "2026-12-09",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Hsin ซิน · Wuthering Waves",
+   "text": "แพ็คมาดีมาก",
+   "photo": "assets/images/reviews/text/sz-5u.webp"
+  },
+  {
+   "name": "yu***31",
+   "date": "2026-12-08",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Dorothy Matthew โดโรธี",
+   "text": "ได้รับสินค้าแล้วนะคะ จัดส่งรวดเร็ว แพ็คมาดีมากค่ะ สินค้าไม่เสียหาย ตรงปกของครบ ไว้จะมาอุดหนุนอีกแน่นอนค่ะ",
+   "photo": "assets/images/reviews/text/yu-31.webp"
+  },
+  {
+   "name": "gg***ip",
+   "date": "2026-12-03",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Yoichi Nagumo นางุโมะ · Sakamoto Days",
+   "text": "ของดีจริงครับ สีชัดมากก",
+   "photo": "assets/images/reviews/text/gg-ip.webp"
+  },
+  {
+   "name": "ai***ez",
+   "date": "2026-11-06",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Yoichi Nagumo นางุโมะ · Sakamoto Days",
+   "text": "ได้รับสินค้ามาอย่างปลอดภัย ครบถ้วน มีแบ่งซ้าย-ขวามาให้ด้วย ของแถมน่ารักดีค่ะ ตัวแทททูน่าจะใช้ดี ไว้จะมาสั่งอีกค่ะ ^^",
+   "photo": "assets/images/reviews/text/ai-ez.webp"
+  },
+  {
+   "name": "an***at",
+   "date": "2026-11-03",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Shizuku Murasaki ชิซึกุ · Hunter x Hunter",
+   "text": "10/10 ติดง่ายและติดดีมากๆ ไซส์เหมือนต้นฉบับ สีชัด ลายชัด เหมือนเอาสติ๊กเก้อแปะแต่ยังเป็นแทททูอยู่ ตอนลอกแอบเจ็บเพราะติดขน แต่เอาออกแล้วไม่ทิ้งคราบเลย แพ็กมาดีด้วย แพ็กเกจน่ารัก"
+  },
+  {
+   "name": "gh***ck",
+   "date": "2026-11-01",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Shizuku Murasaki ชิซึกุ · Hunter x Hunter",
+   "text": "เริสค่ะ ส่งไว ทันฮาโลวีนพอดี พ่อค้าน่ารัก มีสตกแถมด้วย ตัวลายไม่หลุดง่าย มีวิธีการติดมาให้ ติดมาได้ 3 วันแล้วยังไม่หลุด สีชัด ติดง่ายมาก",
+   "photo": "assets/images/reviews/text/gh-ck.webp"
+  },
+  {
+   "name": "iv***es",
+   "date": "2026-10-07",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Chisa ชิสะ · Wuthering Waves",
+   "text": "ดีเหมือนเดิมมมม"
+  },
+  {
+   "name": "ga***ia",
+   "date": "2026-07-19",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Zero Kiryu ซีโร่ · Vampire Knight",
+   "text": "จัดส่งรวดเร็วมากค่า ทางร้านแพ็คสินค้ามาน่ารักมาก >< มีจั่วปังดามมาให้ แทททูปลอดภัยไม่ยับไม่ย่นเลย มีวิธีใช้กับวิธีล้างมาให้ด้วย สติ๊กเกอร์น้องแมวที่แปะมาน่ารักถูกใจทาสแมว อิอิ ที่สำคัญคือแทททูคมชัดมาก แกะลายมาเป๊ะสุด ๆ ถูกต้องที่สุดดด ฟินมากก ขอบคุณทางร้านมาก ๆ ค่า ไม่งั้นคงต้องมานั่งวาดเองแน่นอน ㅠㅠ มีโอกาสจะมาใช้บริการอีกนะคะ <3",
+   "photo": "assets/images/reviews/text/ga-ia.webp"
+  },
+  {
+   "name": "lk***ed",
+   "date": "2026-07-08",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Nami นามิ · One Piece",
+   "text": "สวย คุณภาพดีเลย แพคก็ดี",
+   "photo": "assets/images/reviews/text/lk-ed.webp"
+  },
+  {
+   "name": "oa***vg",
+   "date": "2026-07-08",
+   "stars": 5,
+   "cat": "tattoo",
+   "text": "แพ็คมาดีมาครับได้ของไวด้วย เดี๋ยวมาตำอีกรอบ",
+   "photo": "assets/images/reviews/text/oa-vg.webp"
+  },
+  {
+   "name": "ki***32",
+   "date": "2026-06-25",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Chisa ชิสะ · Wuthering Waves",
+   "text": "แพคมาดีมาก ของแถมก็น่ารักกกก มีโอกาศซื้อร้านนี้อีกแน่นอน🥰",
+   "photo": "assets/images/reviews/text/ki-32.webp"
+  },
+  {
+   "name": "na***09",
+   "date": "2026-05-23",
+   "stars": 5,
+   "cat": "tattoo",
+   "text": "ดีงาม ดีเลิศ ชอบมาก จุ๊บ เดวมาซื้ออีกกกก",
+   "photo": "assets/images/reviews/text/na-09.webp"
+  },
+  {
+   "name": "sm***me",
+   "date": "2026-05-22",
+   "stars": 5,
+   "cat": "tattoo",
+   "text": "ตรงปก คุณภาพดี",
+   "photo": "assets/images/reviews/text/sm-me.webp"
+  },
+  {
+   "name": "vh***xl",
+   "date": "2026-05-10",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Yoichi Nagumo นางุโมะ · Sakamoto Days",
+   "text": "ลายชัดสวยค่ะ กันน้ำจริงแน่นปึ๊กๆ ในรูปใช้เลือดปลอมตอนล้างออกแต่สีแดงแทททูยังอยู่ดี มาใช้ๆ",
+   "photo": "assets/images/reviews/text/vh-xl.webp"
+  },
+  {
+   "name": "uy***93",
+   "date": "2026-04-06",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Qin Shi Huang จิ๋นซีฮ่องเต้ · Record of Ragnarok",
+   "text": "เร็ดมากกกแม่ค้าแถมสติ๊กเกอร์ให้ด้วย"
+  },
+  {
+   "name": "6t***x3",
+   "date": "2026-03-14",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Yoichi Nagumo นางุโมะ · Sakamoto Days",
+   "text": "สีชัดขนาดโอเค มีของแถมด้วยน่ารักกน้องแมว💗💖💖💖 เหมาะกับเลเยอร์ที่ขี้เกียจเขียนเอง",
+   "photo": "assets/images/reviews/text/6t-x3.webp"
+  },
+  {
+   "name": "ro***75",
+   "date": "2026-03-10",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Qin Shi Huang จิ๋นซีฮ่องเต้ · Record of Ragnarok",
+   "text": "สีสวยชัด รูปร่างชัดเจน ตรงปก ราคาไม่แพง ส่งไว สีไม่ลอกง่าย ชอบบมากกกกกกกกกกค่ะะะ"
+  },
+  {
+   "name": "je***er",
+   "date": "2026-03-09",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Qin Shi Huang จิ๋นซีฮ่องเต้ · Record of Ragnarok",
+   "text": "แปะง่าย สีสด ติดทนดีค่ะ เวลายิ้มไม่ยู่ไม่ยับ ต้องใช้ออยขูดพักนึงถึงจะหลุดค่ะ",
+   "photo": "assets/images/reviews/text/je-er.webp"
+  },
+  {
+   "name": "ja***jp",
+   "date": "2026-12-10",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Anna แอนนา · Wuthering Waves",
+   "text": ""
+  },
+  {
+   "name": "yu***ub",
+   "date": "2026-11-05",
+   "stars": 5,
+   "cat": "tattoo",
+   "text": "",
+   "photo": "assets/images/reviews/text/yu-ub.webp"
+  },
+  {
+   "name": "dr***mu",
+   "date": "2026-10-30",
+   "stars": 5,
+   "cat": "tattoo",
+   "product": "Cantarella คันตาเรลล่า · Wuthering Waves",
+   "text": "",
+   "photo": "assets/images/reviews/text/dr-mu.webp"
+  },
+  {
+   "name": "no***07",
+   "date": "2026-08-06",
+   "stars": 5,
+   "cat": "tattoo",
+   "text": "",
+   "photo": "assets/images/reviews/text/no-07.webp"
+  }
+ ]
+}
