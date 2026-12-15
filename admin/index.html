@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a794e6">
+<title>หลังบ้าน · CCC 猫 Cat Craft Custom</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<style>
+:root {
+    --primary: #a794e6;
+    --primary-dark: #7d68c9;
+    --primary-light: #e0d8fa;
+    --accent: #ff8fa3;
+    --text: #4a4a4a;
+    --muted: #7a7a7a;
+    --bg: #fbfaff;
+    --line: #e6e0f7;
+    --ok: #2f9f86;
+    --warn: #d9534f;
+    --changed: #fff4d6;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    color: var(--text);
+    background: radial-gradient(120% 60% at 0% 0%, #efe9ff 0%, transparent 60%),
+        radial-gradient(120% 60% at 100% 0%, #ffeef3 0%, transparent 55%), var(--bg);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.5;
+}
+h1, h2, h3, .btn, summary { font-family: 'Mitr', sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 120px; }
+header.top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+header.top img { width: 40px; height: 40px; border-radius: 12px; }
+header.top h1 { font-size: 1.2rem; margin: 0; font-weight: 500; flex: 1; }
+header.top small { display: block; font-family: 'IBM Plex Sans Thai', sans-serif; font-size: .8rem; color: var(--muted); font-weight: 400; }
+.card {
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 6px 24px rgba(125, 104, 201, .12);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.card h2 { font-size: 1.05rem; margin: 0 0 10px; font-weight: 500; }
+.btn {
+    appearance: none; border: 0; border-radius: 999px; padding: 11px 20px;
+    font-size: 1rem; cursor: pointer; background: var(--primary); color: #fff;
+    font-weight: 500; transition: transform .12s, background .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.ghost { background: #fff; color: var(--primary-dark); border: 1px solid var(--line); }
+.btn.small { padding: 7px 14px; font-size: .88rem; }
+.btn.danger { background: #fff; color: var(--warn); border: 1px solid #f3c9c7; }
+label.field { display: block; margin: 0 0 10px; }
+label.field > span { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+input[type=text], input[type=password], input[type=number] {
+    width: 100%; font: inherit; font-size: 16px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--text);
+}
+input:focus { outline: 2px solid var(--primary-light); border-color: var(--primary); }
+input.changed { background: var(--changed); border-color: #f0c36a; }
+input.invalid { border-color: var(--warn); background: #fff0ef; }
+.old { font-size: .78rem; color: #b07d10; margin-top: 3px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: .9rem; margin: 6px 0 14px; }
+.msg { border-radius: 12px; padding: 10px 12px; font-size: .92rem; margin: 10px 0 0; }
+.msg.err { background: #fff0ef; color: #a33a36; }
+.msg.ok { background: #e9f8f3; color: #1f6f5c; }
+.msg.info { background: #f3efff; color: #5a49a3; }
+ol.steps { padding-left: 1.3em; margin: 8px 0 0; font-size: .92rem; }
+ol.steps li { margin-bottom: 4px; }
+code { background: #f3efff; padding: 1px 6px; border-radius: 6px; font-size: .88em; }
+details.sec { background: rgba(255, 255, 255, .82); border-radius: 18px; margin-bottom: 10px; box-shadow: 0 4px 16px rgba(125, 104, 201, .10); border: 1px solid rgba(255, 255, 255, .9); }
+details.sec > summary {
+    list-style: none; cursor: pointer; padding: 14px 16px; font-size: 1.02rem; font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+}
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: '▾'; margin-left: auto; color: var(--primary); transition: transform .2s; }
+details.sec[open] > summary::after { transform: rotate(180deg); }
+.badge { background: #ffe3a3; color: #7a5600; border-radius: 999px; font-size: .75rem; padding: 1px 8px; font-family: 'IBM Plex Sans Thai', sans-serif; }
+.badge[hidden] { display: none; }
+.sec-body { padding: 0 16px 14px; }
+fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 2px; margin: 0 0 12px; }
+legend { font-family: 'Mitr', sans-serif; font-size: .92rem; padding: 0 6px; color: var(--primary-dark); }
+.item { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 4px; }
+.item:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.item-title { font-size: .82rem; color: var(--primary-dark); margin-bottom: 6px; font-weight: 600; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 0 10px; }
+@media (min-width: 560px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+details.more { margin: 0 0 8px; }
+details.more > summary { cursor: pointer; font-size: .82rem; color: var(--primary-dark); padding: 2px 0 8px; font-family: 'IBM Plex Sans Thai', sans-serif; }
+details.more[open] > summary { color: var(--muted); }
+.item { display: block; }
+.grid.nums { grid-template-columns: 1fr 1fr; }
+.price-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: end; }
+.bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; justify-content: center;
+}
+.bar .count { flex: 1; max-width: 420px; font-size: .9rem; color: var(--muted); }
+.sheet-bg { position: fixed; inset: 0; background: rgba(40, 30, 80, .35); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-bg[hidden] { display: none; }
+.sheet { background: #fff; width: 100%; max-width: 760px; max-height: 85vh; overflow: auto; border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+.sheet h2 { margin-top: 0; font-size: 1.1rem; font-weight: 500; }
+ul.changes { padding: 0; list-style: none; margin: 0 0 14px; }
+ul.changes li { padding: 8px 10px; border-radius: 10px; background: #faf8ff; margin-bottom: 6px; font-size: .9rem; }
+ul.changes .path { color: var(--muted); font-size: .8rem; display: block; }
+ul.changes .from { text-decoration: line-through; color: #a33a36; }
+ul.changes .to { color: #1f6f5c; font-weight: 600; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.hint { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header class="top">
+        <img src="../logo.png" alt="">
+        <h1>หลังบ้าน CCC<small>แก้ราคา ตัวเลือกสินค้า และค่าส่ง</small></h1>
+        <button type="button" class="btn small ghost" id="logoutBtn" hidden>ออกจากระบบ</button>
+    </header>
+
+    <!-- เข้าสู่ระบบ -->
+    <section id="loginView" class="card" hidden>
+        <h2>เข้าสู่ระบบด้วย GitHub Token</h2>
+        <p class="hint">หน้านี้บันทึกราคาลงไฟล์ในเว็บผ่าน GitHub โดยตรง ใช้ Token ของบัญชีเจ้าของร้านแทนรหัสผ่าน</p>
+        <label class="field"><span>GitHub Token</span>
+            <input type="password" id="tokenInput" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        </label>
+        <label class="check"><input type="checkbox" id="rememberInput" checked> จำไว้บนเครื่องนี้ (อย่าเลือกถ้าเป็นเครื่องคนอื่น)</label>
+        <button type="button" class="btn" id="loginBtn">เข้าสู่ระบบ</button>
+        <div id="loginMsg"></div>
+        <details style="margin-top:16px">
+            <summary style="cursor:pointer;color:var(--primary-dark)">วิธีสร้าง Token (ทำครั้งเดียว)</summary>
+            <ol class="steps">
+                <li>เข้า github.com ด้วยบัญชีร้าน → รูปโปรไฟล์ → <b>Settings</b></li>
+                <li>เลื่อนลงล่างสุด → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+                <li>ตั้งชื่อ เช่น <code>ccc-admin</code> และวันหมดอายุ (เช่น 1 ปี)</li>
+                <li><b>Repository access</b>: เลือก <b>Only select repositories</b> → <code>catcraft88/ccc</code></li>
+                <li><b>Permissions</b> → Repository permissions → <b>Contents</b>: <b>Read and write</b></li>
+                <li>กด <b>Generate token</b> แล้วคัดลอกมาวางด้านบน (GitHub จะแสดงครั้งเดียว)</li>
+            </ol>
+            <p class="hint" style="margin-top:8px">ห้ามส่ง Token ให้ใครหรือวางในแชท ถ้าหลุดให้ลบทิ้งในหน้าเดียวกันแล้วสร้างใหม่</p>
+        </details>
+    </section>
+
+    <!-- แก้ไข -->
+    <section id="editView" hidden>
+        <div class="card" style="padding:14px 16px">
+            <div class="row" style="align-items:center">
+                <div style="flex:1;min-width:200px;font-size:.9rem" id="statusText">กำลังโหลด…</div>
+                <button type="button" class="btn small ghost" id="reloadBtn">โหลดใหม่</button>
+            </div>
+            <div id="pageMsg"></div>
+        </div>
+        <p class="hint">แตะชื่อสินค้าเพื่อเปิดแก้ไข ช่องที่แก้แล้วจะเป็นสีเหลือง กด <b>บันทึกขึ้นเว็บ</b> ด้านล่างเมื่อเสร็จ</p>
+        <div id="sections"></div>
+    </section>
+</div>
+
+<div class="bar" id="saveBar" hidden>
+    <div class="count" id="changeCount">ยังไม่มีการแก้ไข</div>
+    <button type="button" class="btn ghost small" id="resetBtn" disabled>ยกเลิก</button>
+    <button type="button" class="btn" id="reviewBtn" disabled>บันทึกขึ้นเว็บ</button>
+</div>
+
+<div class="sheet-bg" id="sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <h2 id="sheetTitle">ตรวจสอบก่อนบันทึก</h2>
+        <ul class="changes" id="changeList"></ul>
+        <div id="saveMsg"></div>
+        <div class="row" style="margin-top:12px">
+            <button type="button" class="btn" id="saveBtn">ยืนยัน บันทึกขึ้นเว็บ</button>
+            <button type="button" class="btn ghost" id="closeSheetBtn">กลับไปแก้</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+    const REPO = 'catcraft88/ccc';
+    const BRANCH = 'main';
+    const FILE = 'assets/data/products.json';
+    const API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
+    const SITE = 'https://catcraft88.github.io/ccc/';
+    const TOKEN_KEY = 'cccAdminToken';
+
+    // ชื่อภาษาไทยของแต่ละช่อง
+    const FIELD_LABELS = {
+        title: 'ชื่อสินค้า (แสดงในตะกร้า/ออเดอร์)',
+        unit: 'หน่วยที่ขาย',
+        label: 'ชื่อตัวเลือก (ในปุ่มเลือก)',
+        tableLabel: 'ชื่อในตารางราคาหน้าสินค้า',
+        displayLabel: 'ชื่อในปุ่มเลือกขนาด',
+        choiceLabel: 'ชื่อย่อ',
+        group: 'หัวข้อกลุ่มในตารางราคา',
+        price: 'ราคา (บาท)',
+        piecesPerUnit: 'จำนวนรูป/ใบ ต่อชุด',
+        unitNote: 'ข้อความจำนวนต่อชุด',
+        size: 'ขนาด',
+        note: 'หมายเหตุ',
+        cost: 'ค่าส่ง (บาท)',
+        days: 'ระยะเวลาจัดส่ง',
+        rushFee: 'ค่าเร่งงานเริ่มต้น (บาท)',
+        minQty: 'ตั้งแต่จำนวน (ใบ)',
+        upToA5: 'ขนาด 1 นิ้ว ถึง A5 (บาท/ชุด)',
+        a4: 'ขนาด A4 (บาท/ใบ)',
+        nfcPrice: 'ราคาแบบเพิ่ม NFC (บาท)',
+        filmAdd: 'ค่าเคลือบฟิล์ม (บาท/แผ่น)',
+        piecesPerSet: 'จำนวนใบต่อชุด',
+        name: 'ชื่อ',
+        short: 'ชื่อย่อ',
+    };
+    const GROUP_LABELS = {
+        options: 'ตัวเลือกและราคา',
+        sizes: 'ขนาดและราคา',
+        surfaces: 'ชนิดผิว',
+        materials: 'ชนิดสติ๊กเกอร์และราคา',
+        cuts: 'ไดคัทและราคาเพิ่ม',
+        films: 'ชื่อฟิล์ม',
+        foils: 'ชื่อฟอยล์',
+        postcardBulk: 'Post Card 4×6 สั่งจำนวนมาก',
+        laminate: 'ค่าเคลือบฟิล์มเพิ่ม',
+        printPrice: 'ราคาพิมพ์ต่อชุด',
+        coatingAdd: 'ค่าเคลือบฟิล์มเพิ่มต่อชุด',
+        ems: 'EMS',
+        lalamove: 'Lalamove ส่งด่วน',
+    };
+    const PATH_LABELS = {
+        'products.namecard.printPrice.1': 'พิมพ์ 1 ด้าน (บาท/ชุด)',
+        'products.namecard.printPrice.2': 'พิมพ์ 2 ด้าน (บาท/ชุด)',
+        'products.namecard.coatingAdd.1': 'เคลือบ 1 ด้าน (+บาท/ชุด)',
+        'products.namecard.coatingAdd.2': 'เคลือบ 2 ด้าน (+บาท/ชุด)',
+        'products.photoprint.postcardBulk.price': 'ราคาต่อใบ (บาท)',
+        'products.minicd.price': 'ราคาแบบธรรมดา (บาท)',
+        'products.namecard.sizes': 'ขนาด',
+    };
+    // ช่องที่ระบบใช้ภายใน ไม่ให้แก้ในหน้านี้
+    const HIDDEN_KEYS = new Set(['special', 'value']);
+
+    const $ = (id) => document.getElementById(id);
+    let token = '';
+    let original = null;
+    let data = null;
+    let sha = '';
+    let saving = false;
+
+    // ---------- ข้อมูล ----------
+    const clone = (v) => JSON.parse(JSON.stringify(v));
+    function getAt(obj, path) {
+        return path.reduce((o, k) => (o == null ? undefined : o[k]), obj);
+    }
+    function setAt(obj, path, value) {
+        const parent = getAt(obj, path.slice(0, -1));
+        parent[path[path.length - 1]] = value;
+    }
+    function isPrim(v) {
+        return v === null || typeof v !== 'object';
+    }
+    // จัดรูปแบบ JSON ให้อ่านง่ายและเหมือนไฟล์เดิม (บรรทัดละรายการ)
+    function pretty(v, ind) {
+        ind = ind || '';
+        const next = ind + '  ';
+        if (isPrim(v)) return JSON.stringify(v);
+        if (Array.isArray(v)) {
+            if (!v.length) return '[]';
+            const flat = '[' + v.map((x) => JSON.stringify(x)).join(', ') + ']';
+            if (v.every(isPrim) && flat.length <= 120) return flat;
+            return '[\n' + v.map((x) => next + pretty(x, next)).join(',\n') + '\n' + ind + ']';
+        }
+        const keys = Object.keys(v);
+        if (!keys.length) return '{}';
+        if (keys.every((k) => isPrim(v[k]))) {
+            return '{ ' + keys.map((k) => JSON.stringify(k) + ': ' + JSON.stringify(v[k])).join(', ') + ' }';
+        }
+        return '{\n' + keys.map((k) => next + JSON.stringify(k) + ': ' + pretty(v[k], next)).join(',\n') + '\n' + ind + '}';
+    }
+    function b64decode(b64) {
+        const bin = atob(b64.replace(/\s/g, ''));
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+    }
+    function b64encode(text) {
+        const bytes = new TextEncoder().encode(text);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        return btoa(bin);
+    }
+
+    // ---------- GitHub ----------
+    async function gh(method, body) {
+        const res = await fetch(method === 'GET' ? `${API}?ref=${BRANCH}` : API, {
+            method: method,
+            cache: 'no-store',
+            headers: {
+                Accept: 'application/vnd.github+json',
+                Authorization: `Bearer ${token}`,
+                'X-GitHub-Api-Version': '2022-11-28',
+                ...(body ? { 'Content-Type': 'application/json' } : {}),
+            },
+            body: body ? JSON.stringify(body) : undefined,
+        });
+        let json = null;
+        try {
+            json = await res.json();
+        } catch (e) {}
+        if (!res.ok) {
+            const err = new Error((json && json.message) || 'HTTP ' + res.status);
+            err.status = res.status;
+            throw err;
+        }
+        return json;
+    }
+    function explain(err, forSave) {
+        if (err.status === 401) return 'Token ไม่ถูกต้องหรือหมดอายุ กรุณาสร้างใหม่แล้วเข้าสู่ระบบอีกครั้ง';
+        if (err.status === 404) return 'Token นี้เข้าถึง repo catcraft88/ccc ไม่ได้ ตรวจว่าเลือก repo นี้ตอนสร้าง Token';
+        if (err.status === 403)
+            return forSave
+                ? 'Token นี้ไม่มีสิทธิ์แก้ไฟล์ ต้องตั้ง Contents เป็น Read and write'
+                : 'GitHub ปฏิเสธคำขอ (สิทธิ์ไม่พอหรือใช้งานถี่เกินไป) ลองใหม่อีกครั้ง';
+        if (err.status === 409 || err.status === 422)
+            return 'ไฟล์ราคาถูกแก้จากที่อื่นระหว่างนี้ กด "โหลดใหม่" แล้วแก้อีกครั้ง';
+        if (err instanceof TypeError) return 'เชื่อมต่อ GitHub ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่';
+        return 'เกิดข้อผิดพลาด: ' + err.message;
+    }
+    function showMsg(holder, kind, text) {
+        holder.replaceChildren();
+        if (!text) return;
+        const div = document.createElement('div');
+        div.className = 'msg ' + kind;
+        div.textContent = text;
+        holder.appendChild(div);
+        return div;
+    }
+
+    async function load() {
+        $('statusText').textContent = 'กำลังโหลดข้อมูลจาก GitHub…';
+        showMsg($('pageMsg'), '', '');
+        const json = await gh('GET');
+        const parsed = JSON.parse(b64decode(json.content));
+        sha = json.sha;
+        original = parsed;
+        data = clone(parsed);
+        render();
+        $('statusText').textContent = 'โหลดข้อมูลล่าสุดแล้ว ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+    }
+
+    // ---------- หน้าจอ ----------
+    function fieldLabel(path, key) {
+        const p = path.join('.');
+        if (PATH_LABELS[p]) return PATH_LABELS[p];
+        if (FIELD_LABELS[key]) return FIELD_LABELS[key];
+        if (/^\d+$/.test(String(key))) return 'รายการที่ ' + (Number(key) + 1);
+        return key;
+    }
+    function groupLabel(path, key, value) {
+        const p = path.join('.');
+        if (PATH_LABELS[p]) return PATH_LABELS[p];
+        if (value && typeof value === 'object' && !Array.isArray(value) && typeof value.group === 'string' && Array.isArray(value.items))
+            return value.group;
+        return GROUP_LABELS[key] || key;
+    }
+    function itemTitle(v, i) {
+        const name = v && (v.label || v.name || v.displayLabel);
+        return (i + 1) + '. ' + (name || '');
+    }
+    function makeField(path, key) {
+        const value = getAt(data, path);
+        const wrap = document.createElement('label');
+        wrap.className = 'field';
+        const cap = document.createElement('span');
+        cap.textContent = fieldLabel(path, key);
+        const input = document.createElement('input');
+        const isNum = typeof getAt(original, path) === 'number';
+        input.type = isNum ? 'number' : 'text';
+        if (isNum) {
+            input.inputMode = 'decimal';
+            input.min = '0';
+            input.step = 'any';
+        }
+        input.value = value == null ? '' : String(value);
+        input.dataset.path = JSON.stringify(path);
+        const old = document.createElement('div');
+        old.className = 'old';
+        old.hidden = true;
+        input.addEventListener('input', () => {
+            onEdit(input, path, isNum);
+        });
+        wrap.append(cap, input, old);
+        markField(input, path);
+        return wrap;
+    }
+    function renderNode(holder, value, path) {
+        if (Array.isArray(value)) {
+            value.forEach((v, i) => {
+                if (isPrim(v)) {
+                    holder.appendChild(makeField(path.concat(i), i));
+                    return;
+                }
+                const item = document.createElement('div');
+                item.className = 'item';
+                const t = document.createElement('div');
+                t.className = 'item-title';
+                t.textContent = itemTitle(v, i);
+                item.appendChild(t);
+                renderObject(item, v, path.concat(i));
+                holder.appendChild(item);
+            });
+            return;
+        }
+        renderObject(holder, value, path);
+    }
+    function renderObject(holder, obj, path) {
+        // ตัวเลข (ราคา) แสดงทันที ส่วนชื่อ/ข้อความซ่อนไว้ในปุ่ม "แก้ชื่อ/ข้อความ"
+        const nums = document.createElement('div');
+        nums.className = 'grid nums';
+        const more = document.createElement('details');
+        more.className = 'more';
+        const moreSum = document.createElement('summary');
+        moreSum.textContent = 'แก้ชื่อ/ข้อความ';
+        const texts = document.createElement('div');
+        texts.className = 'grid two';
+        more.append(moreSum, texts);
+        holder.append(nums, more);
+        Object.keys(obj).forEach((key) => {
+            if (HIDDEN_KEYS.has(key) || key.startsWith('_')) return;
+            const v = obj[key];
+            const p = path.concat(key);
+            if (isPrim(v)) {
+                (typeof v === 'number' ? nums : texts).appendChild(makeField(p, key));
+                return;
+            }
+            const fs = document.createElement('fieldset');
+            const lg = document.createElement('legend');
+            lg.textContent = groupLabel(p, key, v);
+            fs.appendChild(lg);
+            if (v && !Array.isArray(v) && Array.isArray(v.items) && typeof v.group === 'string') {
+                // กลุ่มตัวเลือกโฟโต้การ์ด: หัวข้อกลุ่ม + รายการ
+                const g = document.createElement('details');
+                g.className = 'more';
+                const gs = document.createElement('summary');
+                gs.textContent = 'แก้หัวข้อกลุ่ม';
+                g.append(gs, makeField(p.concat('group'), 'group'));
+                renderNode(fs, v.items, p.concat('items'));
+                fs.appendChild(g);
+            } else {
+                renderNode(fs, v, p);
+            }
+            holder.appendChild(fs);
+        });
+        if (!nums.childNodes.length) nums.remove();
+        if (!texts.childNodes.length) more.remove();
+        else if (!nums.childNodes.length && path.length && /^\d+$/.test(String(path[path.length - 1]))) {
+            // รายการที่มีแต่ข้อความ (เช่น ชื่อฟิล์ม) แสดงช่องเลย ไม่ต้องกดเปิด
+            more.replaceWith(texts);
+        }
+    }
+    function section(title, path) {
+        const d = document.createElement('details');
+        d.className = 'sec';
+        d.dataset.path = JSON.stringify(path);
+        const s = document.createElement('summary');
+        const name = document.createElement('span');
+        name.textContent = title;
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.hidden = true;
+        s.append(name, badge);
+        const body = document.createElement('div');
+        body.className = 'sec-body';
+        renderNode(body, getAt(data, path), path);
+        d.append(s, body);
+        return d;
+    }
+    function render() {
+        const open = new Set([...document.querySelectorAll('details.sec[open]')].map((d) => d.dataset.path));
+        const holder = $('sections');
+        holder.replaceChildren();
+        holder.appendChild(section('ค่าส่ง', ['shipping']));
+        Object.keys(data.products).forEach((key) => {
+            holder.appendChild(section(original.products[key].title || key, ['products', key]));
+        });
+        holder.appendChild(section('ชนิดฟิล์ม (ใช้ร่วมกันหลายสินค้า)', ['filmTypes']));
+        holder.querySelectorAll('details.sec').forEach((d) => {
+            if (open.has(d.dataset.path)) d.open = true;
+        });
+        refreshCounts();
+    }
+
+    // ---------- การแก้ไข ----------
+    function markField(input, path) {
+        const now = getAt(data, path);
+        const was = getAt(original, path);
+        const changed = now !== was;
+        input.classList.toggle('changed', changed);
+        const old = input.parentElement && input.parentElement.querySelector('.old');
+        if (old) {
+            old.hidden = !changed;
+            old.textContent = changed ? 'เดิม: ' + (was === '' ? '(ว่าง)' : was) : '';
+        }
+    }
+    function onEdit(input, path, isNum) {
+        let v = input.value;
+        let ok = true;
+        if (isNum) {
+            const n = Number(v);
+            ok = v.trim() !== '' && Number.isFinite(n) && n >= 0;
+            v = ok ? n : v;
+        } else {
+            ok = v.trim() !== '' || getAt(original, path) === '';
+        }
+        input.classList.toggle('invalid', !ok);
+        setAt(data, path, v);
+        markField(input, path);
+        refreshCounts();
+    }
+    function listChanges() {
+        const out = [];
+        (function walk(a, b, path) {
+            if (isPrim(a) || isPrim(b)) {
+                if (a !== b) out.push({ path: path, from: a, to: b });
+                return;
+            }
+            Object.keys(a).forEach((k) => walk(a[k], b[k], path.concat(k)));
+        })(original, data, []);
+        return out;
+    }
+    function invalidCount() {
+        return document.querySelectorAll('input.invalid').length;
+    }
+    function describe(path) {
+        const parts = [];
+        if (path[0] === 'shipping') parts.push('ค่าส่ง');
+        else if (path[0] === 'filmTypes') parts.push('ชนิดฟิล์ม');
+        else if (path[0] === 'products') parts.push(original.products[path[1]].title);
+        for (let i = path[0] === 'products' ? 2 : 1; i < path.length - 1; i++) {
+            const sub = getAt(original, path.slice(0, i + 1));
+            const key = path[i];
+            if (/^\d+$/.test(String(key)) && sub && typeof sub === 'object') {
+                const n = sub.label || sub.name || sub.displayLabel;
+                if (n) parts.push(n);
+                continue;
+            }
+            if (key === 'items') continue;
+            if (/^\d+$/.test(String(key))) continue;
+            parts.push(groupLabel(path.slice(0, i + 1), key, sub));
+        }
+        return { where: parts.join(' › '), what: fieldLabel(path, path[path.length - 1]) };
+    }
+    function refreshCounts() {
+        const changes = listChanges();
+        const bad = invalidCount();
+        $('changeCount').textContent = bad
+            ? `มีช่องที่กรอกไม่ถูกต้อง ${bad} ช่อง`
+            : changes.length
+              ? `แก้ไขแล้ว ${changes.length} จุด ยังไม่ได้บันทึก`
+              : 'ยังไม่มีการแก้ไข';
+        $('reviewBtn').disabled = !changes.length || !!bad;
+        $('resetBtn').disabled = !changes.length;
+        document.querySelectorAll('details.sec').forEach((d) => {
+            const p = JSON.parse(d.dataset.path).join('.');
+            const n = changes.filter((c) => (c.path.join('.') + '.').startsWith(p + '.')).length;
+            const badge = d.querySelector('.badge');
+            badge.hidden = !n;
+            badge.textContent = n ? `แก้ ${n}` : '';
+        });
+    }
+    function openReview() {
+        const changes = listChanges();
+        const ul = $('changeList');
+        ul.replaceChildren();
+        changes.forEach((c) => {
+            const d = describe(c.path);
+            const li = document.createElement('li');
+            const where = document.createElement('span');
+            where.className = 'path';
+            where.textContent = d.where;
+            const what = document.createTextNode(d.what + ': ');
+            const from = document.createElement('span');
+            from.className = 'from';
+            from.textContent = String(c.from);
+            const to = document.createElement('span');
+            to.className = 'to';
+            to.textContent = String(c.to);
+            li.append(where, what, from, document.createTextNode(' → '), to);
+            ul.appendChild(li);
+        });
+        showMsg($('saveMsg'), '', '');
+        $('saveBtn').disabled = false;
+        $('sheet').hidden = false;
+    }
+    function commitMessage(changes) {
+        const first = changes.slice(0, 3).map((c) => {
+            const d = describe(c.path);
+            return `${d.where} ${d.what} ${c.from} → ${c.to}`;
+        });
+        return 'แก้ข้อมูลสินค้าจากหลังบ้าน: ' + first.join(', ') + (changes.length > 3 ? ` และอีก ${changes.length - 3} จุด` : '');
+    }
+    async function save() {
+        if (saving) return;
+        const changes = listChanges();
+        if (!changes.length) return;
+        saving = true;
+        $('saveBtn').disabled = true;
+        showMsg($('saveMsg'), 'info', 'กำลังบันทึก…');
+        try {
+            const text = pretty(data) + '\n';
+            JSON.parse(text);
+            const res = await gh('PUT', {
+                message: commitMessage(changes),
+                content: b64encode(text),
+                sha: sha,
+                branch: BRANCH,
+            });
+            sha = res.content.sha;
+            original = clone(data);
+            render();
+            $('sheet').hidden = true;
+            const t = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+            $('statusText').textContent = `บันทึกแล้ว ${t} น.`;
+            const m = showMsg($('pageMsg'), 'ok', `บันทึกสำเร็จ ${changes.length} จุด หน้าเว็บจะอัปเดตภายใน 1–3 นาที (ถ้ายังเห็นราคาเดิม ให้รีเฟรชหน้าเว็บ) `);
+            const a = document.createElement('a');
+            a.href = SITE;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = 'เปิดหน้าเว็บ';
+            m.appendChild(a);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+            showMsg($('saveMsg'), 'err', explain(err, true));
+            $('saveBtn').disabled = false;
+        } finally {
+            saving = false;
+        }
+    }
+
+    // ---------- เข้าสู่ระบบ ----------
+    function readToken() {
+        try {
+            return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '';
+        } catch (e) {
+            return '';
+        }
+    }
+    function storeToken(t, remember) {
+        try {
+            localStorage.removeItem(TOKEN_KEY);
+            sessionStorage.removeItem(TOKEN_KEY);
+            if (t) (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, t);
+        } catch (e) {}
+    }
+    function showLogin(message) {
+        $('loginView').hidden = false;
+        $('editView').hidden = true;
+        $('saveBar').hidden = true;
+        $('logoutBtn').hidden = true;
+        showMsg($('loginMsg'), 'err', message || '');
+    }
+    function showEditor() {
+        $('loginView').hidden = true;
+        $('editView').hidden = false;
+        $('saveBar').hidden = false;
+        $('logoutBtn').hidden = false;
+    }
+    async function start(t, remember) {
+        token = t;
+        showEditor();
+        try {
+            await load();
+            if (remember !== undefined) storeToken(t, remember);
+        } catch (err) {
+            if (err.status === 401 || err.status === 404) {
+                storeToken('');
+                showLogin(explain(err));
+            } else {
+                $('statusText').textContent = 'โหลดข้อมูลไม่สำเร็จ';
+                showMsg($('pageMsg'), 'err', explain(err));
+            }
+        }
+    }
+    $('loginBtn').addEventListener('click', () => {
+        const t = $('tokenInput').value.trim();
+        if (!t) return showMsg($('loginMsg'), 'err', 'กรุณาวาง Token ก่อน');
+        $('tokenInput').value = '';
+        start(t, $('rememberInput').checked);
+    });
+    $('tokenInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') $('loginBtn').click();
+    });
+    $('logoutBtn').addEventListener('click', () => {
+        if (data && listChanges().length && !confirm('ยังมีการแก้ไขที่ไม่ได้บันทึก ออกจากระบบเลยไหม?')) return;
+        storeToken('');
+        token = '';
+        original = data = null;
+        $('sections').replaceChildren();
+        showLogin('');
+    });
+    $('reloadBtn').addEventListener('click', async () => {
+        if (data && listChanges().length && !confirm('การแก้ไขที่ยังไม่บันทึกจะหายไป โหลดใหม่เลยไหม?')) return;
+        try {
+            await load();
+        } catch (err) {
+            showMsg($('pageMsg'), 'err', explain(err));
+        }
+    });
+    $('resetBtn').addEventListener('click', () => {
+        if (!confirm('ยกเลิกการแก้ไขทั้งหมดที่ยังไม่บันทึก?')) return;
+        data = clone(original);
+        render();
+    });
+    $('reviewBtn').addEventListener('click', openReview);
+    $('closeSheetBtn').addEventListener('click', () => {
+        $('sheet').hidden = true;
+    });
+    $('sheet').addEventListener('click', (e) => {
+        if (e.target === $('sheet') && !saving) $('sheet').hidden = true;
+    });
+    $('saveBtn').addEventListener('click', save);
+    window.addEventListener('beforeunload', (e) => {
+        if (data && original && listChanges().length) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    const saved = readToken();
+    if (saved) start(saved);
+    else showLogin('');
+})();
+</script>
+</body></html>
