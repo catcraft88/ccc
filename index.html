@@ -25,6 +25,42 @@
 <meta name="twitter:description" content="รับผลิตแทททูชั่วคราว บริการพิมพ์รูปภาพ โพลารอยด์ และอื่นๆ อีกมากมาย">
 <meta name="twitter:image" content="https://catcraft88.github.io/ccc/og-image.png">
 <link rel="icon" href="logo.png">
+<script>
+// ===== ข้อมูลสินค้า/ราคา: โหลดจาก assets/data/products.json (แก้ราคาที่ไฟล์นั้นที่เดียว) =====
+window.cccData = fetch('assets/data/products.json', { cache: 'no-cache' })
+    .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+    })
+    .then(function (d) {
+        window.cccD = d;
+        return d;
+    });
+window.cccData.catch(function () {}); // ข้อความแจ้งเมื่อโหลดไม่สำเร็จอยู่ในสคริปต์ตารางราคา
+// ค่าจากไฟล์ข้อมูลตามเส้นทาง เช่น 'shipping.ems.cost'
+window.cccGet = function (path) {
+    return String(path)
+        .split('.')
+        .reduce(function (o, k) {
+            return o == null ? undefined : o[k];
+        }, window.cccD);
+};
+// แทน {shipping.ems.cost|45} ในข้อความด้วยค่าจริง (ถ้ายังโหลดไม่เสร็จใช้ค่าหลัง |)
+window.cccFillPrices = function (text) {
+    return String(text).replace(/\{([\w.]+)\|([^}]*)\}/g, function (m, path, fallback) {
+        var v = window.cccGet(path);
+        return v == null ? fallback : typeof v === 'number' ? v.toLocaleString('th-TH') : String(v);
+    });
+};
+// เรียก fn(ข้อมูล) เมื่อทั้งหน้าเว็บและข้อมูลพร้อม
+window.cccWithData = function (fn) {
+    function go() {
+        window.cccData.then(fn, function () {}); // กรณีโหลดไม่สำเร็จ แสดงข้อความแจ้งแยกไว้แล้ว
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+    else go();
+};
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -8424,8 +8460,8 @@ try {
       <div class="content-box pcx-glass pcx-order"></div>
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
-      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ใบละ 40฿</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา/ใบ</th></tr></thead><tbody><tr><td>โพลารอยด์ เชกิ (Fujifilm instax mini)</td><td><span class="price-highlight">40฿/ใบ</span></td></tr></tbody></table>
+      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ใบละ <span data-p="products.polaroid.options.0.price">40</span>฿</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <table class="pcx-table" data-price-table="polaroid"></table>
     </details>
   </div>
 </div>
@@ -8459,7 +8495,7 @@ try {
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ทุกขนาด และค่าเคลือบฟิล์ม</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา</th></tr></thead><tbody><tr class="pcx-group"><th colspan="2">รูปติดบัตร (ID Photo)</th></tr><tr><td>1 นิ้ว (2.5 × 3.5 cm) · 12 รูป/ชุด</td><td><span class="price-highlight">12฿/ชุด</span></td></tr><tr><td>1.5 นิ้ว (3 × 4 cm) · 8 รูป/ชุด</td><td><span class="price-highlight">12฿/ชุด</span></td></tr><tr><td>2 นิ้ว (4 × 6 cm) · 4 รูป/ชุด</td><td><span class="price-highlight">10฿/ชุด</span></td></tr><tr class="pcx-group"><th colspan="2">รูปทั่วไป</th></tr><tr><td>Mini Print 2 × 3 นิ้ว · 4 ใบ/ชุด</td><td><span class="price-highlight">10฿/ชุด</span></td></tr><tr><td>Small Print 3 × 4 นิ้ว · 2 ใบ/ชุด</td><td><span class="price-highlight">8฿/ชุด</span></td></tr><tr><td>Photo Booth 2 × 6 นิ้ว · 2 ใบ/ชุด</td><td><span class="price-highlight">8฿/ชุด</span></td></tr><tr><td>Post Card 4 × 6 นิ้ว<br><span class="pcx-dd-note">31 ใบขึ้นไป 7฿/ใบ</span></td><td><span class="price-highlight">8฿/ใบ</span></td></tr><tr><td>Mini Poster A5 (14.8 × 21 cm) · 2 ใบ/ชุด</td><td><span class="price-highlight">30฿/ชุด</span></td></tr><tr><td>Art Print A4 (21 × 29.7 cm)</td><td><span class="price-highlight">30฿/ใบ</span></td></tr><tr class="pcx-group"><th colspan="2">เคลือบฟิล์ม (เพิ่ม)</th></tr><tr><td>ขนาด 1 นิ้ว ถึง A5 (คิดต่อชุด)</td><td><span class="price-highlight">+15฿/ชุด</span></td></tr><tr><td>ขนาด A4</td><td><span class="price-highlight">+30฿/ใบ</span></td></tr></tbody></table>
+      <table class="pcx-table" data-price-table="photoprint"></table>
       <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>ด้าน <span>(Matte)</span></li><li>รุ้ง <span>(Rainbow)</span></li><li>คริสตัล <span>(Crystal)</span></li><li>ดาว <span>(Star)</span></li><li>ละอองดาว <span>(Stardust)</span></li><li>หิมะ <span>(Snow)</span></li><li>หัวใจ <span>(Heart)</span></li><li>กลิตเตอร์ <span>(Glitter)</span></li></ul></div></div>
     </details>
   </div>
@@ -8510,7 +8546,7 @@ try {
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ราคาทุกแบบ และชื่อฟิล์ม/ฟอยล์</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา/ใบ</th></tr></thead><tbody><tr class="pcx-group"><th colspan="2">ไม่เคลือบ</th></tr><tr><td>พิมพ์ 1 ด้าน</td><td><span class="price-highlight">6฿/ใบ</span></td></tr><tr><td>พิมพ์ 2 ด้าน</td><td><span class="price-highlight">10฿/ใบ</span></td></tr><tr class="pcx-group"><th colspan="2">เคลือบฟิล์ม</th></tr><tr><td>พิมพ์ 1 ด้าน + เคลือบ 1 ด้าน</td><td><span class="price-highlight">8฿/ใบ</span></td></tr><tr><td>พิมพ์ 2 ด้าน + เคลือบ 1 ด้าน</td><td><span class="price-highlight">12฿/ใบ</span></td></tr><tr><td>พิมพ์ 2 ด้าน + เคลือบ 2 ด้าน</td><td><span class="price-highlight">14฿/ใบ</span></td></tr><tr class="pcx-group"><th colspan="2">เคลือบฟอยล์</th></tr><tr><td>พิมพ์ 1 ด้าน + ฟอยล์ 1 ด้าน</td><td><span class="price-highlight">12฿/ใบ</span></td></tr><tr><td>พิมพ์ 2 ด้าน + ฟอยล์ 1 ด้าน</td><td><span class="price-highlight">16฿/ใบ</span></td></tr><tr><td>พิมพ์ 2 ด้าน + ฟอยล์ 2 ด้าน</td><td><span class="price-highlight">20฿/ใบ</span></td></tr><tr class="pcx-group"><th colspan="2">ผสมฟิล์มกับฟอยล์</th></tr><tr><td>พิมพ์ 2 ด้าน + ฟิล์ม 1 ด้าน + ฟอยล์ 1 ด้าน</td><td><span class="price-highlight">18฿/ใบ</span></td></tr></tbody></table>
+      <table class="pcx-table" data-price-table="photocard"></table>
       <p class="pcx-table-note">รับจำนวนคู่ 2, 4, 6, 8… ใบ</p>
       <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>มันวาว <span>(Glossy)</span></li><li>ด้าน <span>(Matte)</span></li><li>รุ้ง <span>(Rainbow)</span></li><li>คริสตัล <span>(Crystal)</span></li><li>ดาว <span>(Star)</span></li><li>ละอองดาว <span>(Stardust)</span></li><li>หิมะ <span>(Snow)</span></li><li>หัวใจ <span>(Heart)</span></li><li>กลิตเตอร์ <span>(Glitter)</span></li></ul></div><div><h3>ชนิดฟอยล์</h3><ul><li>ทอง <span>(Gold)</span></li><li>เงิน <span>(Silver)</span></li><li>โฮโลแกรม <span>(Hologram)</span></li></ul></div></div>
     </details>
@@ -8521,7 +8557,7 @@ try {
   <h1 class="page-title bilingual-title"><span class="title-en">Name Card</span><span class="title-th">นามบัตร</span></h1>
   <div class="pcx">
     <details class="pcx-glass pcx-acc pcx-detail">
-      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">รายละเอียดสินค้า</span><span class="pcx-acc-peek">300 แกรม · 1 ชุด = 10 ใบ</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">รายละเอียดสินค้า</span><span class="pcx-acc-peek">300 แกรม · 1 ชุด = <span data-p="products.namecard.piecesPerSet">10</span> ใบ</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="pcx-dl"><div><dt>ประเภท</dt><dd>กระดาษ 300 แกรม</dd></div><div><dt>ขนาด</dt><dd>5.5 × 8.5 cm</dd></div><div><dt>ผิว</dt><dd>ด้าน หรือ เงา</dd></div><div><dt>จำนวน</dt><dd>1 ชุด = 10 ใบ</dd></div><div><dt>เพิ่มเติม</dt><dd>ทำได้ทั้งแนวตั้งและแนวนอนตามไฟล์งาน<br>เคลือบฟิล์มเสริมได้<br>ขนาดอื่นๆ สอบถามได้</dd></div></dl>
     </details>
     <div class="pcx-grid">
@@ -8536,8 +8572,8 @@ try {
       <div class="content-box pcx-glass pcx-order"></div>
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
-      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ราคาต่อชุด (10 ใบ)</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา</th></tr></thead><tbody><tr class="pcx-group"><th colspan="2">ราคาต่อชุด (10 ใบ)</th></tr><tr><td>พิมพ์ 1 ด้าน</td><td><span class="price-highlight">50฿/ชุด</span></td></tr><tr><td>พิมพ์ 2 ด้าน</td><td><span class="price-highlight">80฿/ชุด</span></td></tr><tr class="pcx-group"><th colspan="2">เคลือบฟิล์มเสริม</th></tr><tr><td>เคลือบ 1 ด้าน</td><td><span class="price-highlight">+30฿/ชุด</span></td></tr><tr><td>เคลือบ 2 ด้าน</td><td><span class="price-highlight">+60฿/ชุด</span></td></tr></tbody></table>
+      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ราคาต่อชุด (<span data-p="products.namecard.piecesPerSet">10</span> ใบ)</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <table class="pcx-table" data-price-table="namecard"></table>
       <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>ด้าน <span>(Matte)</span></li><li>รุ้ง <span>(Rainbow)</span></li><li>คริสตัล <span>(Crystal)</span></li><li>ดาว <span>(Star)</span></li><li>ละอองดาว <span>(Stardust)</span></li><li>หิมะ <span>(Snow)</span></li><li>หัวใจ <span>(Heart)</span></li><li>กลิตเตอร์ <span>(Glitter)</span></li></ul></div></div>
     </details>
   </div>
@@ -8568,7 +8604,7 @@ try {
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">พิมพ์ 1 ด้าน / 2 ด้าน</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา/ใบ</th></tr></thead><tbody><tr><td>พิมพ์ 1 ด้าน</td><td><span class="price-highlight">10฿/ใบ</span></td></tr><tr><td>พิมพ์ 2 ด้าน</td><td><span class="price-highlight">18฿/ใบ</span></td></tr></tbody></table>
+      <table class="pcx-table" data-price-table="pvc"></table>
     </details>
   </div>
 </div>
@@ -8598,7 +8634,7 @@ try {
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ราคาต่อแผ่น A4 และค่าไดคัท</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา</th></tr></thead><tbody><tr class="pcx-group"><th colspan="2">ราคาต่อแผ่น A4</th></tr><tr><td>มันวาว (Glossy)</td><td><span class="price-highlight">45฿/แผ่น</span></td></tr><tr><td>ด้าน (Matte)</td><td><span class="price-highlight">45฿/แผ่น</span></td></tr><tr class="pcx-group"><th colspan="2">เพิ่มเติมต่อแผ่น</th></tr><tr><td>เคลือบฟิล์ม</td><td><span class="price-highlight">+30฿</span></td></tr><tr><td>Kiss Cut — ไดคัท 50%</td><td><span class="price-highlight">+10฿</span></td></tr><tr><td>ไดคัท 100% — ตัดทะลุ</td><td><span class="price-highlight">+15฿</span></td></tr><tr><td>ไดคัท 100% — ลายเยอะ/ซับซ้อน</td><td><span class="price-highlight">+20฿</span></td></tr></tbody></table>
+      <table class="pcx-table" data-price-table="sticker"></table>
       <p class="pcx-table-note">สั่งจำนวนมากสอบถามราคาพิเศษได้</p>
       <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>ด้าน <span>(Matte)</span></li><li>รุ้ง <span>(Rainbow)</span></li><li>คริสตัล <span>(Crystal)</span></li><li>ดาว <span>(Star)</span></li><li>ละอองดาว <span>(Stardust)</span></li><li>หิมะ <span>(Snow)</span></li><li>หัวใจ <span>(Heart)</span></li><li>กลิตเตอร์ <span>(Glitter)</span></li></ul></div></div>
     </details>
@@ -8643,8 +8679,8 @@ try {
       <div class="content-box pcx-glass pcx-order"></div>
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
-      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ทุกแบบ 15฿ · ขนาดแต่ละแบบ</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบและขนาด</th><th>ราคา/ชิ้น</th></tr></thead><tbody><tr><td>แบบ 1 ข้าวหลามตัด · 3.5 × 3.5 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 2 สี่เหลี่ยมมุมตัด · 4.1 × 6.2 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 3 สี่เหลี่ยมผืนผ้าขอบมน · 4 × 5.5 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 4 สี่เหลี่ยมผืนผ้า · 3.3 × 6 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 5 ใบโคลเวอร์ · 5 × 5 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 6 ทานตะวัน · 5.6 × 5.6 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 7 วงกลม · 4.2 × 4.7 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 8 หัวใจ · 5 × 5 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr><tr><td>แบบ 9 วงรี · 3.3 × 4.9 cm</td><td><span class="price-highlight">15฿/ชิ้น</span></td></tr></tbody></table>
+      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ทุกแบบ <span data-p="products.keychain.options.0.price">15</span>฿ · ขนาดแต่ละแบบ</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <table class="pcx-table" data-price-table="keychain"></table>
     </details>
   </div>
 </div>
@@ -8674,7 +8710,7 @@ try {
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ธรรมดา / เพิ่ม NFC</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา/ชิ้น</th></tr></thead><tbody><tr><td>แบบธรรมดา ไม่มี NFC</td><td><span class="price-highlight">55฿/ชิ้น</span></td></tr><tr><td>แบบเพิ่ม NFC</td><td><span class="price-highlight">60฿/ชิ้น</span></td></tr></tbody></table>
+      <table class="pcx-table" data-price-table="minicd"></table>
     </details>
   </div>
 </div>
@@ -8699,7 +8735,7 @@ try {
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ปกติ / เคลือบฟิล์ม</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <table class="pcx-table"><thead><tr><th>แบบ</th><th>ราคา/ชิ้น</th></tr></thead><tbody><tr><td>แบบปกติ (มันวาว)</td><td><span class="price-highlight">20฿/ชิ้น</span></td></tr><tr><td>เคลือบฟิล์ม (ทุกชนิด)</td><td><span class="price-highlight">25฿/ชิ้น</span></td></tr></tbody></table>
+      <table class="pcx-table" data-price-table="roundbadge"></table>
       <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>ฟิล์มด้าน</li><li>โฮโลแกรมรุ้ง</li><li>คริสตัล</li><li>ดาว</li><li>ละอองดาว</li><li>หิมะ</li><li>หัวใจ</li><li>กลิตเตอร์</li></ul></div></div>
     </details>
   </div>
@@ -8821,11 +8857,11 @@ try {
         <div class="shipping-options" id="shippingOptions">
           <label class="shipping-option">
             <input type="radio" name="shipping" value="ems" checked="">
-            <span><strong>EMS — 45 บาท</strong><small>จัดส่งประมาณ 1–2 วัน</small></span>
+            <span><strong><span data-p="shipping.ems.label">EMS</span> — <span data-p="shipping.ems.cost">45</span> บาท</strong><small>จัดส่งประมาณ <span data-p="shipping.ems.days">1–2 วัน</span></small></span>
           </label>
           <label class="shipping-option">
             <input type="radio" name="shipping" value="lalamove">
-            <span><strong>Lalamove ส่งด่วน</strong><small>ค่าส่งตามบิล + ค่าเร่งงานเริ่มต้น 50 บาท</small></span>
+            <span><strong><span data-p="shipping.lalamove.label">Lalamove ส่งด่วน</span></strong><small>ค่าส่งตามบิล + ค่าเร่งงานเริ่มต้น <span data-p="shipping.lalamove.rushFee">50</span> บาท</small></span>
           </label>
         </div>
       </div>
@@ -8975,7 +9011,7 @@ try {
     <div class="lg-qa" data-c="file" style="--col:#4f97cc"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a0"><i class="lg-dot"></i><span>สีที่ปริ้นจะตรงกับที่เห็นในหน้าจอ 100% ไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a0"><div><p>อาจมีความคลาดเคลื่อนประมาณ 5–10% ค่ะ เนื่องจากแสงหน้าจอมือถือและคอมพิวเตอร์ของแต่ละคนตั้งค่ามาไม่เหมือนกัน (หน้าจอเป็นแสง RGB แต่งานพิมพ์เป็นหมึก CMYK) แต่ทางร้านจะพยายามปรับค่าให้ใกล้เคียงและสวยที่สุดค่ะ</p></div></div></div>
     <div class="lg-qa" data-c="order" style="--col:#8f78e0"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a1"><i class="lg-dot"></i><span>รับวาดลายแทททูขึ้นมาใหม่เลยไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a1"><div><p>ทางร้าน "รับแกะลายตามรูปตัวอย่าง" ที่ลูกค้าส่งมาให้เท่านั้นค่ะ ยังไม่ได้รับวาดลายขึ้นมาใหม่จากศูนย์นะคะ ลูกค้าสามารถหารูปแบบลายที่ชอบส่งมาให้ทางร้านประเมินและแกะแบบให้ได้เลยค่ะ</p></div></div></div>
     <div class="lg-qa" data-c="file" style="--col:#4f97cc"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a2"><i class="lg-dot"></i><span>ส่งรูปทางไหนภาพถึงจะไม่แตก?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a2"><div><p>แนะนำให้ลูกค้าอัปโหลดรูปภาพความละเอียดสูงลงใน <strong>Google Drive</strong> เปิดสิทธิ์การเข้าถึงเป็น "ทุกคนที่มีลิงก์" แล้วก๊อปปี้ลิงก์ส่งมาให้แม่ค้าทางแชทค่ะ วิธีนี้จะรักษาความคมชัดของภาพได้ดีที่สุดเลยค่ะ</p></div></div></div>
-    <div class="lg-qa" data-c="time" style="--col:#e06f8a"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a3"><i class="lg-dot"></i><span>งานด่วนรับทำภายในกี่วัน?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a3"><div><p>งานด่วน (ค่าเร่งงานเริ่มต้น 50 บาท) ทางร้านจะลัดคิวผลิตให้เสร็จภายใน <strong>1 วัน</strong> ค่ะ และสามารถเรียก Lalamove หรือ Grab มารับได้เลย (ลูกค้าเป็นผู้ชำระค่าส่งตามระยะทาง) รับเฉพาะพื้นที่กรุงเทพฯ และปริมณฑลนะคะ</p></div></div></div>
+    <div class="lg-qa" data-c="time" style="--col:#e06f8a"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a3"><i class="lg-dot"></i><span>งานด่วนรับทำภายในกี่วัน?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a3"><div><p>งานด่วน (ค่าเร่งงานเริ่มต้น <span data-p="shipping.lalamove.rushFee">50</span> บาท) ทางร้านจะลัดคิวผลิตให้เสร็จภายใน <strong>1 วัน</strong> ค่ะ และสามารถเรียก Lalamove หรือ Grab มารับได้เลย (ลูกค้าเป็นผู้ชำระค่าส่งตามระยะทาง) รับเฉพาะพื้นที่กรุงเทพฯ และปริมณฑลนะคะ</p></div></div></div>
     <div class="lg-qa" data-c="time" style="--col:#e06f8a"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a4"><i class="lg-dot"></i><span>ควรสั่งล่วงหน้าก่อนวันใช้งานกี่วัน?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a4"><div><p>แนะนำให้สั่งล่วงหน้าอย่างน้อย <strong>5–7 วันก่อนวันใช้งาน</strong> เพื่อเผื่อเวลาเช็กไฟล์ ผลิต แพ็กสินค้า และจัดส่งค่ะ งานปกติใช้เวลาเตรียมประมาณ <strong>2–4 วันทำการ</strong> ไม่รวมระยะเวลาจัดส่ง</p></div></div></div>
     <div class="lg-qa" data-c="time" style="--col:#e06f8a"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a5"><i class="lg-dot"></i><span>ถ้ามีวันใช้งานใกล้มาก ยังสั่งได้ไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a5"><div><p>สามารถทักสอบถามคิวก่อนได้ค่ะ ร้านจะช่วยประเมินตามประเภทงาน จำนวนชิ้น ไฟล์ที่ส่งมา และรอบจัดส่ง หากเป็นงานเร่งใช้เวลาเตรียมประมาณ <strong>1–2 วันทำการ</strong> และอาจมีค่าเร่งงานเพิ่มเติมค่ะ</p></div></div></div>
     <div class="lg-qa" data-c="ship" style="--col:#2f9f86"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a6"><i class="lg-dot"></i><span>ชำระเงินช่องทางอื่นนอกจาก PromptPay ได้ไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a6"><div><p>ปกติร้านรับชำระผ่าน QR PromptPay ค่ะ หากสะดวกช่องทางอื่น ทักสอบถามร้านทางแชทได้เลย ร้านจะช่วยดูให้ค่ะ</p></div></div></div>
@@ -9933,207 +9969,93 @@ document.addEventListener(
 
 <script>
 // ===== Order: ข้อมูลสินค้า/ราคา, ฟอร์มเพิ่มสินค้า, ตะกร้า, ขั้นตอนสั่งซื้อ, ที่อยู่, ส่งออเดอร์ LINE/Messenger =====
-(function () {
+cccWithData(function (D) {
+    // ราคา/ตัวเลือกทั้งหมดมาจาก assets/data/products.json (D) — แก้ราคาที่ไฟล์นั้นที่เดียว
+    const P = D.products;
     const CART_KEY = 'cccSmartOrderCartV5';
     const META_KEY = 'cccSimpleOrderMetaV1';
+    const rushFee = D.shipping.lalamove.rushFee;
     const shippingOptions = {
         ems: {
-            label: 'EMS',
-            detail: '45 บาท / 1–2 วัน',
-            cost: 45,
+            label: D.shipping.ems.label,
+            detail: `${formatBaht(D.shipping.ems.cost)} / ${D.shipping.ems.days}`,
+            cost: D.shipping.ems.cost,
             extraText: '',
         },
         lalamove: {
-            label: 'Lalamove ส่งด่วน',
-            detail: 'ค่าส่งตามบิล + ค่าเร่งงานเริ่มต้น 50 บาท',
-            cost: 50,
-            extraText: 'ค่าเร่งงานเริ่มต้น 50 บาท ร้านจะแจ้งยอดจริงอีกครั้ง และยอดรวมยังไม่รวมค่าส่ง Lalamove ตามบิลจริง',
+            label: D.shipping.lalamove.label,
+            detail: `ค่าส่งตามบิล + ค่าเร่งงานเริ่มต้น ${formatBaht(rushFee)}`,
+            cost: rushFee,
+            extraText: `ค่าเร่งงานเริ่มต้น ${formatBaht(rushFee)} ร้านจะแจ้งยอดจริงอีกครั้ง และยอดรวมยังไม่รวมค่าส่ง Lalamove ตามบิลจริง`,
         },
     };
+    const optionValues = (list) => list.map((o) => ({ label: o.label, price: o.price }));
+    const labelValues = (list) => list.map((label) => ({ label: label }));
+    const samePrice = (list) => list.every((o) => o.price === list[0].price);
     const productConfigs = {
         polaroid: {
             type: 'generic',
-            title: 'โพลารอยด์ / เชกิ',
-            unitLabel: 'ใบ',
-            groups: [
-                {
-                    key: 'option',
-                    title: 'รูปแบบ',
-                    values: [
-                        {
-                            label: 'โพลารอยด์ เชกิ ฟิล์มแท้ Fujifilm instax mini',
-                            price: 40,
-                        },
-                    ],
-                },
-            ],
+            title: P.polaroid.title,
+            unitLabel: P.polaroid.unit,
+            groups: [{ key: 'option', title: 'รูปแบบ', values: optionValues(P.polaroid.options) }],
         },
         photoprint: {
             type: 'photoprint',
-            title: 'พิมพ์รูป',
+            title: P.photoprint.title,
             unitLabel: 'ใบ',
-            note: 'บางขนาดขายเป็นชุดตามการจัดวางบนกระดาษ • 4×6 จำนวน 31 ใบขึ้นไป ระบบคิดราคา 7 บาท/ใบให้อัตโนมัติ • เคลือบฟิล์ม: 1 นิ้ว ถึง A5 เพิ่มชุดละ 15 บาท, A4 เพิ่มใบละ 30 บาท',
         },
         pvc: {
             type: 'generic',
-            title: 'บัตรพลาสติก PVC',
-            unitLabel: 'ใบ',
+            title: P.pvc.title,
+            unitLabel: P.pvc.unit,
             groups: [
-                {
-                    key: 'option',
-                    title: 'พิมพ์กี่ด้าน',
-                    values: [
-                        {
-                            label: '1 ด้าน',
-                            price: 10,
-                        },
-                        {
-                            label: '2 ด้าน',
-                            price: 18,
-                        },
-                    ],
-                },
-                {
-                    key: 'surface',
-                    title: 'ชนิดผิว',
-                    values: [
-                        {
-                            label: 'ผิวมัน',
-                        },
-                        {
-                            label: 'ผิวด้าน',
-                        },
-                    ],
-                },
+                { key: 'option', title: 'พิมพ์กี่ด้าน', values: optionValues(P.pvc.options) },
+                { key: 'surface', title: 'ชนิดผิว', values: labelValues(P.pvc.surfaces) },
             ],
         },
         sticker: {
             type: 'sticker',
-            title: 'สติ๊กเกอร์',
-            unitLabel: 'แผ่น A4',
-            note: 'ถ้าเป็นงานขนาดพิเศษหรือจำนวนมาก ร้านจะยืนยันราคาอีกครั้ง',
+            title: P.sticker.title,
+            unitLabel: P.sticker.unit,
         },
         keychain: {
             type: 'generic',
-            title: 'พวงกุญแจอะคริลิค',
-            unitLabel: 'ชิ้น',
-            note: 'ทุกแบบราคา 15 บาท/ชิ้น',
-            groups: [
-                {
-                    key: 'option',
-                    title: 'แบบพวงกุญแจ',
-                    values: [
-                        {
-                            label: '1 ข้าวหลามตัด',
-                            price: 15,
-                        },
-                        {
-                            label: '2 สี่เหลี่ยมมุมตัด',
-                            price: 15,
-                        },
-                        {
-                            label: '3 สี่เหลี่ยมผืนผ้าขอบมน',
-                            price: 15,
-                        },
-                        {
-                            label: '4 สี่เหลี่ยมผืนผ้า',
-                            price: 15,
-                        },
-                        {
-                            label: '5 ใบโคลเวอร์',
-                            price: 15,
-                        },
-                        {
-                            label: '6 ทานตะวัน',
-                            price: 15,
-                        },
-                        {
-                            label: '7 วงกลม',
-                            price: 15,
-                        },
-                        {
-                            label: '8 หัวใจ',
-                            price: 15,
-                        },
-                        {
-                            label: '9 วงรี',
-                            price: 15,
-                        },
-                    ],
-                },
-            ],
+            title: P.keychain.title,
+            unitLabel: P.keychain.unit,
+            note: samePrice(P.keychain.options)
+                ? `ทุกแบบราคา ${formatBaht(P.keychain.options[0].price)}/${P.keychain.unit}`
+                : '',
+            groups: [{ key: 'option', title: 'แบบพวงกุญแจ', values: optionValues(P.keychain.options) }],
         },
         minicd: {
             type: 'minicd',
-            title: 'พวงกุญแจซีดีจิ๋ว',
-            unitLabel: 'ชิ้น',
-            note: 'ใส่รูปได้ 5 รูป • แบบ NFC กรุณาระบุลิงก์ที่จะบันทึกลง NFC',
+            title: P.minicd.title,
+            unitLabel: P.minicd.unit,
         },
         roundbadge: {
             type: 'generic',
-            title: 'เข็มกลัดวงกลม',
-            unitLabel: 'ชิ้น',
-            note: 'ขนาด 5.8 × 5.8 cm • แบบเคลือบฟิล์มไม่มีฟอยล์',
-            groups: [
-                {
-                    key: 'option',
-                    title: 'รูปแบบ',
-                    values: [
-                        {
-                            label: 'แบบปกติ (มันวาว)',
-                            price: 20,
-                        },
-                        {
-                            label: 'ฟิล์มด้าน',
-                            price: 25,
-                        },
-                        {
-                            label: 'โฮโลแกรมรุ้ง',
-                            price: 25,
-                        },
-                        {
-                            label: 'คริสตัล',
-                            price: 25,
-                        },
-                        {
-                            label: 'ดาว',
-                            price: 25,
-                        },
-                        {
-                            label: 'ละอองดาว',
-                            price: 25,
-                        },
-                        {
-                            label: 'หิมะ',
-                            price: 25,
-                        },
-                        {
-                            label: 'หัวใจ',
-                            price: 25,
-                        },
-                        {
-                            label: 'กลิตเตอร์',
-                            price: 25,
-                        },
-                    ],
-                },
-            ],
+            title: P.roundbadge.title,
+            unitLabel: P.roundbadge.unit,
+            note: P.roundbadge.note,
+            groups: [{ key: 'option', title: 'รูปแบบ', values: optionValues(P.roundbadge.options) }],
         },
         photocard: {
             type: 'photocard',
-            title: 'โฟโต้การ์ด',
+            title: P.photocard.title,
             unitLabel: 'ใบ',
         },
         namecard: {
             type: 'namecard',
-            title: 'นามบัตร',
+            title: P.namecard.title,
             unitLabel: 'ชุด',
         },
     };
+    const postcardBulk = P.photoprint.postcardBulk;
     function normalizeCartItem(item) {
         const normalized = {
             ...(item || {}),
         };
+        // ตะกร้าแบบเก่า (ก่อนแยกราคาฐาน/ค่าเคลือบ) — ตัวเลขชุดนี้คือราคาเดิมตอนบันทึก ไม่ใช่ราคาปัจจุบัน
         if (normalized.special === '4x6') {
             const legacyBasePrice = Number(normalized.basePrice || 0);
             if (normalized.rawBase === undefined || normalized.rawBase === null || normalized.rawBase === '') {
@@ -10232,7 +10154,10 @@ document.addEventListener(
     function calculateUnitPrice(item) {
         if (isQuote(item)) return 0;
         if (item.special === '4x6') {
-            const dynamicBase = Number(item.qty) >= 31 ? 7 : Number(item.rawBase !== undefined ? item.rawBase : 8);
+            const dynamicBase =
+                Number(item.qty) >= postcardBulk.minQty
+                    ? postcardBulk.price
+                    : Number(item.rawBase !== undefined ? item.rawBase : postcardSize().price);
             return dynamicBase + Number(item.addonPrice || 0);
         }
         return Number(item.basePrice || 0);
@@ -10345,131 +10270,25 @@ document.addEventListener(
             note: config.note || '',
         };
     }
-    const photoprintSizes = [
-        {
-            label: 'ID Photo 1',
-            displayLabel: 'ID Photo 1 — 1 นิ้ว (2.5 × 3.5 cm)',
-            choiceLabel: '1 นิ้ว',
-            price: 12,
-            unitLabel: 'ชุด',
-            piecesPerUnit: 12,
-            unitNote: '12 รูป/ชุด',
-        },
-        {
-            label: 'ID Photo 1.5',
-            displayLabel: 'ID Photo 1.5 — 1.5 นิ้ว (3 × 4 cm)',
-            choiceLabel: '1.5 นิ้ว',
-            price: 12,
-            unitLabel: 'ชุด',
-            piecesPerUnit: 8,
-            unitNote: '8 รูป/ชุด',
-        },
-        {
-            label: 'ID Photo 2',
-            displayLabel: 'ID Photo 2 — 2 นิ้ว (4 × 6 cm)',
-            choiceLabel: '2 นิ้ว',
-            price: 10,
-            unitLabel: 'ชุด',
-            piecesPerUnit: 4,
-            unitNote: '4 รูป/ชุด',
-        },
-        {
-            label: 'Mini Print 2×3',
-            displayLabel: 'Mini Print — 2 × 3 นิ้ว',
-            choiceLabel: '2 × 3',
-            price: 10,
-            unitLabel: 'ชุด',
-            piecesPerUnit: 4,
-            unitNote: '4 ใบ/ชุด',
-        },
-        {
-            label: 'Small Print 3×4',
-            displayLabel: 'Small Print — 3 × 4 นิ้ว',
-            choiceLabel: '3 × 4',
-            price: 8,
-            unitLabel: 'ชุด',
-            piecesPerUnit: 2,
-            unitNote: '2 ใบ/ชุด',
-        },
-        {
-            label: 'Photo Booth 2×6',
-            displayLabel: 'Photo Booth — 2 × 6 นิ้ว',
-            choiceLabel: '2 × 6',
-            price: 8,
-            unitLabel: 'ชุด',
-            piecesPerUnit: 2,
-            unitNote: '2 ใบ/ชุด',
-        },
-        {
-            label: 'Post Card 4×6',
-            displayLabel: 'Post Card — 4 × 6 นิ้ว',
-            choiceLabel: '4 × 6',
-            price: 8,
-            unitLabel: 'ใบ',
-            special: '4x6',
-        },
-        {
-            label: 'Mini Poster A5',
-            displayLabel: 'Mini Poster — A5',
-            choiceLabel: 'A5',
-            price: 30,
-            unitLabel: 'ชุด',
-            piecesPerUnit: 2,
-            unitNote: '2 ใบ/ชุด',
-        },
-        {
-            label: 'A4 Art Print',
-            displayLabel: 'Art Print — A4',
-            choiceLabel: 'A4',
-            price: 30,
-            unitLabel: 'ใบ',
-        },
-    ];
-    const photoprintSurfaces = [
-        {
-            label: 'มันวาว (Glossy)',
-        },
-        {
-            label: 'กึ่งมันกึ่งด้าน (Semi-Gloss)',
-        },
-        {
-            label: 'ด้านทราย (Luster)',
-        },
-    ];
-    const filmTypeOptions = [
-        {
-            label: 'ด้าน (Matte)',
-            value: 'Matte',
-        },
-        {
-            label: 'รุ้ง (Rainbow)',
-            value: 'Rainbow',
-        },
-        {
-            label: 'คริสตัล (Crystal)',
-            value: 'Crystal',
-        },
-        {
-            label: 'ดาว (Star)',
-            value: 'Star',
-        },
-        {
-            label: 'ละอองดาว (Stardust)',
-            value: 'Stardust',
-        },
-        {
-            label: 'หิมะ (Snow)',
-            value: 'Snow',
-        },
-        {
-            label: 'หัวใจ (Heart)',
-            value: 'Heart',
-        },
-        {
-            label: 'กลิตเตอร์ (Glitter)',
-            value: 'Glitter',
-        },
-    ];
+    const photoprintSizes = P.photoprint.sizes.map((s) => {
+        const size = {
+            label: s.label,
+            displayLabel: s.displayLabel,
+            choiceLabel: s.choiceLabel,
+            price: s.price,
+            unitLabel: s.unit,
+        };
+        if (s.piecesPerUnit) size.piecesPerUnit = s.piecesPerUnit;
+        if (s.unitNote) size.unitNote = s.unitNote;
+        if (s.special) size.special = s.special;
+        return size;
+    });
+    function postcardSize() {
+        return photoprintSizes.find((s) => s.special === '4x6') || { price: 0 };
+    }
+    const photoprintSurfaces = labelValues(P.photoprint.surfaces);
+    const filmTypeOptions = D.filmTypes.map((f) => ({ label: f.label, value: f.value }));
+    const laminateNote = `เคลือบฟิล์ม: 1 นิ้ว ถึง A5 เพิ่มชุดละ ${formatBaht(P.photoprint.laminate.upToA5)}, A4 เพิ่มใบละ ${formatBaht(P.photoprint.laminate.a4)}`;
     function photoprintState(formEl) {
         const defaultState = {
             sizeIndex: 6,
@@ -10488,7 +10307,7 @@ document.addEventListener(
     }
     function photoprintLaminateAdd(size) {
         if (!size) return 0;
-        return size.label.includes('A4') ? 30 : 15;
+        return size.label.includes('A4') ? P.photoprint.laminate.a4 : P.photoprint.laminate.upToA5;
     }
     function photoprintSummary(formEl) {
         const state = photoprintState(formEl);
@@ -10498,7 +10317,7 @@ document.addEventListener(
         const film = filmTypeOptions[state.filmIndex];
         const qty = getQty(formEl);
         let base = size.price;
-        if (size.special === '4x6' && qty >= 31) base = 7;
+        if (size.special === '4x6' && qty >= postcardBulk.minQty) base = postcardBulk.price;
         const laminateAdd = state.laminate === 'yes' ? photoprintLaminateAdd(size) : 0;
         const unitPrice = base + laminateAdd;
         const unitLabel = size.unitLabel || 'ใบ';
@@ -10508,9 +10327,12 @@ document.addEventListener(
         if (state.laminate === 'yes') detail += ` เคลือบ (${shortLabel(film.label)})`;
         const notes = [];
         if (size.unitNote) notes.push(size.unitNote);
-        if (size.special === '4x6') notes.push('4×6 จำนวน 31 ใบขึ้นไป ระบบคิดราคา 7 บาท/ใบให้อัตโนมัติ');
+        if (size.special === '4x6')
+            notes.push(
+                `4×6 จำนวน ${postcardBulk.minQty} ใบขึ้นไป ระบบคิดราคา ${formatBaht(postcardBulk.price)}/ใบให้อัตโนมัติ`,
+            );
         return {
-            product: 'พิมพ์รูป',
+            product: P.photoprint.title,
             detail: detail,
             qty: qty,
             unitLabel: unitLabel,
@@ -10557,7 +10379,7 @@ document.addEventListener(
         const qtyNote = formEl.querySelector('[data-photoprint-qty-note]');
         if (qtyNote) {
             const setText = size.unitNote ? `${size.unitNote} • ` : '';
-            qtyNote.textContent = `${setText}เคลือบฟิล์ม: 1 นิ้ว ถึง A5 เพิ่มชุดละ 15 บาท, A4 เพิ่มใบละ 30 บาท • ยังไม่รวมค่าส่ง`;
+            qtyNote.textContent = `${setText}${laminateNote} • ยังไม่รวมค่าส่ง`;
         }
     }
     function renderPhotoprintForm() {
@@ -10572,7 +10394,7 @@ document.addEventListener(
                     <button type="button" class="qty-btn" data-qty-plus>+</button>
                 </div>
             </div>
-            <p class="order-small-note" data-photoprint-qty-note>เคลือบฟิล์ม: 1 นิ้ว ถึง A5 เพิ่มชุดละ 15 บาท, A4 เพิ่มใบละ 30 บาท • ยังไม่รวมค่าส่ง</p>
+            <p class="order-small-note" data-photoprint-qty-note>${laminateNote} • ยังไม่รวมค่าส่ง</p>
             <div class="order-current-summary" data-current-summary></div>
             <div class="order-add-actions">
                 <button type="button" class="add-order-btn" data-add-cart>เพิ่มลงรายการ</button>
@@ -10580,92 +10402,20 @@ document.addEventListener(
                 <span data-cart-hint style="font-size:var(--fs-sm); color:var(--text-muted);"></span>
             </div>`;
     }
-    const PCX_FILMS = [
-        {
-            name: 'มันวาว',
-            kind: 'film',
-            img: 0,
-        },
-        {
-            name: 'ด้าน',
-            kind: 'film',
-            img: 1,
-        },
-        {
-            name: 'รุ้ง',
-            kind: 'film',
-            img: 2,
-        },
-        {
-            name: 'คริสตัล',
-            kind: 'film',
-            img: 3,
-        },
-        {
-            name: 'ดาว',
-            kind: 'film',
-            img: 4,
-        },
-        {
-            name: 'ละอองดาว',
-            kind: 'film',
-            img: 5,
-        },
-        {
-            name: 'หิมะ',
-            kind: 'film',
-            img: 6,
-        },
-        {
-            name: 'หัวใจ',
-            kind: 'film',
-            img: 7,
-        },
-        {
-            name: 'กลิตเตอร์',
-            kind: 'film',
-            img: 8,
-        },
-    ];
-    const PCX_FOILS = [
-        {
-            name: 'ฟอยล์ทอง',
-            short: 'ทอง',
-            kind: 'foil',
-            img: 9,
-        },
-        {
-            name: 'ฟอยล์เงิน',
-            short: 'เงิน',
-            kind: 'foil',
-            img: 10,
-        },
-        {
-            name: 'ฟอยล์โฮโลแกรม',
-            short: 'โฮโลแกรม',
-            kind: 'foil',
-            img: 11,
-        },
-    ];
+    // img = ลำดับรูปในแกลเลอรี่หน้าโฟโต้การ์ด (ฟิล์มก่อน แล้วต่อด้วยฟอยล์)
+    const PCX_FILMS = P.photocard.films.map((name, i) => ({ name: name, kind: 'film', img: i }));
+    const PCX_FOILS = P.photocard.foils.map((f, i) => ({
+        name: f.name,
+        short: f.short,
+        kind: 'foil',
+        img: PCX_FILMS.length + i,
+    }));
     const PCX_ALL = PCX_FILMS.concat(PCX_FOILS);
-    const PCX_OPTS = {
-        normal: [
-            ['พิมพ์ 1 ด้าน', 6],
-            ['พิมพ์ 2 ด้าน', 10],
-        ],
-        film: [
-            ['พิมพ์ 1 ด้าน + เคลือบ 1 ด้าน', 8],
-            ['พิมพ์ 2 ด้าน + เคลือบ 1 ด้าน', 12],
-            ['พิมพ์ 2 ด้าน + เคลือบ 2 ด้าน', 14],
-        ],
-        foil: [
-            ['พิมพ์ 1 ด้าน + ฟอยล์ 1 ด้าน', 12],
-            ['พิมพ์ 2 ด้าน + ฟอยล์ 1 ด้าน', 16],
-            ['พิมพ์ 2 ด้าน + ฟอยล์ 2 ด้าน', 20],
-        ],
-        mix: [['พิมพ์ 2 ด้าน + ฟิล์ม 1 ด้าน + ฟอยล์ 1 ด้าน', 18]],
-    };
     const PCX_TYPES = ['normal', 'film', 'foil', 'mix'];
+    const PCX_OPTS = {};
+    PCX_TYPES.forEach((t) => {
+        PCX_OPTS[t] = P.photocard.options[t].items.map((o) => [o.label, o.price]);
+    });
     function pcxFind(name) {
         return PCX_ALL.find((v) => v.name === name) || null;
     }
@@ -10776,7 +10526,7 @@ document.addEventListener(
         const qty = getQty(formEl);
         const isEvenQty = qty >= 2 && qty % 2 === 0;
         return {
-            product: 'โฟโต้การ์ด',
+            product: P.photocard.title,
             detail: photocardDetail(state),
             qty: qty,
             qtyText: `${qty} ใบ`,
@@ -10792,16 +10542,7 @@ document.addEventListener(
             validationMessage: isEvenQty ? '' : 'โฟโต้การ์ดรับจำนวนคู่ กรุณากรอก 2, 4, 6, 8… ใบ',
         };
     }
-    const stickerMaterialOptions = [
-        {
-            label: 'มันวาว (Glossy)',
-            price: 45,
-        },
-        {
-            label: 'ด้าน (Matte)',
-            price: 45,
-        },
-    ];
+    const stickerMaterialOptions = optionValues(P.sticker.materials);
     const stickerCoatingOptions = [
         {
             label: 'ไม่เคลือบ',
@@ -10812,25 +10553,8 @@ document.addEventListener(
             value: 'yes',
         },
     ];
-    const stickerCutOptions = [
-        {
-            label: 'ไม่ไดคัท',
-            price: 0,
-        },
-        {
-            label: 'Kiss Cut — ไดคัท 50%',
-            price: 10,
-        },
-        {
-            label: 'ไดคัท 100% — ตัดทะลุ',
-            price: 15,
-        },
-        {
-            label: 'ไดคัท 100% — ลายเยอะ/ซับซ้อน',
-            price: 20,
-        },
-    ];
-    const stickerFilmAddPrice = 30;
+    const stickerCutOptions = optionValues(P.sticker.cuts);
+    const stickerFilmAddPrice = P.sticker.filmAdd;
     function stickerState(formEl) {
         const defaultState = {
             materialIndex: 0,
@@ -10868,10 +10592,10 @@ document.addEventListener(
         detail += ` ${cut.label}`;
         const unitPrice = material.price + cut.price + (hasFilm ? stickerFilmAddPrice : 0);
         return {
-            product: 'สติ๊กเกอร์',
+            product: P.sticker.title,
             detail: detail,
             qty: getQty(formEl),
-            unitLabel: 'แผ่น A4',
+            unitLabel: P.sticker.unit,
             unitPrice: unitPrice,
             basePrice: unitPrice,
             special: '',
@@ -10933,14 +10657,14 @@ document.addEventListener(
             </div>
             <div data-sticker-dynamic></div>
             <div class="order-choice-section">
-                <div class="order-choice-title">จำนวน (แผ่น A4)</div>
+                <div class="order-choice-title">จำนวน (${P.sticker.unit})</div>
                 <div class="qty-control">
                     <button type="button" class="qty-btn" data-qty-minus>-</button>
                     <input type="number" inputmode="numeric" min="1" step="1" value="1" data-cart-qty>
                     <button type="button" class="qty-btn" data-qty-plus>+</button>
                 </div>
             </div>
-            <p class="order-small-note">เคลือบฟิล์ม +30 บาท/แผ่น • สั่งจำนวนมากสามารถสอบถามราคาพิเศษได้</p>
+            <p class="order-small-note">เคลือบฟิล์ม +${formatBaht(stickerFilmAddPrice)}/แผ่น • สั่งจำนวนมากสามารถสอบถามราคาพิเศษได้</p>
             <div class="order-current-summary" data-current-summary></div>
             <div class="order-add-actions">
                 <button type="button" class="add-order-btn" data-add-cart>เพิ่มลงรายการ</button>
@@ -10948,19 +10672,9 @@ document.addEventListener(
                 <span data-cart-hint style="font-size:var(--fs-sm); color:var(--text-muted);"></span>
             </div>`;
     }
-    const namecardSizes = [
-        {
-            label: '5.5 × 8.5 cm',
-        },
-    ];
-    const namecardSurfaces = [
-        {
-            label: 'ด้าน (Matte)',
-        },
-        {
-            label: 'เงา (Glossy)',
-        },
-    ];
+    const namecardSizes = labelValues(P.namecard.sizes);
+    const namecardSurfaces = labelValues(P.namecard.surfaces);
+    const namecardPieces = P.namecard.piecesPerSet;
     function namecardState(formEl) {
         const defaultState = {
             sizeIndex: 0,
@@ -10982,8 +10696,8 @@ document.addEventListener(
         return state;
     }
     function namecardPrice(state) {
-        const base = state.printSides === '2' ? 80 : 50;
-        const filmAdd = state.coating === '2' ? 60 : state.coating === '1' ? 30 : 0;
+        const base = P.namecard.printPrice[state.printSides === '2' ? '2' : '1'];
+        const filmAdd = state.coating === '2' || state.coating === '1' ? P.namecard.coatingAdd[state.coating] : 0;
         return base + filmAdd;
     }
     function namecardSummary(formEl) {
@@ -10997,17 +10711,17 @@ document.addEventListener(
         }
         const qty = getQty(formEl);
         return {
-            product: 'นามบัตร',
+            product: P.namecard.title,
             detail: detail,
             qty: qty,
-            qtyText: `${qty} ชุด (${qty * 10} ใบ)`,
-            piecesPerUnit: 10,
+            qtyText: `${qty} ชุด (${qty * namecardPieces} ใบ)`,
+            piecesPerUnit: namecardPieces,
             unitLabel: 'ชุด',
             unitPrice: namecardPrice(state),
             basePrice: namecardPrice(state),
             special: '',
             requiresQuote: false,
-            note: '1 ชุด = 10 ใบ',
+            note: `1 ชุด = ${namecardPieces} ใบ`,
         };
     }
     function renderNamecardDynamicChoices(formEl) {
@@ -11064,7 +10778,7 @@ document.addEventListener(
                     <button type="button" class="qty-btn" data-qty-plus>+</button>
                 </div>
             </div>
-            <p class="order-small-note">1 ชุด = 10 ใบ • เคลือบ 1 ด้าน +30 บาท/ชุด, เคลือบ 2 ด้าน +60 บาท/ชุด</p>
+            <p class="order-small-note">1 ชุด = ${namecardPieces} ใบ • เคลือบ 1 ด้าน +${formatBaht(P.namecard.coatingAdd['1'])}/ชุด, เคลือบ 2 ด้าน +${formatBaht(P.namecard.coatingAdd['2'])}/ชุด</p>
             <div class="order-current-summary" data-current-summary></div>
             <div class="order-add-actions">
                 <button type="button" class="add-order-btn" data-add-cart>เพิ่มลงรายการ</button>
@@ -11088,15 +10802,15 @@ document.addEventListener(
         const hasNfc = state.nfcIndex === 1;
         const link = state.nfcLink.trim();
         return {
-            product: 'พวงกุญแจซีดีจิ๋ว',
+            product: P.minicd.title,
             detail: hasNfc ? `เพิ่ม NFC${link ? ` — ลิงก์: ${link}` : ''}` : 'แบบธรรมดา (ไม่มี NFC)',
             qty: getQty(formEl),
-            unitLabel: 'ชิ้น',
-            unitPrice: hasNfc ? 60 : 55,
-            basePrice: hasNfc ? 60 : 55,
+            unitLabel: P.minicd.unit,
+            unitPrice: hasNfc ? P.minicd.nfcPrice : P.minicd.price,
+            basePrice: hasNfc ? P.minicd.nfcPrice : P.minicd.price,
             special: '',
             requiresQuote: false,
-            note: 'ขนาด 4.5 × 5 cm • ใส่รูปได้ 5 รูป',
+            note: P.minicd.note,
             validationMessage: hasNfc && !link ? 'กรุณาใส่ลิงก์สำหรับ NFC ก่อนเพิ่มลงรายการ' : '',
         };
     }
@@ -11134,14 +10848,14 @@ document.addEventListener(
             </div>
             <div data-minicd-dynamic></div>
             <div class="order-choice-section">
-                <div class="order-choice-title">จำนวน (ชิ้น)</div>
+                <div class="order-choice-title">จำนวน (${P.minicd.unit})</div>
                 <div class="qty-control">
                     <button type="button" class="qty-btn" data-qty-minus>-</button>
                     <input type="number" inputmode="numeric" min="1" step="1" value="1" data-cart-qty>
                     <button type="button" class="qty-btn" data-qty-plus>+</button>
                 </div>
             </div>
-            <p class="order-small-note">แบบธรรมดา 55 บาท/ชิ้น • แบบเพิ่ม NFC 60 บาท/ชิ้น</p>
+            <p class="order-small-note">แบบธรรมดา ${formatBaht(P.minicd.price)}/${P.minicd.unit} • แบบเพิ่ม NFC ${formatBaht(P.minicd.nfcPrice)}/${P.minicd.unit}</p>
             <div class="order-current-summary" data-current-summary></div>
             <div class="order-add-actions">
                 <button type="button" class="add-order-btn" data-add-cart>เพิ่มลงรายการ</button>
@@ -11898,7 +11612,9 @@ document.addEventListener(
         const ship = shippingOptions[currentShippingKey()] || shippingOptions.ems;
         const grand = subtotal + ship.cost;
         const shippingText =
-            currentShippingKey() === 'lalamove' ? 'ค่าเร่งงานเริ่มต้น 50 บาท (ค่าส่งตามบิล)' : formatBaht(ship.cost);
+            currentShippingKey() === 'lalamove'
+                ? `ค่าเร่งงานเริ่มต้น ${formatBaht(rushFee)} (ค่าส่งตามบิล)`
+                : formatBaht(ship.cost);
         const grandText = currentShippingKey() === 'lalamove' ? `${formatBaht(grand)} + ค่าส่งตามบิล` : formatBaht(grand);
         totalBox.innerHTML = `
             <div class="summary-row"><span>ยอดสินค้า</span><strong>${formatBaht(subtotal)}</strong></div>
@@ -12519,7 +12235,9 @@ document.addEventListener(
         const subtotal = cartSubtotal();
         const grand = subtotal + ship.cost;
         const isLalamove = shippingKey === 'lalamove';
-        const shippingSummaryText = isLalamove ? 'ค่าเร่งงานเริ่มต้น 50.- + ค่าส่งตามบิลจริง' : formatBahtMsg(ship.cost);
+        const shippingSummaryText = isLalamove
+            ? `ค่าเร่งงานเริ่มต้น ${formatBahtMsg(rushFee)} + ค่าส่งตามบิลจริง`
+            : formatBahtMsg(ship.cost);
         const grandText = isLalamove ? `${formatBahtMsg(grand)} + ค่าส่งตามบิลจริง` : formatBahtMsg(grand);
         const deliveryAddress = buildFullDeliveryAddress(meta);
         const lines = [];
@@ -12694,7 +12412,7 @@ document.addEventListener(
             2600,
         );
     }
-    document.addEventListener('DOMContentLoaded', function () {
+    (function () {
         renderAddForms();
         renderCart();
         updateCartBadge();
@@ -12869,6 +12587,125 @@ document.addEventListener(
                 el.click();
             }
         });
+    })();
+});
+</script>
+
+<script>
+// ===== ตารางราคาหน้าสินค้า + ตัวเลขราคาในหน้าเว็บ: สร้างจาก assets/data/products.json =====
+(function () {
+    const PRICE_TABLES = {
+        polaroid: (p) => [
+            ['แบบ', `ราคา/${p.unit}`],
+            p.options.map((o) => row(o.tableLabel || o.label, baht(o.price, p.unit))),
+        ],
+        photoprint: (p) => {
+            const rows = [];
+            let lastGroup = null;
+            p.sizes.forEach((s) => {
+                if (s.group && s.group !== lastGroup) rows.push(group(s.group));
+                lastGroup = s.group;
+                let label = s.tableLabel || s.displayLabel || s.label;
+                if (s.special === '4x6')
+                    label += `<br><span class="pcx-dd-note">${p.postcardBulk.minQty} ใบขึ้นไป ${baht(p.postcardBulk.price, 'ใบ')}</span>`;
+                rows.push(row(label, baht(s.price, s.unit)));
+            });
+            rows.push(group('เคลือบฟิล์ม (เพิ่ม)'));
+            rows.push(row('ขนาด 1 นิ้ว ถึง A5 (คิดต่อชุด)', '+' + baht(p.laminate.upToA5, 'ชุด')));
+            rows.push(row('ขนาด A4', '+' + baht(p.laminate.a4, 'ใบ')));
+            return [['แบบ', 'ราคา'], rows];
+        },
+        photocard: (p) => [
+            ['แบบ', 'ราคา/ใบ'],
+            ['normal', 'film', 'foil', 'mix'].flatMap((t) =>
+                [group(p.options[t].group)].concat(p.options[t].items.map((o) => row(o.label, baht(o.price, 'ใบ')))),
+            ),
+        ],
+        namecard: (p) => [
+            ['แบบ', 'ราคา'],
+            [
+                group(`ราคาต่อชุด (${p.piecesPerSet} ใบ)`),
+                row('พิมพ์ 1 ด้าน', baht(p.printPrice['1'], 'ชุด')),
+                row('พิมพ์ 2 ด้าน', baht(p.printPrice['2'], 'ชุด')),
+                group('เคลือบฟิล์มเสริม'),
+                row('เคลือบ 1 ด้าน', '+' + baht(p.coatingAdd['1'], 'ชุด')),
+                row('เคลือบ 2 ด้าน', '+' + baht(p.coatingAdd['2'], 'ชุด')),
+            ],
+        ],
+        pvc: (p) => [
+            ['แบบ', `ราคา/${p.unit}`],
+            p.options.map((o) => row(o.tableLabel || o.label, baht(o.price, p.unit))),
+        ],
+        sticker: (p) => [
+            ['แบบ', 'ราคา'],
+            [group(`ราคาต่อ${p.unit}`)]
+                .concat(p.materials.map((o) => row(o.label, baht(o.price, 'แผ่น'))))
+                .concat([group('เพิ่มเติมต่อแผ่น'), row('เคลือบฟิล์ม', '+' + baht(p.filmAdd))])
+                .concat(p.cuts.filter((o) => o.price > 0).map((o) => row(o.label, '+' + baht(o.price)))),
+        ],
+        keychain: (p) => [
+            ['แบบและขนาด', `ราคา/${p.unit}`],
+            p.options.map((o) => row(`แบบ ${o.label}${o.size ? ' · ' + o.size : ''}`, baht(o.price, p.unit))),
+        ],
+        minicd: (p) => [
+            ['แบบ', `ราคา/${p.unit}`],
+            [row('แบบธรรมดา ไม่มี NFC', baht(p.price, p.unit)), row('แบบเพิ่ม NFC', baht(p.nfcPrice, p.unit))],
+        ],
+        roundbadge: (p) => {
+            const [first, ...films] = p.options;
+            const same = films.length && films.every((o) => o.price === films[0].price);
+            return [
+                ['แบบ', `ราคา/${p.unit}`],
+                [row(first.label, baht(first.price, p.unit))].concat(
+                    same
+                        ? [row('เคลือบฟิล์ม (ทุกชนิด)', baht(films[0].price, p.unit))]
+                        : films.map((o) => row(o.label, baht(o.price, p.unit))),
+                ),
+            ];
+        },
+    };
+    function baht(n, unit) {
+        return Number(n).toLocaleString('th-TH') + '฿' + (unit ? '/' + unit : '');
+    }
+    function row(label, price) {
+        return `<tr><td>${label}</td><td><span class="price-highlight">${price}</span></td></tr>`;
+    }
+    function group(title) {
+        return `<tr class="pcx-group"><th colspan="2">${title}</th></tr>`;
+    }
+    window.cccPriceTableHtml = function (key, D) {
+        const make = PRICE_TABLES[key];
+        if (!make || !D.products[key]) return '';
+        const [head, rows] = make(D.products[key]);
+        return `<thead><tr><th>${head[0]}</th><th>${head[1]}</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+    };
+    cccWithData(function (D) {
+        document.querySelectorAll('[data-price-table]').forEach((table) => {
+            table.innerHTML = window.cccPriceTableHtml(table.dataset.priceTable, D);
+        });
+        document.querySelectorAll('[data-p]').forEach((el) => {
+            const v = window.cccGet(el.dataset.p);
+            if (v != null) el.textContent = typeof v === 'number' ? v.toLocaleString('th-TH') : String(v);
+        });
+    });
+    // โหลดไฟล์ข้อมูลไม่สำเร็จ: แจ้งในหน้าสินค้าแทนตารางราคา/ฟอร์มสั่งซื้อ
+    window.cccData.catch(function (error) {
+        console.error('โหลดข้อมูลสินค้าไม่สำเร็จ', error);
+        function show() {
+            const msg = 'โหลดข้อมูลราคาไม่สำเร็จ กรุณารีเฟรชหน้าอีกครั้ง';
+            document.querySelectorAll('[data-price-table]').forEach((table) => {
+                table.innerHTML = `<tbody><tr><td>${msg}</td></tr></tbody>`;
+                const box = table.closest('.page-section') && table.closest('.page-section').querySelector('.content-box');
+                if (box && !box.querySelector('.ccc-data-error')) {
+                    const p = document.createElement('p');
+                    p.className = 'order-small-note ccc-data-error';
+                    p.textContent = msg;
+                    box.appendChild(p);
+                }
+            });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+        else show();
     });
 })();
 </script>
@@ -14006,12 +13843,12 @@ document.addEventListener(
         time: [
             'งานปกติเตรียมประมาณ 2–4 วันทำการ (ไม่รวมจัดส่ง)',
             'แนะนำสั่งล่วงหน้า 5–7 วันก่อนวันใช้งาน',
-            'งานด่วนเสร็จภายใน 1 วัน ค่าเร่งงานเริ่มต้น 50 บาท',
+            'งานด่วนเสร็จภายใน 1 วัน ค่าเร่งงานเริ่มต้น {shipping.lalamove.rushFee|50} บาท',
             'งานด่วนรับเฉพาะกรุงเทพฯ และปริมณฑล เรียก Lalamove หรือ Grab มารับ',
         ],
         ship: [
-            'EMS 45 บาท ปกติถึงใน 1–2 วันหลังร้านส่งของออก',
-            'Lalamove ส่งด่วน: ค่าส่งตามบิล + ค่าเร่งงานเริ่มต้น 50 บาท',
+            '{shipping.ems.label|EMS} {shipping.ems.cost|45} บาท ปกติถึงใน {shipping.ems.days|1–2 วัน}หลังร้านส่งของออก',
+            '{shipping.lalamove.label|Lalamove ส่งด่วน}: ค่าส่งตามบิล + ค่าเร่งงานเริ่มต้น {shipping.lalamove.rushFee|50} บาท',
             'ชำระผ่าน QR PromptPay ที่ร้านส่งให้ทางแชท',
             'ชำระเต็มจำนวน ไม่มีมัดจำ',
             'ร้านแจ้งเลขพัสดุให้ทางแชทหลังจัดส่ง',
@@ -14049,7 +13886,7 @@ document.addEventListener(
             const ol = document.createElement('ol');
             STEPS[id].forEach(function (text) {
                 const li = document.createElement('li');
-                li.textContent = text;
+                li.textContent = window.cccFillPrices ? window.cccFillPrices(text) : text;
                 ol.appendChild(li);
             });
             guide.replaceChildren(h, ol);
