@@ -11441,8 +11441,10 @@ cccWithData(function (D) {
         if (!response.ok) throw new Error('address-data-response');
         return response.json();
     }
+    let thaiAddressUpgradeStarted = false;
     async function tryUpgradeThaiAddressDataFromCDN() {
-        if (!window.fetch) return;
+        if (!window.fetch || thaiAddressUpgradeStarted) return;
+        thaiAddressUpgradeStarted = true;
         try {
             const rows = await fetchJson('address.json');
             const mapped = mapThaiAddressRows(
@@ -11456,6 +11458,11 @@ cccWithData(function (D) {
             if (mapped.length > thaiAddressList.length) {
                 thaiAddressList = mapped;
                 thaiAddressLoaded = true;
+                // ถ้าลูกค้ากำลังพิมพ์อยู่ระหว่างโหลด ให้แสดงรายการแนะนำจากข้อมูลชุดเต็มทันที
+                const active = document.activeElement;
+                if (active && active.closest && active.closest('.address-autocomplete-field') && active.value) {
+                    renderAddressSuggestions(active);
+                }
             }
         } catch (error) {}
         setAddressStatus('เลือกจากรายการแนะนำ หรือพิมพ์เองได้ทุกช่อง', 'ready');
@@ -11467,7 +11474,6 @@ cccWithData(function (D) {
         thaiAddressLoaded = thaiAddressList.length > 0;
         thaiAddressLoading = false;
         setAddressStatus('เลือกจากรายการแนะนำ หรือพิมพ์เองได้ทุกช่อง', 'ready');
-        tryUpgradeThaiAddressDataFromCDN();
     }
     function clearAddressSuggestions() {
         const { suggestions: suggestions } = getAddressInputs();
@@ -11565,6 +11571,8 @@ cccWithData(function (D) {
                 saveMetaFromInputs();
             });
             input.addEventListener('focus', function () {
+                // โหลด address.json (ตำบลทั้งประเทศ) เมื่อเริ่มกรอกที่อยู่ครั้งแรกเท่านั้น
+                tryUpgradeThaiAddressDataFromCDN();
                 if (input.value) renderAddressSuggestions(input);
             });
         });
