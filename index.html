@@ -7,6 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/images/cat/home-body.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/cat/home-ear-l.webp">
+<link rel="preload" as="image" href="assets/images/cat/home-ear-r.webp">
+<link rel="preload" as="image" href="assets/images/cat/home-eyes.webp">
+<link rel="preload" as="image" href="assets/images/cat/home-paws.webp">
 <title>CCC 猫 Cat Craft Custom</title>
 <meta name="ccc-version" content="v73">
 <meta name="description" content="รับผลิตแทททูชั่วคราว บริการพิมพ์รูปภาพ โพลารอยด์ และอื่นๆ อีกมากมาย — Temporary Tattoo, Photo Print, Photo Card, Name Card, PVC Card, Sticker, Acrylic Keychain, Mini CD Keychain และ Round Badge">
@@ -7636,6 +7641,20 @@ html body.dark-theme .ccc-review-cover:not(.has-image)::after {
   html body .ccc-review-cover img { transition: none; transform: none; }
   html body .ccc-review-cover:not(.has-image)::after { animation: none; }
 }
+/* v81: แมวหน้าแรก: ซ่อนจนกว่าทุกชิ้นจะโหลดครบ แล้วค่อยโผล่ขึ้นจากหลังกล่องทีเดียว */
+html body .ccat-peek:not(.is-ready) .ccat-clip,
+html body .ccat-peek:not(.is-ready) .ccat-paws,
+html body .ccat-peek:not(.is-ready) .ccat-spark { opacity: 0; }
+html body .ccat-peek.is-ready .ccat-clip { animation: ccatShow 0.3s ease-out backwards; }
+html body .ccat-peek.is-ready .ccat-head { animation: ccatRise 0.95s cubic-bezier(0.3, 1.15, 0.5, 1) backwards; }
+html body .ccat-peek.is-ready .ccat-paws { animation: ccatPaws 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) 0.32s backwards; }
+@keyframes ccatShow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ccatRise { from { transform: translateY(72%); } to { transform: translateY(0); } }
+@keyframes ccatPaws { from { opacity: 0; transform: translateY(26%); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  html body .ccat-peek.is-ready .ccat-head,
+  html body .ccat-peek.is-ready .ccat-paws { animation: ccatShow 0.3s ease-out backwards; }
+}
 </style>
 </head>
 <body>
@@ -13686,13 +13705,38 @@ cccWithData(function (D) {
     const cat = document.querySelector('.ccat-peek');
     if (!cat) return;
     const head = cat.querySelector('.ccat-head');
+    // รอให้ทุกชิ้น (หู / ตัว / ตา / อุ้งเท้า) โหลดครบก่อน แล้วค่อยโผล่ขึ้นมาพร้อมกันทีเดียว
+    (function revealWhenLoaded() {
+        let shown = false;
+        const show = function () {
+            if (shown) return;
+            shown = true;
+            requestAnimationFrame(function () { cat.classList.add('is-ready'); });
+            // โผล่ขึ้นมานิ่งๆ ให้เห็นก่อน แล้วค่อยแอบมุดลง-มองรอบแรก
+            setTimeout(function () { if (canMove()) peek(); }, 3500);
+        };
+        const layers = Array.prototype.slice.call(cat.querySelectorAll('img')).map(function (img) {
+            const done = img.complete && img.naturalWidth
+                ? Promise.resolve()
+                : new Promise(function (res) {
+                      img.addEventListener('load', res, { once: true });
+                      img.addEventListener('error', res, { once: true });
+                  });
+            return done.then(function () {
+                return img.decode ? img.decode().catch(function () {}) : null;
+            });
+        });
+        Promise.all(layers).then(show);
+        setTimeout(show, 5000); // เน็ตช้ามาก: ไม่ให้แมวหายไปนานเกิน
+    })();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let onScreen = true;
     let busy = false;
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const rand = (a, b) => a + Math.random() * (b - a);
     // ขยับเฉพาะตอนเห็นแมวจริงๆ: หน้าแรกเปิดอยู่ แท็บไม่ถูกซ่อน และแมวอยู่ในจอ
-    const canMove = () => !reduce.matches && !document.hidden && onScreen && cat.offsetParent !== null;
+    const canMove = () =>
+        cat.classList.contains('is-ready') && !reduce.matches && !document.hidden && onScreen && cat.offsetParent !== null;
 
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }).observe(cat);
@@ -13744,7 +13788,7 @@ cccWithData(function (D) {
         reset();
     }
     cat.addEventListener('click', function () {
-        if (reduce.matches) return;
+        if (reduce.matches || !cat.classList.contains('is-ready')) return;
         tilt();
         ears();
     });
@@ -13760,7 +13804,6 @@ cccWithData(function (D) {
     loop(function () { ears(); }, 7000, 12000);
     loop(peek, 18000, 25000);
     loop(shine, 7000, 11000);
-    setTimeout(function () { if (canMove()) peek(); }, 900);
 })();
 </script>
 <script>
