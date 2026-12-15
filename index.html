@@ -2449,73 +2449,7 @@ body.dark-theme .order-current-summary {
     display: none !important;
   }
 }
-.order-step-box {
-  margin: -8px 0 16px;
-  padding: 12px 16px 11px;
-  border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(167, 148, 230, 0.14);
-  box-shadow: var(--shadow-soft);
-}
-body.dark-theme .order-step-box {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-.order-step-list {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: 0;
-  max-width: 640px;
-  margin: 0 auto;
-}
-.order-step-list::before {
-  position: absolute;
-  left: 12.5%;
-  right: 12.5%;
-  border-radius: var(--r-pill);
-}
-.order-step-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  color: var(--primary);
-}
-.order-step-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-base);
-  font-weight: 900;
-  line-height: 1;
-}
-.order-step-label,
-.order-step-note {
-  text-align: center;
-  font-size: var(--fs-sm);
-}
-.order-step-label {
-  margin-top: 5px;
-  line-height: 1.25;
-  font-weight: 800;
-  color: rgba(122, 106, 188, 0.84);
-  white-space: nowrap;
-}
-body.dark-theme .order-step-label {
-  color: rgba(216, 208, 255, 0.82);
-}
-.order-step-note {
-  margin: 8px auto 0;
-  max-width: 640px;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
+
 .time-soft-note {
   margin-top: 18px;
   padding: 12px 14px;
@@ -2567,35 +2501,6 @@ body.dark-theme .time-soft-note {
   font-size: var(--fs-md);
 }
 @media (max-width: 767px) {
-  .order-step-box {
-    margin-top: -4px;
-    padding: 11px 10px 10px;
-    border-radius: var(--r-md);
-  }
-  .order-step-list {
-    max-width: 100%;
-  }
-  .order-step-list::before {
-    left: 12.5%;
-    right: 12.5%;
-    top: 12px;
-    height: 1.5px;
-  }
-  .order-step-dot {
-    width: 25px;
-    height: 25px;
-    font-size: var(--fs-sm);
-  }
-  .order-step-label {
-    font-size: var(--fs-sm);
-    margin-top: 4px;
-    letter-spacing: -0.1px;
-  }
-  .order-step-note {
-    font-size: var(--fs-xs);
-    margin-top: 7px;
-    line-height: 1.5;
-  }
   .order-payment-flow {
     grid-template-columns: 1fr;
   }
@@ -2836,42 +2741,7 @@ body.dark-theme .page-title.bilingual-title.secret-title .title-th {
   width: 34px;
   height: 34px;
 }
-.order-step-list {
-  --step-progress: 0%;
-}
-.order-step-list::after {
-  position: absolute;
-  left: 12.5%;
-  width: var(--step-progress);
-  max-width: 75%;
-  border-radius: var(--r-pill);
-  transition: width var(--t-smooth) cubic-bezier(0.22, 1, 0.36, 1);
-}
-.order-step-item {
-  transition:
-    opacity var(--t-fast) ease,
-    transform var(--t-fast) ease,
-    color var(--t-fast) ease;
-}
-.order-step-item.is-current {
-  opacity: 1;
-  transform: translateY(-1px);
-}
-.order-step-item.is-completed {
-  opacity: 0.86;
-}
-.order-step-item.is-upcoming .order-step-label {
-  color: rgba(122, 106, 188, 0.58);
-}
-body.dark-theme .order-step-list::after {
-  box-shadow: 0 0 14px rgba(185, 167, 255, 0.14);
-}
-body.dark-theme .order-step-item.is-current .order-step-label {
-  color: #d8d0ff;
-}
-body.dark-theme .order-step-item.is-upcoming .order-step-label {
-  color: rgba(216, 208, 255, 0.52);
-}
+
 .footer {
   background: 0 0;
   border-top: none;
@@ -2931,30 +2801,12 @@ body.dark-theme .footer-copy {
     width: 29px;
     height: 29px;
   }
-  .order-step-list::after {
-    top: 12px;
-    height: 1.5px;
-  }
+
   .footer-card {
     border-radius: var(--r-lg);
   }
 }
-.order-step-list {
-  isolation: isolate;
-}
-.order-step-list::after,
-.order-step-list::before {
-  z-index: 0 !important;
-  top: 14px !important;
-  height: 1.6px !important;
-  opacity: 0.82 !important;
-}
-.order-step-item {
-  z-index: 2 !important;
-}
-body.dark-theme .order-step-item.is-current .order-step-dot {
-  color: #fff !important;
-}
+
 .footer {
   padding: 12px 20px 24px !important;
 }
@@ -2971,121 +2823,8 @@ body.dark-theme .order-step-item.is-current .order-step-dot {
   .footer-card {
     padding: 16px 14px 14px !important;
   }
-  .order-step-dot {
-    border-width: 1.7px !important;
-  }
 }
-.order-step-dot {
-  position: relative;
-}
-.order-step-item.is-current .order-step-dot {
-  background-clip: padding-box !important;
-}
-body.dark-theme .order-step-item.is-completed .order-step-dot {
-  background: linear-gradient(135deg, #312b4a 0, #28233d 100%) !important;
-  color: #d8d0ff !important;
-  border-color: rgba(185, 167, 255, 0.36) !important;
-}
-.order-step-note {
-  display: none !important;
-}
-.order-step-box {
-  padding-bottom: 13px !important;
-}
-.order-step-list::before {
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.18), rgba(144, 194, 231, 0.14)) !important;
-}
-.order-step-list::after {
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.44), rgba(144, 194, 231, 0.36)) !important;
-  box-shadow: none !important;
-}
-.order-step-dot {
-  background: #fbfaff !important;
-  background-clip: border-box !important;
-  border: 2px solid rgba(167, 148, 230, 0.24) !important;
-  color: rgba(122, 106, 188, 0.64) !important;
-  box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.92),
-    0 3px 10px rgba(167, 148, 230, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
-}
-.order-step-item.is-completed .order-step-dot {
-  background: #fbfaff !important;
-  border-color: rgba(167, 148, 230, 0.28) !important;
-  color: rgba(137, 118, 210, 0.78) !important;
-}
-.order-step-item.is-current .order-step-dot {
-  background: linear-gradient(135deg, #b9abed 0, #a9cee9 100%) !important;
-  border-color: rgba(137, 118, 210, 0.3) !important;
-  color: rgba(255, 255, 255, 0.96) !important;
-  box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.9),
-    0 6px 16px rgba(167, 148, 230, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
-}
-.order-step-item.is-current .order-step-label {
-  color: rgba(137, 118, 210, 0.88) !important;
-}
-.order-step-item.is-upcoming {
-  opacity: 0.4 !important;
-}
-body.dark-theme .order-step-item + .order-step-item::before,
-body.dark-theme .order-step-list::before {
-  background: linear-gradient(90deg, rgba(185, 167, 255, 0.18), rgba(159, 211, 255, 0.12)) !important;
-}
-body.dark-theme .order-step-item + .order-step-item.is-current::before,
-body.dark-theme .order-step-item.is-completed + .order-step-item::before,
-body.dark-theme .order-step-list::after {
-  background: linear-gradient(90deg, rgba(185, 167, 255, 0.42), rgba(159, 211, 255, 0.3)) !important;
-}
-body.dark-theme .order-step-dot {
-  background: #2c2742 !important;
-  border-color: rgba(185, 167, 255, 0.25) !important;
-  color: rgba(216, 208, 255, 0.72) !important;
-  box-shadow:
-    0 0 0 6px rgba(35, 31, 55, 0.92),
-    0 3px 10px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-}
-body.dark-theme .order-step-item.is-current .order-step-dot {
-  background: linear-gradient(135deg, #a997ef 0, #90c2e7 100%) !important;
-  border-color: rgba(185, 167, 255, 0.34) !important;
-  box-shadow:
-    0 0 0 6px rgba(35, 31, 55, 0.92),
-    0 6px 16px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-}
-@media (max-width: 767px) {
-  .order-step-list::after,
-  .order-step-list::before {
-    top: 12.5px !important;
-    height: 1.5px !important;
-  }
-  .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(255, 255, 255, 0.92),
-      0 3px 9px rgba(167, 148, 230, 0.07),
-      inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
-  }
-  .order-step-item.is-current .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(255, 255, 255, 0.9),
-      0 5px 14px rgba(167, 148, 230, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-  }
-  body.dark-theme .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(35, 31, 55, 0.92),
-      0 3px 9px rgba(0, 0, 0, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-  }
-  body.dark-theme .order-step-item.is-current .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(35, 31, 55, 0.92),
-      0 5px 14px rgba(0, 0, 0, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-  }
-}
+
 #namecard {
   scroll-margin-top: 96px;
 }
@@ -3214,40 +2953,7 @@ header {
 .cart-toast {
   z-index: var(--z-toast) !important;
 }
-.order-step-list::after,
-.order-step-list::before {
-  content: none !important;
-  display: none !important;
-}
-.order-step-item + .order-step-item::before {
-  content: "" !important;
-  position: absolute !important;
-  top: 14px !important;
-  left: -50% !important;
-  right: 50% !important;
-  margin-left: 18px !important;
-  margin-right: 18px !important;
-  height: 1.6px !important;
-  border-radius: var(--r-pill) !important;
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.18), rgba(144, 194, 231, 0.14)) !important;
-  box-shadow: none !important;
-  z-index: 0 !important;
-}
-.order-step-item + .order-step-item.is-current::before,
-.order-step-item.is-completed + .order-step-item::before {
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.44), rgba(144, 194, 231, 0.36)) !important;
-}
-.order-step-dot {
-  z-index: 2 !important;
-}
-@media (max-width: 767px) {
-  .order-step-item + .order-step-item::before {
-    top: 12.5px !important;
-    margin-left: 16px !important;
-    margin-right: 16px !important;
-    height: 1.5px !important;
-  }
-}
+
 .order-field input.input-error {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 3px var(--accent-light) !important;
@@ -3293,9 +2999,7 @@ body.lightbox-open {
   margin-top: 0 !important;
   margin-bottom: 28px !important;
 }
-#order > .order-step-box {
-  margin: 0 !important;
-}
+
 .footer {
   margin-top: 32px !important;
 }
@@ -4194,59 +3898,19 @@ html body textarea.input-error {
     var(--lg-field-inset),
     0 0 0 4px rgba(255, 143, 163, 0.22);
 }
-html body:not(.dark-theme) .order-step-item.is-upcoming .order-step-label {
-  color: var(--lg-step-text) !important;
-}
-html body:not(.dark-theme) .order-step-item.is-upcoming .order-step-dot {
-  color: var(--lg-accent-text) !important;
-  border-color: rgba(111, 95, 184, 0.42) !important;
-}
-html body .order-step-item.is-upcoming {
-  opacity: 1 !important;
-}
-html body.dark-theme .order-step-item.is-upcoming .order-step-label {
-  color: rgba(216, 208, 255, 0.78);
-}
-html body .order-step-box {
-  border-color: var(--lg-edge);
-  box-shadow: var(--lg-spec-sm), var(--shadow-soft);
-}
+
 html body:not(.dark-theme) .img-placeholder {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(224, 216, 250, 0.45));
   border-color: rgba(167, 148, 230, 0.4);
 }
-html body .order-step-list {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-html body .order-step-list::before {
-  left: 10%;
-  right: 10%;
-}
-html body .order-step-item {
-  appearance: none;
-  -webkit-appearance: none;
-  background: 0 0;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  font: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-html body .order-step-item:focus-visible {
-  outline: 3px solid var(--lg-focus);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
+
 html body .order-panels {
   margin-top: var(--gap-section);
 }
 html body #order input[type="radio"] {
   accent-color: #8a76d6;
 }
-html body.dark-theme .order-step-item.is-current .order-step-label {
-  color: #d8d0ff !important;
-}
+
 html body .cart-item-foot .qty-control input,
 html body .qty-control input {
   background: var(--lg-field-bg) !important;
@@ -6346,8 +6010,7 @@ html body .order-cart-actions > button {
   justify-content: center;
 }
 html body #faq .content-box,
-html body #order .order-builder-box,
-html body #order .order-step-box {
+html body #order .order-builder-box {
   background: var(--lg-fill-card) !important;
   -webkit-backdrop-filter: var(--lg-blur-soft) !important;
   backdrop-filter: var(--lg-blur-soft) !important;
@@ -11958,13 +11621,11 @@ cccWithData(function (D) {
         if (getCart().length) setOrderStepError(1, '');
         stepList.querySelectorAll('[data-order-step]').forEach(function (item) {
             const step = Number(item.dataset.orderStep || 0);
-            const dot = item.querySelector('.order-step-dot');
             item.classList.toggle('is-completed', step < orderStep);
             item.classList.toggle('is-current', step === orderStep);
             item.classList.toggle('is-upcoming', step > orderStep);
             if (step === orderStep) item.setAttribute('aria-current', 'step');
             else item.removeAttribute('aria-current');
-            if (dot) dot.textContent = step < orderStep ? '✓' : String(step);
         });
         const stepCount = document.getElementById('orderStepCount');
         if (stepCount) {
@@ -11990,7 +11651,7 @@ cccWithData(function (D) {
         if (window.cccHidePacked) window.cccHidePacked();
         updateOrderProgress();
         if (opts.scroll === false) return;
-        const box = document.querySelector('#order .order-step-box');
+        const box = document.querySelector('#order .ost-wrap');
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (box)
             box.scrollIntoView({
