@@ -8366,6 +8366,8 @@ html body.dark-theme .product-nav.product-active .product-nav-toggle {
     transition: none;
   }
 }
+/* v77: ตะกร้าว่าง → ซ่อนปุ่มถัดไปในขั้นที่ 1 */
+html body #orderPanel1.is-cart-empty .order-step-nav { display: none !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
@@ -11896,6 +11898,8 @@ cccWithData(function (D) {
         if (!stepList) return;
         if (!getCart().length && orderStep > 1) orderStep = 1;
         if (getCart().length) setOrderStepError(1, '');
+        const panel1 = document.getElementById('orderPanel1');
+        if (panel1) panel1.classList.toggle('is-cart-empty', !getCart().length);
         stepList.querySelectorAll('[data-order-step]').forEach(function (item) {
             const step = Number(item.dataset.orderStep || 0);
             item.classList.toggle('is-completed', step < orderStep);
