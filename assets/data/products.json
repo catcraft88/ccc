@@ -1,0 +1,147 @@
+{
+  "_อ่านก่อนแก้": [
+    "ไฟล์นี้เก็บราคา ตัวเลือก และค่าส่งทั้งหมดของเว็บ แก้ที่นี่ที่เดียว หน้าสินค้า ตารางราคา ฟอร์มสั่งซื้อ ตะกร้า และข้อความออเดอร์จะเปลี่ยนตามเอง",
+    "price = ราคา (บาท) ต้องเป็นตัวเลขไม่มีเครื่องหมายคำพูด เช่น 45",
+    "label = ชื่อที่แสดงในปุ่มเลือกตอนสั่งซื้อ, tableLabel = ชื่อที่แสดงในตารางราคาหน้าสินค้า",
+    "unit = หน่วยที่ขาย เช่น ใบ ชุด ชิ้น",
+    "ห้ามลบเครื่องหมาย , { } [ ] \" เพราะไฟล์จะเสียและเว็บโหลดราคาไม่ได้"
+  ],
+  "shipping": {
+    "ems": { "label": "EMS", "cost": 45, "days": "1–2 วัน" },
+    "lalamove": { "label": "Lalamove ส่งด่วน", "rushFee": 50 }
+  },
+  "filmTypes": [
+    { "label": "ด้าน (Matte)", "value": "Matte" },
+    { "label": "รุ้ง (Rainbow)", "value": "Rainbow" },
+    { "label": "คริสตัล (Crystal)", "value": "Crystal" },
+    { "label": "ดาว (Star)", "value": "Star" },
+    { "label": "ละอองดาว (Stardust)", "value": "Stardust" },
+    { "label": "หิมะ (Snow)", "value": "Snow" },
+    { "label": "หัวใจ (Heart)", "value": "Heart" },
+    { "label": "กลิตเตอร์ (Glitter)", "value": "Glitter" }
+  ],
+  "products": {
+    "polaroid": {
+      "title": "โพลารอยด์ / เชกิ",
+      "unit": "ใบ",
+      "options": [
+        { "label": "โพลารอยด์ เชกิ ฟิล์มแท้ Fujifilm instax mini", "tableLabel": "โพลารอยด์ เชกิ (Fujifilm instax mini)", "price": 40 }
+      ]
+    },
+    "photoprint": {
+      "title": "พิมพ์รูป",
+      "sizes": [
+        { "group": "รูปติดบัตร (ID Photo)", "label": "ID Photo 1", "displayLabel": "ID Photo 1 — 1 นิ้ว (2.5 × 3.5 cm)", "choiceLabel": "1 นิ้ว", "tableLabel": "1 นิ้ว (2.5 × 3.5 cm) · 12 รูป/ชุด", "price": 12, "unit": "ชุด", "piecesPerUnit": 12, "unitNote": "12 รูป/ชุด" },
+        { "group": "รูปติดบัตร (ID Photo)", "label": "ID Photo 1.5", "displayLabel": "ID Photo 1.5 — 1.5 นิ้ว (3 × 4 cm)", "choiceLabel": "1.5 นิ้ว", "tableLabel": "1.5 นิ้ว (3 × 4 cm) · 8 รูป/ชุด", "price": 12, "unit": "ชุด", "piecesPerUnit": 8, "unitNote": "8 รูป/ชุด" },
+        { "group": "รูปติดบัตร (ID Photo)", "label": "ID Photo 2", "displayLabel": "ID Photo 2 — 2 นิ้ว (4 × 6 cm)", "choiceLabel": "2 นิ้ว", "tableLabel": "2 นิ้ว (4 × 6 cm) · 4 รูป/ชุด", "price": 10, "unit": "ชุด", "piecesPerUnit": 4, "unitNote": "4 รูป/ชุด" },
+        { "group": "รูปทั่วไป", "label": "Mini Print 2×3", "displayLabel": "Mini Print — 2 × 3 นิ้ว", "choiceLabel": "2 × 3", "tableLabel": "Mini Print 2 × 3 นิ้ว · 4 ใบ/ชุด", "price": 10, "unit": "ชุด", "piecesPerUnit": 4, "unitNote": "4 ใบ/ชุด" },
+        { "group": "รูปทั่วไป", "label": "Small Print 3×4", "displayLabel": "Small Print — 3 × 4 นิ้ว", "choiceLabel": "3 × 4", "tableLabel": "Small Print 3 × 4 นิ้ว · 2 ใบ/ชุด", "price": 8, "unit": "ชุด", "piecesPerUnit": 2, "unitNote": "2 ใบ/ชุด" },
+        { "group": "รูปทั่วไป", "label": "Photo Booth 2×6", "displayLabel": "Photo Booth — 2 × 6 นิ้ว", "choiceLabel": "2 × 6", "tableLabel": "Photo Booth 2 × 6 นิ้ว · 2 ใบ/ชุด", "price": 8, "unit": "ชุด", "piecesPerUnit": 2, "unitNote": "2 ใบ/ชุด" },
+        { "group": "รูปทั่วไป", "label": "Post Card 4×6", "displayLabel": "Post Card — 4 × 6 นิ้ว", "choiceLabel": "4 × 6", "tableLabel": "Post Card 4 × 6 นิ้ว", "price": 8, "unit": "ใบ", "special": "4x6" },
+        { "group": "รูปทั่วไป", "label": "Mini Poster A5", "displayLabel": "Mini Poster — A5", "choiceLabel": "A5", "tableLabel": "Mini Poster A5 (14.8 × 21 cm) · 2 ใบ/ชุด", "price": 30, "unit": "ชุด", "piecesPerUnit": 2, "unitNote": "2 ใบ/ชุด" },
+        { "group": "รูปทั่วไป", "label": "A4 Art Print", "displayLabel": "Art Print — A4", "choiceLabel": "A4", "tableLabel": "Art Print A4 (21 × 29.7 cm)", "price": 30, "unit": "ใบ" }
+      ],
+      "postcardBulk": { "minQty": 31, "price": 7 },
+      "surfaces": ["มันวาว (Glossy)", "กึ่งมันกึ่งด้าน (Semi-Gloss)", "ด้านทราย (Luster)"],
+      "laminate": { "upToA5": 15, "a4": 30 }
+    },
+    "photocard": {
+      "title": "โฟโต้การ์ด",
+      "films": ["มันวาว", "ด้าน", "รุ้ง", "คริสตัล", "ดาว", "ละอองดาว", "หิมะ", "หัวใจ", "กลิตเตอร์"],
+      "foils": [
+        { "name": "ฟอยล์ทอง", "short": "ทอง" },
+        { "name": "ฟอยล์เงิน", "short": "เงิน" },
+        { "name": "ฟอยล์โฮโลแกรม", "short": "โฮโลแกรม" }
+      ],
+      "options": {
+        "normal": { "group": "ไม่เคลือบ", "items": [
+          { "label": "พิมพ์ 1 ด้าน", "price": 6 },
+          { "label": "พิมพ์ 2 ด้าน", "price": 10 }
+        ] },
+        "film": { "group": "เคลือบฟิล์ม", "items": [
+          { "label": "พิมพ์ 1 ด้าน + เคลือบ 1 ด้าน", "price": 8 },
+          { "label": "พิมพ์ 2 ด้าน + เคลือบ 1 ด้าน", "price": 12 },
+          { "label": "พิมพ์ 2 ด้าน + เคลือบ 2 ด้าน", "price": 14 }
+        ] },
+        "foil": { "group": "เคลือบฟอยล์", "items": [
+          { "label": "พิมพ์ 1 ด้าน + ฟอยล์ 1 ด้าน", "price": 12 },
+          { "label": "พิมพ์ 2 ด้าน + ฟอยล์ 1 ด้าน", "price": 16 },
+          { "label": "พิมพ์ 2 ด้าน + ฟอยล์ 2 ด้าน", "price": 20 }
+        ] },
+        "mix": { "group": "ผสมฟิล์มกับฟอยล์", "items": [
+          { "label": "พิมพ์ 2 ด้าน + ฟิล์ม 1 ด้าน + ฟอยล์ 1 ด้าน", "price": 18 }
+        ] }
+      }
+    },
+    "namecard": {
+      "title": "นามบัตร",
+      "piecesPerSet": 10,
+      "sizes": ["5.5 × 8.5 cm"],
+      "surfaces": ["ด้าน (Matte)", "เงา (Glossy)"],
+      "printPrice": { "1": 50, "2": 80 },
+      "coatingAdd": { "1": 30, "2": 60 }
+    },
+    "pvc": {
+      "title": "บัตรพลาสติก PVC",
+      "unit": "ใบ",
+      "options": [
+        { "label": "1 ด้าน", "tableLabel": "พิมพ์ 1 ด้าน", "price": 10 },
+        { "label": "2 ด้าน", "tableLabel": "พิมพ์ 2 ด้าน", "price": 18 }
+      ],
+      "surfaces": ["ผิวมัน", "ผิวด้าน"]
+    },
+    "sticker": {
+      "title": "สติ๊กเกอร์",
+      "unit": "แผ่น A4",
+      "materials": [
+        { "label": "มันวาว (Glossy)", "price": 45 },
+        { "label": "ด้าน (Matte)", "price": 45 }
+      ],
+      "filmAdd": 30,
+      "cuts": [
+        { "label": "ไม่ไดคัท", "price": 0 },
+        { "label": "Kiss Cut — ไดคัท 50%", "price": 10 },
+        { "label": "ไดคัท 100% — ตัดทะลุ", "price": 15 },
+        { "label": "ไดคัท 100% — ลายเยอะ/ซับซ้อน", "price": 20 }
+      ]
+    },
+    "keychain": {
+      "title": "พวงกุญแจอะคริลิค",
+      "unit": "ชิ้น",
+      "options": [
+        { "label": "1 ข้าวหลามตัด", "size": "3.5 × 3.5 cm", "price": 15 },
+        { "label": "2 สี่เหลี่ยมมุมตัด", "size": "4.1 × 6.2 cm", "price": 15 },
+        { "label": "3 สี่เหลี่ยมผืนผ้าขอบมน", "size": "4 × 5.5 cm", "price": 15 },
+        { "label": "4 สี่เหลี่ยมผืนผ้า", "size": "3.3 × 6 cm", "price": 15 },
+        { "label": "5 ใบโคลเวอร์", "size": "5 × 5 cm", "price": 15 },
+        { "label": "6 ทานตะวัน", "size": "5.6 × 5.6 cm", "price": 15 },
+        { "label": "7 วงกลม", "size": "4.2 × 4.7 cm", "price": 15 },
+        { "label": "8 หัวใจ", "size": "5 × 5 cm", "price": 15 },
+        { "label": "9 วงรี", "size": "3.3 × 4.9 cm", "price": 15 }
+      ]
+    },
+    "minicd": {
+      "title": "พวงกุญแจซีดีจิ๋ว",
+      "unit": "ชิ้น",
+      "price": 55,
+      "nfcPrice": 60,
+      "note": "ขนาด 4.5 × 5 cm • ใส่รูปได้ 5 รูป"
+    },
+    "roundbadge": {
+      "title": "เข็มกลัดวงกลม",
+      "unit": "ชิ้น",
+      "note": "ขนาด 5.8 × 5.8 cm • แบบเคลือบฟิล์มไม่มีฟอยล์",
+      "options": [
+        { "label": "แบบปกติ (มันวาว)", "price": 20 },
+        { "label": "ฟิล์มด้าน", "price": 25 },
+        { "label": "โฮโลแกรมรุ้ง", "price": 25 },
+        { "label": "คริสตัล", "price": 25 },
+        { "label": "ดาว", "price": 25 },
+        { "label": "ละอองดาว", "price": 25 },
+        { "label": "หิมะ", "price": 25 },
+        { "label": "หัวใจ", "price": 25 },
+        { "label": "กลิตเตอร์", "price": 25 }
+      ]
+    }
+  }
+}
