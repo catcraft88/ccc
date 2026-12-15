@@ -2449,73 +2449,7 @@ body.dark-theme .order-current-summary {
     display: none !important;
   }
 }
-.order-step-box {
-  margin: -8px 0 16px;
-  padding: 12px 16px 11px;
-  border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(167, 148, 230, 0.14);
-  box-shadow: var(--shadow-soft);
-}
-body.dark-theme .order-step-box {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-.order-step-list {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: 0;
-  max-width: 640px;
-  margin: 0 auto;
-}
-.order-step-list::before {
-  position: absolute;
-  left: 12.5%;
-  right: 12.5%;
-  border-radius: var(--r-pill);
-}
-.order-step-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  color: var(--primary);
-}
-.order-step-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-base);
-  font-weight: 900;
-  line-height: 1;
-}
-.order-step-label,
-.order-step-note {
-  text-align: center;
-  font-size: var(--fs-sm);
-}
-.order-step-label {
-  margin-top: 5px;
-  line-height: 1.25;
-  font-weight: 800;
-  color: rgba(122, 106, 188, 0.84);
-  white-space: nowrap;
-}
-body.dark-theme .order-step-label {
-  color: rgba(216, 208, 255, 0.82);
-}
-.order-step-note {
-  margin: 8px auto 0;
-  max-width: 640px;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
+
 .time-soft-note {
   margin-top: 18px;
   padding: 12px 14px;
@@ -2567,35 +2501,6 @@ body.dark-theme .time-soft-note {
   font-size: var(--fs-md);
 }
 @media (max-width: 767px) {
-  .order-step-box {
-    margin-top: -4px;
-    padding: 11px 10px 10px;
-    border-radius: var(--r-md);
-  }
-  .order-step-list {
-    max-width: 100%;
-  }
-  .order-step-list::before {
-    left: 12.5%;
-    right: 12.5%;
-    top: 12px;
-    height: 1.5px;
-  }
-  .order-step-dot {
-    width: 25px;
-    height: 25px;
-    font-size: var(--fs-sm);
-  }
-  .order-step-label {
-    font-size: var(--fs-sm);
-    margin-top: 4px;
-    letter-spacing: -0.1px;
-  }
-  .order-step-note {
-    font-size: var(--fs-xs);
-    margin-top: 7px;
-    line-height: 1.5;
-  }
   .order-payment-flow {
     grid-template-columns: 1fr;
   }
@@ -2836,42 +2741,7 @@ body.dark-theme .page-title.bilingual-title.secret-title .title-th {
   width: 34px;
   height: 34px;
 }
-.order-step-list {
-  --step-progress: 0%;
-}
-.order-step-list::after {
-  position: absolute;
-  left: 12.5%;
-  width: var(--step-progress);
-  max-width: 75%;
-  border-radius: var(--r-pill);
-  transition: width var(--t-smooth) cubic-bezier(0.22, 1, 0.36, 1);
-}
-.order-step-item {
-  transition:
-    opacity var(--t-fast) ease,
-    transform var(--t-fast) ease,
-    color var(--t-fast) ease;
-}
-.order-step-item.is-current {
-  opacity: 1;
-  transform: translateY(-1px);
-}
-.order-step-item.is-completed {
-  opacity: 0.86;
-}
-.order-step-item.is-upcoming .order-step-label {
-  color: rgba(122, 106, 188, 0.58);
-}
-body.dark-theme .order-step-list::after {
-  box-shadow: 0 0 14px rgba(185, 167, 255, 0.14);
-}
-body.dark-theme .order-step-item.is-current .order-step-label {
-  color: #d8d0ff;
-}
-body.dark-theme .order-step-item.is-upcoming .order-step-label {
-  color: rgba(216, 208, 255, 0.52);
-}
+
 .footer {
   background: 0 0;
   border-top: none;
@@ -2931,30 +2801,12 @@ body.dark-theme .footer-copy {
     width: 29px;
     height: 29px;
   }
-  .order-step-list::after {
-    top: 12px;
-    height: 1.5px;
-  }
+
   .footer-card {
     border-radius: var(--r-lg);
   }
 }
-.order-step-list {
-  isolation: isolate;
-}
-.order-step-list::after,
-.order-step-list::before {
-  z-index: 0 !important;
-  top: 14px !important;
-  height: 1.6px !important;
-  opacity: 0.82 !important;
-}
-.order-step-item {
-  z-index: 2 !important;
-}
-body.dark-theme .order-step-item.is-current .order-step-dot {
-  color: #fff !important;
-}
+
 .footer {
   padding: 12px 20px 24px !important;
 }
@@ -2971,121 +2823,8 @@ body.dark-theme .order-step-item.is-current .order-step-dot {
   .footer-card {
     padding: 16px 14px 14px !important;
   }
-  .order-step-dot {
-    border-width: 1.7px !important;
-  }
 }
-.order-step-dot {
-  position: relative;
-}
-.order-step-item.is-current .order-step-dot {
-  background-clip: padding-box !important;
-}
-body.dark-theme .order-step-item.is-completed .order-step-dot {
-  background: linear-gradient(135deg, #312b4a 0, #28233d 100%) !important;
-  color: #d8d0ff !important;
-  border-color: rgba(185, 167, 255, 0.36) !important;
-}
-.order-step-note {
-  display: none !important;
-}
-.order-step-box {
-  padding-bottom: 13px !important;
-}
-.order-step-list::before {
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.18), rgba(144, 194, 231, 0.14)) !important;
-}
-.order-step-list::after {
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.44), rgba(144, 194, 231, 0.36)) !important;
-  box-shadow: none !important;
-}
-.order-step-dot {
-  background: #fbfaff !important;
-  background-clip: border-box !important;
-  border: 2px solid rgba(167, 148, 230, 0.24) !important;
-  color: rgba(122, 106, 188, 0.64) !important;
-  box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.92),
-    0 3px 10px rgba(167, 148, 230, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
-}
-.order-step-item.is-completed .order-step-dot {
-  background: #fbfaff !important;
-  border-color: rgba(167, 148, 230, 0.28) !important;
-  color: rgba(137, 118, 210, 0.78) !important;
-}
-.order-step-item.is-current .order-step-dot {
-  background: linear-gradient(135deg, #b9abed 0, #a9cee9 100%) !important;
-  border-color: rgba(137, 118, 210, 0.3) !important;
-  color: rgba(255, 255, 255, 0.96) !important;
-  box-shadow:
-    0 0 0 6px rgba(255, 255, 255, 0.9),
-    0 6px 16px rgba(167, 148, 230, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
-}
-.order-step-item.is-current .order-step-label {
-  color: rgba(137, 118, 210, 0.88) !important;
-}
-.order-step-item.is-upcoming {
-  opacity: 0.4 !important;
-}
-body.dark-theme .order-step-item + .order-step-item::before,
-body.dark-theme .order-step-list::before {
-  background: linear-gradient(90deg, rgba(185, 167, 255, 0.18), rgba(159, 211, 255, 0.12)) !important;
-}
-body.dark-theme .order-step-item + .order-step-item.is-current::before,
-body.dark-theme .order-step-item.is-completed + .order-step-item::before,
-body.dark-theme .order-step-list::after {
-  background: linear-gradient(90deg, rgba(185, 167, 255, 0.42), rgba(159, 211, 255, 0.3)) !important;
-}
-body.dark-theme .order-step-dot {
-  background: #2c2742 !important;
-  border-color: rgba(185, 167, 255, 0.25) !important;
-  color: rgba(216, 208, 255, 0.72) !important;
-  box-shadow:
-    0 0 0 6px rgba(35, 31, 55, 0.92),
-    0 3px 10px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-}
-body.dark-theme .order-step-item.is-current .order-step-dot {
-  background: linear-gradient(135deg, #a997ef 0, #90c2e7 100%) !important;
-  border-color: rgba(185, 167, 255, 0.34) !important;
-  box-shadow:
-    0 0 0 6px rgba(35, 31, 55, 0.92),
-    0 6px 16px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-}
-@media (max-width: 767px) {
-  .order-step-list::after,
-  .order-step-list::before {
-    top: 12.5px !important;
-    height: 1.5px !important;
-  }
-  .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(255, 255, 255, 0.92),
-      0 3px 9px rgba(167, 148, 230, 0.07),
-      inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
-  }
-  .order-step-item.is-current .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(255, 255, 255, 0.9),
-      0 5px 14px rgba(167, 148, 230, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-  }
-  body.dark-theme .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(35, 31, 55, 0.92),
-      0 3px 9px rgba(0, 0, 0, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-  }
-  body.dark-theme .order-step-item.is-current .order-step-dot {
-    box-shadow:
-      0 0 0 5px rgba(35, 31, 55, 0.92),
-      0 5px 14px rgba(0, 0, 0, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-  }
-}
+
 #namecard {
   scroll-margin-top: 96px;
 }
@@ -3214,40 +2953,7 @@ header {
 .cart-toast {
   z-index: var(--z-toast) !important;
 }
-.order-step-list::after,
-.order-step-list::before {
-  content: none !important;
-  display: none !important;
-}
-.order-step-item + .order-step-item::before {
-  content: "" !important;
-  position: absolute !important;
-  top: 14px !important;
-  left: -50% !important;
-  right: 50% !important;
-  margin-left: 18px !important;
-  margin-right: 18px !important;
-  height: 1.6px !important;
-  border-radius: var(--r-pill) !important;
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.18), rgba(144, 194, 231, 0.14)) !important;
-  box-shadow: none !important;
-  z-index: 0 !important;
-}
-.order-step-item + .order-step-item.is-current::before,
-.order-step-item.is-completed + .order-step-item::before {
-  background: linear-gradient(90deg, rgba(167, 148, 230, 0.44), rgba(144, 194, 231, 0.36)) !important;
-}
-.order-step-dot {
-  z-index: 2 !important;
-}
-@media (max-width: 767px) {
-  .order-step-item + .order-step-item::before {
-    top: 12.5px !important;
-    margin-left: 16px !important;
-    margin-right: 16px !important;
-    height: 1.5px !important;
-  }
-}
+
 .order-field input.input-error {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 3px var(--accent-light) !important;
@@ -3293,9 +2999,7 @@ body.lightbox-open {
   margin-top: 0 !important;
   margin-bottom: 28px !important;
 }
-#order > .order-step-box {
-  margin: 0 !important;
-}
+
 .footer {
   margin-top: 32px !important;
 }
@@ -4194,59 +3898,19 @@ html body textarea.input-error {
     var(--lg-field-inset),
     0 0 0 4px rgba(255, 143, 163, 0.22);
 }
-html body:not(.dark-theme) .order-step-item.is-upcoming .order-step-label {
-  color: var(--lg-step-text) !important;
-}
-html body:not(.dark-theme) .order-step-item.is-upcoming .order-step-dot {
-  color: var(--lg-accent-text) !important;
-  border-color: rgba(111, 95, 184, 0.42) !important;
-}
-html body .order-step-item.is-upcoming {
-  opacity: 1 !important;
-}
-html body.dark-theme .order-step-item.is-upcoming .order-step-label {
-  color: rgba(216, 208, 255, 0.78);
-}
-html body .order-step-box {
-  border-color: var(--lg-edge);
-  box-shadow: var(--lg-spec-sm), var(--shadow-soft);
-}
+
 html body:not(.dark-theme) .img-placeholder {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(224, 216, 250, 0.45));
   border-color: rgba(167, 148, 230, 0.4);
 }
-html body .order-step-list {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-html body .order-step-list::before {
-  left: 10%;
-  right: 10%;
-}
-html body .order-step-item {
-  appearance: none;
-  -webkit-appearance: none;
-  background: 0 0;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  font: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-html body .order-step-item:focus-visible {
-  outline: 3px solid var(--lg-focus);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
+
 html body .order-panels {
   margin-top: var(--gap-section);
 }
 html body #order input[type="radio"] {
   accent-color: #8a76d6;
 }
-html body.dark-theme .order-step-item.is-current .order-step-label {
-  color: #d8d0ff !important;
-}
+
 html body .cart-item-foot .qty-control input,
 html body .qty-control input {
   background: var(--lg-field-bg) !important;
@@ -6346,8 +6010,7 @@ html body .order-cart-actions > button {
   justify-content: center;
 }
 html body #faq .content-box,
-html body #order .order-builder-box,
-html body #order .order-step-box {
+html body #order .order-builder-box {
   background: var(--lg-fill-card) !important;
   -webkit-backdrop-filter: var(--lg-blur-soft) !important;
   backdrop-filter: var(--lg-blur-soft) !important;
@@ -8272,10 +7935,22 @@ html body .ost-bar i {
   }
 }
 
-/* หน้าติดต่ออยู่นอก .container จึงไม่มีระยะบนเหมือนหน้าอื่น: ชดเชยให้หัวข้ออยู่ระดับเดียวกัน */
-@media (max-width: 767px) {
-  html body #contact > .lg-page > .page-title.bilingual-title {
-    margin-top: -6px !important;
+
+/* หน้าติดต่อ (จอเล็ก): ปุ่มคัดลอกเหลือแค่ไอคอน ให้อีเมลอยู่บรรทัดเดียว */
+@media (max-width: 420px) {
+  html body .lg-mail .lg-copy {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  html body .lg-mail .lg-copy-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
@@ -9356,7 +9031,7 @@ try {
       <img class="ccx-pt ccx-k" src="assets/images/cat/laptop-k1.webp" alt="" loading="lazy" decoding="async" style="left:25.51%;top:64.32%;width:4.29%">
       <img class="ccx-pt ccx-k" src="assets/images/cat/laptop-k2.webp" alt="" loading="lazy" decoding="async" style="left:28.91%;top:69.71%;width:2.84%;animation-delay:.4s">
       <img class="ccx-pt ccx-k" src="assets/images/cat/laptop-k3.webp" alt="" loading="lazy" decoding="async" style="left:30.05%;top:70.42%;width:3.66%;animation-delay:.8s">
-    </div></div></div></div>
+    </div></div></div>
   </div>
 </div>
 
@@ -9386,7 +9061,7 @@ try {
     <a class="lg-app" href="https://www.tiktok.com/@ccc.craft" target="_blank" rel="noopener noreferrer"><span class="lg-ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#111"></rect><path fill="#25F4EE" transform="translate(4.55 4.6) scale(0.5833333333333334)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path><path fill="#FE2C55" transform="translate(5.45 5.4) scale(0.5833333333333334)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path><path fill="#fff" transform="translate(5 5) scale(0.5833333333333334)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></span><b>TikTok</b><small>@ccc.craft</small></a>
     <a class="lg-app" href="https://th.shp.ee/E32EaGnZ" target="_blank" rel="noopener noreferrer"><span class="lg-ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#EE4D2D"></rect><path fill="#fff" transform="translate(5 5) scale(0.5833333333333334)" d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"></path></svg></span><b>Shopee</b><small>สั่งซื้อสินค้า</small></a></div>
 
-    <div class="lg-mail" id="lgMail"><span class="lg-ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="url(#lgMailBg)"></rect><path fill="#fff" transform="translate(5 5) scale(0.0546875)" d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"></path></svg></span><span class="lg-txt"><b>อีเมล</b><a href="mailto:contact.ccc.craft@gmail.com">contact.ccc.craft<wbr>@gmail.com</a></span><button type="button" class="lg-copy" id="lgCopyMail" data-mail="contact.ccc.craft@gmail.com" data-done-icon="<svg viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;><path d=&quot;M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z&quot;></path></svg>" aria-label="คัดลอกอีเมล contact.ccc.craft@gmail.com"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path></svg>คัดลอก</button></div>
+    <div class="lg-mail" id="lgMail"><span class="lg-ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="url(#lgMailBg)"></rect><path fill="#fff" transform="translate(5 5) scale(0.0546875)" d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"></path></svg></span><span class="lg-txt"><b>อีเมล</b><a href="mailto:contact.ccc.craft@gmail.com">contact.ccc.craft<wbr>@gmail.com</a></span><button type="button" class="lg-copy" id="lgCopyMail" data-mail="contact.ccc.craft@gmail.com" data-done-icon="<svg viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;><path d=&quot;M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z&quot;></path></svg>" aria-label="คัดลอกอีเมล contact.ccc.craft@gmail.com"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path></svg><span class="lg-copy-t">คัดลอก</span></button></div>
     </div>
   </div>
 </div>
@@ -11958,13 +11633,11 @@ cccWithData(function (D) {
         if (getCart().length) setOrderStepError(1, '');
         stepList.querySelectorAll('[data-order-step]').forEach(function (item) {
             const step = Number(item.dataset.orderStep || 0);
-            const dot = item.querySelector('.order-step-dot');
             item.classList.toggle('is-completed', step < orderStep);
             item.classList.toggle('is-current', step === orderStep);
             item.classList.toggle('is-upcoming', step > orderStep);
             if (step === orderStep) item.setAttribute('aria-current', 'step');
             else item.removeAttribute('aria-current');
-            if (dot) dot.textContent = step < orderStep ? '✓' : String(step);
         });
         const stepCount = document.getElementById('orderStepCount');
         if (stepCount) {
@@ -11990,7 +11663,7 @@ cccWithData(function (D) {
         if (window.cccHidePacked) window.cccHidePacked();
         updateOrderProgress();
         if (opts.scroll === false) return;
-        const box = document.querySelector('#order .order-step-box');
+        const box = document.querySelector('#order .ost-wrap');
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (box)
             box.scrollIntoView({
@@ -14119,7 +13792,7 @@ cccWithData(function (D) {
             const mail = copyBtn.dataset.mail;
             const done = function () {
                 copyBtn.classList.add('is-done');
-                copyBtn.innerHTML = doneIcon + 'คัดลอกแล้ว';
+                copyBtn.innerHTML = doneIcon + '<span class="lg-copy-t">คัดลอกแล้ว</span>';
                 clearTimeout(timer);
                 timer = setTimeout(function () {
                     copyBtn.classList.remove('is-done');
