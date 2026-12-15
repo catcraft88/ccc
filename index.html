@@ -7901,6 +7901,39 @@ html body .ccc-tr-nav {
   html body .ccc-tr-nav:hover { transform: translateY(-50%) scale(1.06); }
   html body .ccc-tr-nav:disabled { opacity: 0; pointer-events: none; }
 }
+
+/* ===== v83: ปุ่มปิดภาพขยาย — วงกลมกระจกแบบเดียวกับปุ่มอื่นของเว็บ ===== */
+html body .lightbox-close {
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0;
+  color: var(--lgx-icon-on);
+  background: var(--lgx-pill);
+  border: 1px solid var(--lgx-pill-edge);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--lg-spec-sm), var(--lgx-shadow);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+html body:not(.dark-theme) .lightbox-close {
+  color: var(--lgx-deep);
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+html body .lightbox-close svg { display: block; }
+html body .lightbox-close:hover { color: var(--lgx-icon-on); transform: scale(1.06); }
+html body .lightbox-close:active { transform: scale(0.94); }
+html body .lightbox-close:focus-visible { outline: 3px solid var(--lg-focus); outline-offset: 3px; border-radius: 50%; }
+@media (min-width: 768px) {
+  html body .lightbox-close { top: 24px; right: 28px; width: 46px; height: 46px; }
+}
 </style>
 </head>
 <body>
@@ -8011,7 +8044,7 @@ try {
 </script>
 
 <div id="lightboxModal" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="ภาพตัวอย่างแบบขยาย" onclick="closeLightbox()">
-<button type="button" class="lightbox-close" aria-label="ปิดภาพขยาย" onclick="closeLightbox()">×</button>
+<button type="button" class="lightbox-close" aria-label="ปิดภาพขยาย" onclick="closeLightbox()"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <img class="lightbox-content" id="lightboxImg" src="" alt="ภาพตัวอย่างผลงานแบบขยาย" onclick="event.stopPropagation()">
 <div class="lightbox-placeholder-text" id="lightboxPlaceholderText" onclick="event.stopPropagation()"></div>
 </div>
