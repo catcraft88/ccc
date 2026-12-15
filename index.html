@@ -7607,6 +7607,35 @@ html body.dark-theme .addr-paste-msg.warn { color: #ffb3c2; }
 @keyframes addrFilled { 0% { box-shadow: 0 0 0 0 rgba(128, 98, 214, 0.45); } 100% { box-shadow: 0 0 0 10px rgba(128, 98, 214, 0); } }
 html body .order-field .addr-filled { animation: addrFilled 0.9s ease-out; }
 @media (prefers-reduced-motion: reduce) { html body .order-field .addr-filled { animation: none; } }
+/* v80: ปกรีวิวหน้าแรก: แสงวิ่งระหว่างรอ แล้วรูปค่อยๆ จางเข้าทีละใบ */
+html body .ccc-review-cover img {
+  display: block;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.5s ease, transform 0.6s ease;
+}
+html body .ccc-review-cover.has-image img {
+  opacity: 1;
+  transform: none;
+}
+html body .home-top .ccc-review-card .ccc-review-cover-placeholder { opacity: 0; }
+html body .ccc-review-cover:not(.has-image)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: cccCoverShimmer 1.3s ease-in-out infinite;
+  pointer-events: none;
+}
+html body.dark-theme .ccc-review-cover:not(.has-image)::after {
+  background-image: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+}
+@keyframes cccCoverShimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html body .ccc-review-cover img { transition: none; transform: none; }
+  html body .ccc-review-cover:not(.has-image)::after { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -12735,15 +12764,17 @@ cccWithData(function (D) {
             node.setAttribute('aria-hidden', 'true');
         });
     }
-    function setCover(card, url) {
+    function setCover(card, url, onFail) {
         const cover = card.querySelector('.ccc-review-cover');
         const image = cover ? cover.querySelector('img') : null;
         if (!cover || !image) return;
+        image.decoding = 'async';
         image.onload = function () {
             cover.classList.add('has-image');
         };
         image.onerror = function () {
             cover.classList.remove('has-image');
+            if (onFail) onFail();
         };
         image.src = url;
     }
@@ -12918,7 +12949,9 @@ cccWithData(function (D) {
         document.querySelectorAll('.ccc-review-card[data-review-category]').forEach(function (card) {
             const category = categoryMap.get(card.dataset.reviewCategory);
             if (!category) return;
-            whenPageIdle(function () {
+            // ใส่รูปย่อให้ <img> ของการ์ดทันที (loading=lazy: การ์ดที่เห็นบนจอโหลดก่อน การ์ดถัดไปค่อยตามมา)
+            // ถ้ายังไม่มีรูปย่อ ค่อยหารูปเต็ม / รูปถัดไป ตามแบบเดิม
+            setCover(card, thumbUrl(categoryCandidates(category)[0]), function () {
                 loadCover(category).then(function (url) {
                     setCover(card, url);
                 });
