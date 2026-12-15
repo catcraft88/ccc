@@ -8102,9 +8102,9 @@ html body .ccx-help .lg-cta .lg-ln::after { top: calc(50% - 16px); clip-path: po
 html body .ost {
   display: flex;
   gap: 4px;
-  height: 56px;
-  padding: 5px;
-  border-radius: 26px;
+  height: 46px;
+  padding: 4px;
+  border-radius: 999px;
 }
 html body .ost-item {
   position: relative;
@@ -8118,7 +8118,7 @@ html body .ost-item {
   margin: 0;
   padding: 0 6px;
   border: 0;
-  border-radius: 21px;
+  border-radius: 999px;
   background: transparent;
   color: var(--lgx-icon);
   font: inherit;
@@ -8155,8 +8155,8 @@ html body .ost-item:focus-visible {
 html body .ost-ic {
   position: relative;
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
 }
 html body .ost-ic svg {
   position: absolute;
@@ -8177,7 +8177,7 @@ html body .ost-item.is-current .ost-ic .f {
   transform: none;
 }
 html body .ost-lb {
-  font: 500 15px/1.2 "Mitr", sans-serif;
+  font: 500 14px/1.2 "Mitr", sans-serif;
   white-space: nowrap;
   overflow: hidden;
   max-width: 0;
@@ -8192,10 +8192,10 @@ html body .ost-item.is-current .ost-lb {
 }
 html body .ost-ok {
   position: absolute;
-  top: 5px;
-  left: calc(50% + 6px);
-  width: 16px;
-  height: 16px;
+  top: 3px;
+  left: calc(50% + 5px);
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -8206,8 +8206,8 @@ html body .ost-ok {
   transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 html body .ost-ok svg {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 html body .ost-item.is-completed .ost-ok {
   transform: scale(1);
@@ -8246,7 +8246,7 @@ html body .ost-bar i {
     max-width: 680px;
   }
   html body .ost {
-    height: 60px;
+    height: 50px;
   }
   html body .ost-item,
   html body .ost-item.is-current {
@@ -8295,16 +8295,45 @@ html body .lg-allq[hidden] {
   display: none;
 }
 html body .lg-allq {
-  display: block;
-  min-height: 40px;
-  margin: 16px auto 0;
-  padding: 0 18px;
-  border-radius: 20px;
-  border: 1px solid var(--lg-edge);
-  background: var(--lg-fill-card);
-  font: 500 14px/1 "Mitr", sans-serif;
-  color: var(--lgx-deep);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 12px 18px 12px 14px;
+  border: 0;
+  border-radius: 24px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+html body .lg-allq:active {
+  transform: scale(0.98);
+}
+html body .lg-allq b {
+  flex: 1;
+  font: 500 16px/1.2 "Mitr", sans-serif;
+}
+html body .lg-allq-chev {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  transition: transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+html body .lg-allq[aria-expanded="true"] {
+  box-shadow:
+    var(--lgx-shadow),
+    inset 0 0 0 2px var(--col);
+}
+html body .lg-allq[aria-expanded="true"] .lg-allq-chev {
+  transform: rotate(180deg);
+  color: var(--col);
+}
+html body #lgFaqs {
+  margin-top: 12px;
 }
 html body .lg-allq:focus-visible {
   outline: 2px solid var(--primary);
@@ -9215,6 +9244,7 @@ try {
     <button type="button" class="lg-topic lg-glass" data-t="file" aria-pressed="false" style="--tint:rgba(144,194,231,.28);--col:#4f97cc"><span class="lg-ti"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M232,88V200.89A15.13,15.13,0,0,1,216.89,216H40a16,16,0,0,1-16-16V64A16,16,0,0,1,40,48H93.33a16.12,16.12,0,0,1,9.6,3.2L130.67,72H216A16,16,0,0,1,232,88Z"></path></svg></span><b>เตรียมไฟล์</b><small>ส่งรูปให้คมชัด ไม่แตก</small></button>
     <button type="button" class="lg-topic lg-glass" data-t="time" aria-pressed="false" style="--tint:rgba(255,143,163,.2);--col:#e06f8a"><span class="lg-ti"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"></path></svg></span><b>ระยะเวลาผลิต</b><small>งานปกติ และงานด่วน</small></button>
     <button type="button" class="lg-topic lg-glass" data-t="ship" aria-pressed="false" style="--tint:rgba(127,207,192,.28);--col:#2f9f86"><span class="lg-ti"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M255.43,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A8.13,8.13,0,0,0,255.43,117ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208ZM32,136V72H176v64Zm160,72a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm0-96V88h34.58l9.6,24Z"></path></svg></span><b>จัดส่ง &amp; ชำระเงิน</b><small>EMS · Lalamove · PromptPay</small></button></div>
+    <button type="button" class="lg-allq lg-glass" id="lgAllQ" aria-expanded="false" aria-controls="lgFaqs" style="--tint:rgba(167,148,230,.22);--col:#8f78e0"><span class="lg-ti"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M232.07,186.76a80,80,0,0,0-62.5-114.17A80,80,0,1,0,23.93,138.76l-7.27,24.71a16,16,0,0,0,19.87,19.87l24.71-7.27a80.39,80.39,0,0,0,25.18,7.35,80,80,0,0,0,108.34,40.65l24.71,7.27a16,16,0,0,0,19.87-19.86Zm-16.25,1.47L224,216l-27.76-8.17a8,8,0,0,0-6,.63,64.05,64.05,0,0,1-85.87-24.88A79.93,79.93,0,0,0,174.7,89.71a64,64,0,0,1,41.75,92.48A8,8,0,0,0,215.82,188.23Z"></path></svg></span><b>ดูคำถามทั้งหมด</b><svg class="lg-allq-chev" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button>
     <div class="lg-guide lg-glass" id="lgGuide" hidden></div>
     <h2 class="lg-qhead" id="lgQHead" hidden>คำถามที่พบบ่อย</h2>
     <div id="lgFaqs" hidden>
@@ -9228,7 +9258,6 @@ try {
     <div class="lg-qa" data-c="ship" style="--col:#2f9f86"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a7"><i class="lg-dot"></i><span>ส่งต่างจังหวัดใช้เวลากี่วัน?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a7"><div><p>จัดส่งด้วย EMS ปกติถึงภายใน 1–2 วันหลังร้านส่งของออกค่ะ บางพื้นที่อาจใช้เวลานานกว่านี้เล็กน้อย ขึ้นอยู่กับปลายทาง</p></div></div></div>
     <div class="lg-qa" data-c="ship" style="--col:#2f9f86"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a8"><i class="lg-dot"></i><span>มีเลขพัสดุให้ติดตามไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a8"><div><p>มีค่ะ เมื่อร้านจัดส่งแล้ว จะแจ้งเลขพัสดุให้ทางแชทเดียวกับที่ลูกค้าสั่งซื้อ ลูกค้านำไปติดตามสถานะได้เลยค่ะ</p></div></div></div></div>
     <div class="lg-empty ccx-row" id="lgEmpty" hidden><div class="ccx ccx-cart ccx-pop" aria-hidden="true"><div class="ccx-tilt"><img src="assets/images/cat/cart.webp" alt="" width="320" height="304" loading="lazy" decoding="async"></div><img class="ccx-pt ccx-q" src="assets/images/cat/cart-q.webp" alt="" loading="lazy" decoding="async" style="left:31.92%;top:1.8%;width:10.71%"><img class="ccx-pt ccx-tw" src="assets/images/cat/cart-s1.webp" alt="" loading="lazy" decoding="async" style="left:28.76%;top:15.74%;width:5.03%"></div><span><strong>ยังไม่มีคำถามนี้</strong>ทักแชทถามร้านได้เลยค่ะ</span></div>
-    <button type="button" class="lg-allq" id="lgAllQ" aria-expanded="false" aria-controls="lgFaqs">ดูคำถามทั้งหมด</button>
     <h2 class="lg-hero-title ccx-help-title">ยังไม่เจอคำตอบ?<br>ทักแชทถามร้านได้เลย</h2>
     <div class="ccx-help"><div class="lg-cta">
     <a class="lg-fb" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer"><span class="lg-lg"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#0866FF"></rect><path fill="#fff" transform="translate(1.4 2)" d="M13.67 22v-8.22h2.76l.41-3.2h-3.17V8.53c0-.93.26-1.56 1.59-1.56h1.7V4.11c-.29-.04-1.31-.11-2.49-.11-2.47 0-4.16 1.51-4.16 4.28v2.3H7.5v3.2h2.81V22h3.36z"></path></svg></span><span>Facebook<small>ไปที่เพจร้าน</small></span></a>
@@ -14089,12 +14118,10 @@ cccWithData(function (D) {
         empty.hidden = !showList || shown > 0;
         let head = '';
         if (q) head = shown ? 'ผลการค้นหา (' + shown + ')' : '';
-        else if (topic === 'all') head = 'คำถามทั้งหมด (' + shown + ')';
-        else if (topic && shown) head = 'คำถามที่เกี่ยวข้อง';
+        else if (topic && topic !== 'all' && shown) head = 'คำถามที่เกี่ยวข้อง';
         qHead.textContent = head;
         qHead.hidden = !head;
         allBtn.hidden = !!q;
-        allBtn.textContent = topic === 'all' ? 'ซ่อนคำถามทั้งหมด' : 'ดูคำถามทั้งหมด (' + items.length + ' ข้อ)';
         allBtn.setAttribute('aria-expanded', topic === 'all' ? 'true' : 'false');
     }
     function setTopic(id) {
@@ -14136,9 +14163,7 @@ cccWithData(function (D) {
     });
     allBtn.addEventListener('click', function () {
         input.value = '';
-        const open = topic !== 'all';
-        setTopic(open ? 'all' : '');
-        if (open) scrollToEl(qHead);
+        setTopic(topic === 'all' ? '' : 'all');
     });
     page.addEventListener('click', function (e) {
         const b = e.target.closest('.lg-q');
