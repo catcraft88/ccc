@@ -7238,20 +7238,6 @@ html body .lg-hero {
   border-radius: 28px;
   padding: 12px;
 }
-/* อุ้งเท้าน้องแมว (ราว 9% ล่างของรูป) เกาะขอบบนของกล่อง */
-html body .lg-hero .lg-cat {
-  position: absolute;
-  z-index: 3;
-  right: 16px;
-  width: 116px;
-  height: auto;
-  top: calc(-116px * 368 / 420 + 8px);
-  filter: drop-shadow(0 6px 8px rgba(70, 50, 140, 0.22));
-  pointer-events: none;
-}
-html body .lg-hero .lg-cat:not([src]) {
-  display: none;
-}
 html body .lg-cta {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -7974,6 +7960,103 @@ html body.dark-theme .ccat-phone {
   .ccat-tw {
     animation: none;
   }
+}
+/* ===== v75: น้องแมวตามสถานการณ์ (ตะกร้าว่าง / ค้นหาไม่เจอ / คัดลอกแล้ว / หน้าช่วยเหลือ) ===== */
+.ccx { position: relative; filter: drop-shadow(0 6px 8px rgba(70, 50, 140, 0.2)); }
+body.dark-theme .ccx { filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.ccx img { display: block; width: 100%; height: auto; }
+.ccx .ccx-pt { position: absolute; height: auto; }
+.ccx-tw { animation: ccxTw 2.4s ease-in-out infinite; }
+@keyframes ccxTw { 0%, 100% { opacity: 0.35; transform: scale(0.6) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+/* แมวงงกับรถเข็น */
+.ccx-cart { aspect-ratio: 320 / 304; }
+.ccx-tilt { transform-origin: 50% 96%; animation: ccxTilt 6s ease-in-out infinite; }
+@keyframes ccxTilt { 0%, 18%, 100% { transform: rotate(0); } 28%, 48% { transform: rotate(-3deg); } 60%, 80% { transform: rotate(2deg); } }
+.ccx-q { transform-origin: 50% 90%; animation: ccxQ 2.8s ease-in-out infinite; }
+.ccx-pop .ccx-q { animation: ccxPop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both, ccxQ 2.8s ease-in-out 0.6s infinite; }
+@keyframes ccxQ { 0%, 100% { transform: translateY(0) rotate(-6deg); } 25% { transform: translateY(-6px) rotate(8deg); } 50% { transform: translateY(-2px) rotate(-4deg); } 75% { transform: translateY(-7px) rotate(6deg); } }
+@keyframes ccxPop { from { opacity: 0; transform: scale(0) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(-6deg); } }
+.cart-empty.ccx-empty { display: flex; flex-direction: column; align-items: center; padding: 14px 16px 18px; border-radius: 20px; }
+.ccx-empty .ccx-cart { width: 150px; }
+.ccx-empty p { margin: 6px 0 12px; line-height: 1.7; }
+.ccx-empty strong { display: block; color: var(--text-main); font: 600 16px/1.4 "Mitr", sans-serif; }
+.ccx-empty-btn {
+  border: 0; border-radius: 999px; padding: 11px 22px; cursor: pointer; color: #fff;
+  font: 600 15px/1 "IBM Plex Sans Thai", sans-serif;
+  background: linear-gradient(135deg, #a58bea, #8668d8); box-shadow: 0 6px 16px rgba(134, 104, 216, 0.3);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ccx-empty-btn:active { transform: scale(0.96); }
+/* ค้นหาไม่เจอ: แถบค้นหาด้านบน + ค้นหาในหน้าช่วยเหลือ */
+.hsr-empty.ccx-row, html body .lg-empty.ccx-row { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
+.hsr-empty.ccx-row { padding: 8px 12px 8px 6px; }
+.ccx-row .ccx-cart { width: 78px; flex: none; }
+.ccx-row strong { display: block; color: var(--text-main); font-weight: 600; }
+html body .lg-empty.ccx-row[hidden] { display: none; }
+/* คัดลอกแล้ว: แมวแพ็กกล่อง */
+.ccx-done {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 14px; padding: 12px 14px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(167, 148, 230, 0.14), rgba(255, 190, 210, 0.14));
+}
+.ccx-done[hidden] { display: none; }
+.ccx-box { width: clamp(92px, 28vw, 112px); flex: none; aspect-ratio: 300 / 420; }
+.ccx-done-msg { min-width: 0; }
+.ccx-done-msg strong { display: block; margin-bottom: 2px; color: var(--text-main); font: 600 22px/1.3 "Mitr", sans-serif; }
+.ccx-done-msg span { display: block; color: var(--text-muted); font-size: clamp(14px, 3.8vw, 15.5px); line-height: 1.6; }
+.ccx-done-msg i { font-style: normal; white-space: nowrap; }
+.ccx-done.show .ccx-box { animation: ccxIn 0.9s cubic-bezier(0.3, 1.45, 0.55, 1) both; }
+.ccx-done.show .ccx-done-msg { animation: ccxMsg 0.5s ease 0.35s both; }
+@keyframes ccxIn { 0% { opacity: 0; transform: translateY(22px) scale(0.86); } 40% { opacity: 1; } 100% { transform: none; } }
+@keyframes ccxMsg { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ccx-hop { transform-origin: 50% 100%; }
+.ccx-hop.hop { animation: ccxHop 0.7s ease-in-out; }
+@keyframes ccxHop { 0%, 100% { transform: translateY(0) scale(1, 1); } 18% { transform: translateY(0) scale(1.04, 0.95); } 45% { transform: translateY(-8px) scale(0.98, 1.03); } 72% { transform: translateY(0) scale(1.03, 0.97); } }
+.ccx-done .ccx-tw { opacity: 0; }
+.ccx-done.show .ccx-tw { animation: ccxTw 2.4s ease-in-out infinite; }
+@media (max-width: 359px) {
+  .ccx-done { gap: 10px; padding: 12px; }
+  .ccx-box { width: 92px; }
+  .ccx-done-msg strong { font-size: 20px; }
+  .ccx-done-msg span { font-size: 14px; }
+  .ccx-done-msg i { white-space: normal; }
+}
+/* หน้าช่วยเหลือ: แมวพิมพ์คอมลอยตัว ปุ่มเป็นกล่องคำพูด */
+html body #faq .lg-hero-title.ccx-help-title { max-width: none; white-space: normal; text-align: center; }
+.ccx-help { display: grid; grid-template-columns: minmax(0, 1fr) 46%; align-items: center; column-gap: 22px; max-width: 520px; margin: 0 auto; padding: 4px 2px 0 4px; }
+html body .ccx-help .lg-cta { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+html body .ccx-help .lg-cta a { position: relative; }
+html body .ccx-help .lg-cta a small { white-space: nowrap; }
+html body .ccx-help .lg-cta .lg-fb { --tail: #afcaf5; }
+html body .ccx-help .lg-cta .lg-ln { --tail: #a8e3c3; }
+html body.dark-theme .ccx-help .lg-cta .lg-fb { background: linear-gradient(140deg, #384985, #2b356a); --tail: #2e396e; }
+html body.dark-theme .ccx-help .lg-cta .lg-ln { background: linear-gradient(140deg, #2e5d4c, #21423b); --tail: #25483f; }
+html body .ccx-help .lg-cta a::after { content: ""; position: absolute; right: -17px; width: 20px; height: 20px; background: var(--tail); }
+html body .ccx-help .lg-cta .lg-fb::after { top: calc(50% - 4px); clip-path: polygon(0 0, 100% 75%, 0 100%); }
+html body .ccx-help .lg-cta .lg-ln::after { top: calc(50% - 16px); clip-path: polygon(0 0, 100% 15%, 0 100%); }
+.ccx-laptop { aspect-ratio: 420 / 453; }
+@media (max-width: 359px) {
+  .ccx-help { grid-template-columns: minmax(0, 1fr) 40%; column-gap: 18px; }
+  html body .ccx-help .lg-cta a { padding: 0 10px; gap: 8px; font-size: 15px; }
+  html body .ccx-help .lg-lg, html body .ccx-help .lg-lg svg { width: 30px; height: 30px; }
+}
+.ccx-bob { animation: ccxBob 4.4s ease-in-out infinite; }
+@keyframes ccxBob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-7px); } }
+.ccx-k { animation: ccxK 1.8s ease-in-out infinite; }
+@keyframes ccxK { 0%, 100% { opacity: 1; transform: scale(1); } 45% { opacity: 0.2; transform: scale(0.75); } }
+.ccx-lid { animation: ccxGlow 3.6s ease-in-out infinite; }
+.ccx-light {
+  position: absolute; left: 14%; top: 44%; width: 46%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(235, 225, 255, 0.95), rgba(225, 212, 255, 0.35) 55%, transparent);
+  mix-blend-mode: screen; animation: ccxGlow 3.6s ease-in-out infinite;
+}
+@keyframes ccxGlow { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.75; } }
+/* หยุดขยับเมื่ออยู่หน้าอื่น หรือผู้ใช้ตั้งค่าลดการเคลื่อนไหว */
+.page-section:not(.active) .ccx, .page-section:not(.active) .ccx * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ccx, .ccx *, .ccx-done, .ccx-done * { animation: none !important; }
+  .ccx-done .ccx-tw { opacity: 1; }
+  .ccx-lid, .ccx-light { opacity: 0.3; }
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8817,6 +8900,15 @@ try {
         </p>
         <button type="button" class="copy-order-btn copy-bottom" id="copyOrderBtnBottom">คัดลอกรายการสั่งซื้อ</button>
         <span class="copy-status" id="copyStatus"></span>
+        <div class="ccx-done" id="ccxDone" role="status" hidden>
+          <div class="ccx ccx-box" role="img" aria-label="น้องแมวแพ็กกล่องพัสดุ">
+            <div class="ccx-hop" id="ccxHop"><img src="assets/images/cat/box.webp" alt="" width="300" height="420" loading="lazy" decoding="async"></div>
+            <img class="ccx-pt ccx-tw" src="assets/images/cat/box-s1.webp" alt="" loading="lazy" decoding="async" style="left:83.22%;top:49.25%;width:6.79%;animation-delay:.2s">
+            <img class="ccx-pt ccx-tw" src="assets/images/cat/box-s2.webp" alt="" loading="lazy" decoding="async" style="left:88.68%;top:55.43%;width:4.29%;animation-delay:1s">
+            <img class="ccx-pt ccx-tw" src="assets/images/cat/box-s3.webp" alt="" loading="lazy" decoding="async" style="left:2.26%;top:63.51%;width:5.07%;animation-delay:1.6s">
+          </div>
+          <div class="ccx-done-msg"><strong>คัดลอกแล้ว!</strong><span><i>น้องแมวรอแพ็กของ</i><br><i>วางในแชท แล้วกดส่งได้เลย</i></span></div>
+        </div>
       </div>
       <div class="content-box" style="margin-top: var(--gap-section);">
         <h2>ขั้นตอนการสั่งซื้อและชำระเงิน</h2>
@@ -8889,11 +8981,19 @@ try {
     <div class="lg-qa" data-c="ship" style="--col:#2f9f86"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a6"><i class="lg-dot"></i><span>ชำระเงินช่องทางอื่นนอกจาก PromptPay ได้ไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a6"><div><p>ปกติร้านรับชำระผ่าน QR PromptPay ค่ะ หากสะดวกช่องทางอื่น ทักสอบถามร้านทางแชทได้เลย ร้านจะช่วยดูให้ค่ะ</p></div></div></div>
     <div class="lg-qa" data-c="ship" style="--col:#2f9f86"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a7"><i class="lg-dot"></i><span>ส่งต่างจังหวัดใช้เวลากี่วัน?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a7"><div><p>จัดส่งด้วย EMS ปกติถึงภายใน 1–2 วันหลังร้านส่งของออกค่ะ บางพื้นที่อาจใช้เวลานานกว่านี้เล็กน้อย ขึ้นอยู่กับปลายทาง</p></div></div></div>
     <div class="lg-qa" data-c="ship" style="--col:#2f9f86"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a8"><i class="lg-dot"></i><span>มีเลขพัสดุให้ติดตามไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a8"><div><p>มีค่ะ เมื่อร้านจัดส่งแล้ว จะแจ้งเลขพัสดุให้ทางแชทเดียวกับที่ลูกค้าสั่งซื้อ ลูกค้านำไปติดตามสถานะได้เลยค่ะ</p></div></div></div></div>
-    <p class="lg-empty" id="lgEmpty" hidden>ยังไม่มีคำถามนี้ ทักแชทถามร้านได้เลยค่ะ</p>
-    <h2 class="lg-hero-title">ยังไม่เจอคำตอบ?<br>ทักแชทถามร้านได้เลย</h2>
-    <div class="lg-hero lg-glass"><img class="lg-cat" src="assets/images/cat/peek.webp" alt="" width="420" height="368" loading="lazy" decoding="async"><div class="lg-cta">
+    <div class="lg-empty ccx-row" id="lgEmpty" hidden><div class="ccx ccx-cart ccx-pop" aria-hidden="true"><div class="ccx-tilt"><img src="assets/images/cat/cart.webp" alt="" width="320" height="304" loading="lazy" decoding="async"></div><img class="ccx-pt ccx-q" src="assets/images/cat/cart-q.webp" alt="" loading="lazy" decoding="async" style="left:31.92%;top:1.8%;width:10.71%"><img class="ccx-pt ccx-tw" src="assets/images/cat/cart-s1.webp" alt="" loading="lazy" decoding="async" style="left:28.76%;top:15.74%;width:5.03%"></div><span><strong>ยังไม่มีคำถามนี้</strong>ทักแชทถามร้านได้เลยค่ะ</span></div>
+    <h2 class="lg-hero-title ccx-help-title">ยังไม่เจอคำตอบ?<br>ทักแชทถามร้านได้เลย</h2>
+    <div class="ccx-help"><div class="lg-cta">
     <a class="lg-fb" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer"><span class="lg-lg"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#0866FF"></rect><path fill="#fff" transform="translate(1.4 2)" d="M13.67 22v-8.22h2.76l.41-3.2h-3.17V8.53c0-.93.26-1.56 1.59-1.56h1.7V4.11c-.29-.04-1.31-.11-2.49-.11-2.47 0-4.16 1.51-4.16 4.28v2.3H7.5v3.2h2.81V22h3.36z"></path></svg></span><span>Facebook<small>ไปที่เพจร้าน</small></span></a>
-    <a class="lg-ln" href="https://line.me/R/ti/p/@496czvao" target="_blank" rel="noopener noreferrer"><span class="lg-lg"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#06C755"></rect><path fill="#fff" transform="translate(3.6 3.6) scale(.7)" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg></span><span>LINE OA<small>@496czvao</small></span></a></div></div>
+    <a class="lg-ln" href="https://line.me/R/ti/p/@496czvao" target="_blank" rel="noopener noreferrer"><span class="lg-lg"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#06C755"></rect><path fill="#fff" transform="translate(3.6 3.6) scale(.7)" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg></span><span>LINE OA<small>@496czvao</small></span></a></div>
+    <div class="ccx ccx-laptop" role="img" aria-label="น้องแมวแม่มดกำลังพิมพ์คอมตอบแชท"><div class="ccx-bob">
+      <img src="assets/images/cat/laptop.webp" alt="" width="420" height="453" loading="lazy" decoding="async">
+      <img class="ccx-pt ccx-lid" src="assets/images/cat/laptop-lid.webp" alt="" loading="lazy" decoding="async" style="left:1.43%;top:62.47%;width:32.86%">
+      <span class="ccx-light" aria-hidden="true"></span>
+      <img class="ccx-pt ccx-k" src="assets/images/cat/laptop-k1.webp" alt="" loading="lazy" decoding="async" style="left:25.51%;top:64.32%;width:4.29%">
+      <img class="ccx-pt ccx-k" src="assets/images/cat/laptop-k2.webp" alt="" loading="lazy" decoding="async" style="left:28.91%;top:69.71%;width:2.84%;animation-delay:.4s">
+      <img class="ccx-pt ccx-k" src="assets/images/cat/laptop-k3.webp" alt="" loading="lazy" decoding="async" style="left:30.05%;top:70.42%;width:3.66%;animation-delay:.8s">
+    </div></div></div></div>
   </div>
 </div>
 
@@ -11746,9 +11846,13 @@ document.addEventListener(
     }
     function renderCartItems(container) {
         const cart = getCart();
+        if (window.cccHidePacked) window.cccHidePacked();
         if (!cart.length) {
             container.innerHTML =
-                '<div class="cart-empty">ยังไม่มีรายการสินค้า เลือกสินค้าแล้วกด “เพิ่มลงรายการ” ได้จากหน้าสินค้า</div>';
+                '<div class="cart-empty ccx-empty">' +
+                (window.cccConfusedCat ? window.cccConfusedCat('น้องแมวงงกับรถเข็นว่าง') : '') +
+                '<p><strong>ตะกร้ายังว่างอยู่เลย</strong>เลือกสินค้าแล้วกด “เพิ่มลงรายการ” ได้เลย</p>' +
+                '<button type="button" class="ccx-empty-btn" onclick="cccOpenProducts()">ไปเลือกสินค้า</button></div>';
         } else {
             container.innerHTML = cart
                 .map((item, index) => {
@@ -11835,6 +11939,7 @@ document.addEventListener(
         saveMetaFromInputs();
         for (let i = 1; i <= ORDER_STEP_COUNT; i++) setOrderStepError(i, '');
         orderStep = next;
+        if (window.cccHidePacked) window.cccHidePacked();
         updateOrderProgress();
         if (opts.scroll === false) return;
         const box = document.querySelector('#order .order-step-box');
@@ -12575,6 +12680,8 @@ document.addEventListener(
         const text = buildOrderMessage();
         const successMessage = 'คัดลอกแล้ว นำไปวางในแชทเพื่อส่งร้านได้เลย';
         await copyTextToClipboard(text);
+        // คัดลอกสำเร็จ: แสดงกล่องน้องแมวแพ็กกล่องแทนข้อความใต้ปุ่มและป้ายเด้ง
+        if (window.cccShowPacked && window.cccShowPacked()) return;
         statuses.forEach((status) => {
             status.textContent = successMessage;
         });
@@ -13642,12 +13749,16 @@ document.addEventListener(
             input.removeAttribute('aria-activedescendant');
             if (!current.length) {
                 var empty = document.createElement('li');
-                empty.className = 'hsr-empty';
+                empty.className = 'hsr-empty ccx-row';
                 empty.setAttribute('role', 'presentation');
-                empty.textContent = 'ไม่พบสินค้าที่ตรงกัน ลองพิมพ์คำอื่น เช่น แทททู, โฟโต้การ์ด หรือสติ๊กเกอร์';
+                // แมวเด้งแค่ครั้งแรกที่ค้นหาไม่เจอ ไม่เด้งซ้ำทุกตัวอักษรที่พิมพ์
+                empty.innerHTML = (window.cccConfusedCat ? window.cccConfusedCat('', render.wasEmpty) : '') +
+                    '<span><strong>ไม่พบสินค้าที่ตรงกัน</strong>ลองพิมพ์คำอื่น เช่น แทททู, โฟโต้การ์ด หรือสติ๊กเกอร์</span>';
                 list.appendChild(empty);
+                render.wasEmpty = true;
                 return;
             }
+            render.wasEmpty = false;
             current.forEach(function (item, i) {
                 var li = document.createElement('li');
                 li.className = 'hsr-item';
@@ -14062,6 +14173,52 @@ document.addEventListener(
     loop(peek, 18000, 25000);
     loop(shine, 7000, 11000);
     setTimeout(function () { if (canMove()) peek(); }, 900);
+})();
+</script>
+<script>
+// ===== น้องแมวตามสถานการณ์: ตะกร้าว่าง / ค้นหาไม่เจอ / คัดลอกแล้ว =====
+(function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    window.cccConfusedCat = function (label, still) {
+        var a = label ? ' role="img" aria-label="' + label + '"' : ' aria-hidden="true"';
+        return '<div class="ccx ccx-cart' + (still ? '' : ' ccx-pop') + '"' + a + '>' +
+            '<div class="ccx-tilt"><img src="assets/images/cat/cart.webp" alt="" width="320" height="304" decoding="async"></div>' +
+            '<img class="ccx-pt ccx-q" src="assets/images/cat/cart-q.webp" alt="" decoding="async" style="left:31.92%;top:1.8%;width:10.71%">' +
+            '<img class="ccx-pt ccx-tw" src="assets/images/cat/cart-s1.webp" alt="" decoding="async" style="left:28.76%;top:15.74%;width:5.03%"></div>';
+    };
+    window.cccOpenProducts = function () {
+        var bn = document.getElementById('bn-products');
+        if (bn && bn.offsetParent !== null) bn.click();
+        else if (typeof openProductMenu === 'function') {
+            window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+            openProductMenu();
+        }
+    };
+    var timer = 0;
+    function hop() {
+        var card = document.getElementById('ccxDone'), el = document.getElementById('ccxHop');
+        if (!card || card.hidden || !el || reduce.matches || document.hidden || !card.offsetParent) return;
+        el.classList.remove('hop');
+        void el.offsetWidth;
+        el.classList.add('hop');
+    }
+    window.cccShowPacked = function () {
+        var card = document.getElementById('ccxDone');
+        if (!card) return false;
+        clearInterval(timer);
+        card.hidden = false;
+        card.classList.remove('show');
+        void card.offsetWidth;
+        card.classList.add('show');
+        setTimeout(hop, 1200);
+        timer = setInterval(hop, 4200);
+        return true;
+    };
+    window.cccHidePacked = function () {
+        var card = document.getElementById('ccxDone');
+        clearInterval(timer);
+        if (card) { card.hidden = true; card.classList.remove('show'); }
+    };
 })();
 </script>
 </body></html>
