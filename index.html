@@ -8371,7 +8371,13 @@ html body .order-step-nav .onb-ic {
 }
 html body .order-step-nav .order-nav-prev,
 html body .order-step-nav .order-nav-next {
-  flex: 1 1 0;
+  flex: 0 0 auto;
+  min-width: 128px;
+  min-height: 46px;
+  padding: 0 22px;
+}
+html body .order-step-nav .order-nav-prev {
+  padding-left: 18px;
 }
 html body .order-step-nav .order-nav-prev {
   color: var(--lgx-deep);
@@ -8412,7 +8418,6 @@ html body .order-step-nav .order-nav-next .onb-ic {
   }
 }
 html body .order-step-nav .order-nav-btn:only-child {
-  flex: 0 1 240px;
   margin: 0 auto;
 }
 @media (prefers-reduced-motion: reduce) {
