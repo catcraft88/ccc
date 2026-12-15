@@ -7767,6 +7767,29 @@ html body .ccc-tr-ava {
   background: linear-gradient(140deg, hsl(var(--h, 260) 70% 74%), hsl(calc(var(--h, 260) + 30) 62% 62%));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
+html body .ccc-tr-pic {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin: -2px -2px -2px auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--lg-edge);
+  background: rgba(167, 148, 230, 0.16);
+  box-shadow: 0 2px 8px rgba(70, 50, 140, 0.14);
+  cursor: zoom-in;
+}
+html body .ccc-tr-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+@media (hover: hover) {
+  html body .ccc-tr-pic:hover img { transform: scale(1.08); }
+}
 html body .ccc-tr-name {
   display: flex;
   flex-direction: column;
@@ -14134,6 +14157,26 @@ cccWithData(function (D) {
         nm.appendChild(meta);
         who.appendChild(ava);
         who.appendChild(nm);
+        if (r.photo) {
+            const pic = el('button', 'ccc-tr-pic');
+            pic.type = 'button';
+            pic.dataset.image = r.photo;
+            pic.dataset.cap = 'รูปรีวิวจาก ' + (r.name || 'ลูกค้า');
+            pic.setAttribute('aria-label', 'ดูรูปรีวิวจาก ' + (r.name || 'ลูกค้า'));
+            const im = document.createElement('img');
+            im.src = r.photo.replace(/\/([^\/]+)$/, '/thumb/$1');
+            im.alt = '';
+            im.loading = 'lazy';
+            im.decoding = 'async';
+            im.width = 48;
+            im.height = 48;
+            im.onerror = function () { if (im.src.indexOf('/thumb/') > -1) im.src = r.photo; };
+            pic.appendChild(im);
+            pic.addEventListener('click', function (e) {
+                if (typeof window.openLightbox === 'function') window.openLightbox(pic, e);
+            });
+            who.appendChild(pic);
+        }
         a.appendChild(who);
         a.appendChild(r.text ? el('p', 'ccc-tr-text', r.text) : el('p', 'ccc-tr-text is-empty', 'ให้คะแนนเต็ม 5 ดาว'));
         const more = el('button', 'ccc-tr-more', 'อ่านต่อ');
