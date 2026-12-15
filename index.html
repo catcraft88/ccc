@@ -6862,15 +6862,16 @@ html body.dark-theme .lg-glass::after {
   html body .lg-nav {
     position: fixed;
     z-index: var(--z-nav);
-    left: 12px;
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    /* ขนาดเท่าแถบด้านบน (header): เว้นขอบข้างละ 10px มุมโค้ง 26px */
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     width: auto;
-    max-width: 520px;
-    margin: 0 auto;
-    height: 66px;
+    max-width: none;
+    margin: 0;
+    height: 56px;
     border: 0;
-    border-radius: 34px;
+    border-radius: 26px;
     display: flex;
     padding: 5px;
     overflow: visible;
@@ -6891,7 +6892,7 @@ html body.dark-theme .lg-glass::after {
     border: 0;
     margin: 0;
     background: transparent;
-    border-radius: 30px;
+    border-radius: 21px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -6989,7 +6990,7 @@ html body.dark-theme .lg-glass::after {
     top: 5px;
     bottom: 5px;
     width: 0;
-    border-radius: 30px;
+    border-radius: 21px;
     pointer-events: none;
     will-change: transform;
     background: linear-gradient(160deg, var(--lgx-pill), rgba(255, 255, 255, 0.18));
@@ -7010,10 +7011,10 @@ html body.dark-theme .lg-glass::after {
   }
   /* แถบสรุปราคา (หน้าสินค้า) ให้ลอยเหนือแถบล่างใหม่ที่สูงขึ้น */
   html body.has-bottom-nav .pcx-page .pcx-bar {
-    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
   }
   html body .cart-toast {
-    bottom: calc(96px + env(safe-area-inset-bottom));
+    bottom: calc(84px + env(safe-area-inset-bottom));
   }
 
   /* ===== v73: เมนูสินค้า (เด้งขึ้นจากปุ่มสินค้า) ===== */
@@ -7042,12 +7043,12 @@ html body.dark-theme .lg-glass::after {
     flex-direction: column;
     position: fixed;
     z-index: var(--z-drawer);
-    left: 12px;
-    right: 12px;
-    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-    max-width: 520px;
-    margin: 0 auto;
-    max-height: calc(100dvh - 176px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+    margin: 0;
+    max-height: calc(100dvh - 164px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     border-radius: 30px;
     transform-origin: var(--ox, 50%) calc(100% + 40px);
     transform: translateY(24px) scale(0.2, 0.25);
