@@ -8366,8 +8366,9 @@ html body.dark-theme .product-nav.product-active .product-nav-toggle {
     transition: none;
   }
 }
-/* v77: ตะกร้าว่าง → ซ่อนปุ่มถัดไปในขั้นที่ 1 */
-html body #orderPanel1.is-cart-empty .order-step-nav { display: none !important; }
+/* v77: ตะกร้าว่าง → ซ่อนปุ่มถัดไป และแถวล้าง/เลือกเพิ่ม ในขั้นที่ 1 */
+html body #orderPanel1.is-cart-empty .order-step-nav,
+html body #orderPanel1.is-cart-empty .order-cart-actions { display: none !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
