@@ -7661,6 +7661,218 @@ html body .ccat-peek.is-ready .ccat-paws { animation: ccatPaws 0.75s 0.4s backwa
   html body .ccat-peek.is-ready .ccat-head,
   html body .ccat-peek.is-ready .ccat-paws { animation: ccatShow 0.3s ease-out backwards; }
 }
+
+/* ===== v82: รีวิวข้อความจากลูกค้า (Shopee) หน้าแรก + หน้าแทททู ===== */
+html body .ccc-tr {
+  --rail-bleed: 18px;
+  --tr-card: min(82%, 300px);
+  min-width: 0;
+  margin-top: 18px;
+}
+html body .ccc-tr[hidden] { display: none; }
+html body .ccc-tr--page { margin-top: 4px; }
+@media (min-width: 768px) {
+  html body .ccc-tr { --rail-bleed: 20px; --tr-card: 300px; }
+}
+html body .ccc-tr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 4px 6px;
+}
+html body .ccc-tr-title {
+  margin: 0;
+  text-align: left;
+  font-family: "Mitr", sans-serif;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--v27-heading-soft);
+}
+html body .ccc-tr--page .ccc-tr-title { font-size: var(--fs-lg); color: var(--lg-accent-text); }
+body.dark-theme .ccc-tr-title { color: var(--primary); }
+html body .ccc-tr-stars-mini {
+  margin-left: 4px;
+  font-size: 0.78em;
+  letter-spacing: 1px;
+  color: #f5a623;
+  vertical-align: 1px;
+}
+html body .ccc-tr-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--lg-accent-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+html body .ccc-tr-all:hover { text-decoration: underline; }
+html body .ccc-tr-wrap { position: relative; }
+html body .ccc-tr-rail {
+  --gap: 10px;
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-inline: calc(-1 * var(--rail-bleed));
+  padding: 6px var(--rail-bleed) 18px;
+  scroll-padding-inline: var(--rail-bleed);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  outline: none;
+}
+html body .ccc-tr-rail::-webkit-scrollbar { display: none; }
+html body .ccc-tr-rail:focus-visible { box-shadow: inset 0 0 0 2px var(--lg-accent-text); border-radius: 18px; }
+html body .ccc-tr-card {
+  flex: 0 0 var(--tr-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 15px 13px;
+  border-radius: 20px;
+  scroll-snap-align: start;
+  background: var(--lg-fill-card);
+  -webkit-backdrop-filter: var(--lg-blur-soft);
+  backdrop-filter: var(--lg-blur-soft);
+  border: 1px solid var(--lg-edge);
+  box-shadow: var(--lg-spec), 0 4px 12px rgba(70, 50, 140, 0.1);
+}
+body.dark-theme .ccc-tr-card { box-shadow: var(--lg-spec), 0 4px 12px rgba(0, 0, 0, 0.3); }
+html body .ccc-tr-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+html body .ccc-tr-ava {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-family: "Mitr", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(140deg, hsl(var(--h, 260) 70% 74%), hsl(calc(var(--h, 260) + 30) 62% 62%));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+html body .ccc-tr-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+html body .ccc-tr-name b {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html body .ccc-tr-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+html body .ccc-tr-meta .ccc-tr-stars {
+  margin-right: 5px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: #f5a623;
+}
+html body .ccc-tr-text {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--text-main);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+html body .ccc-tr-card.is-open .ccc-tr-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+}
+html body .ccc-tr-more {
+  align-self: flex-start;
+  margin: -4px 0 0;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--lg-accent-text);
+  cursor: pointer;
+}
+html body .ccc-tr-more[hidden] { display: none; }
+html body .ccc-tr-prod {
+  margin-top: auto;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  color: var(--lg-accent-text);
+  background: rgba(167, 148, 230, 0.14);
+  border: 1px solid rgba(167, 148, 230, 0.22);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html body .ccc-tr-nav {
+  display: none;
+}
+@media (hover: hover) and (min-width: 768px) {
+  html body .ccc-tr-nav {
+    position: absolute;
+    top: calc(50% - 6px);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    color: var(--lgx-icon-on);
+    background: var(--lgx-pill);
+    border: 1px solid var(--lgx-pill-edge);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: var(--lgx-shadow);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  /* ขอบซ้าย/ขวาค่อยๆ จางเมื่อยังเลื่อนต่อได้ */
+  html body .ccc-tr-rail {
+    --fl: 0px;
+    --fr: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+  }
+  html body .ccc-tr-rail.can-prev { --fl: 44px; }
+  html body .ccc-tr-rail.can-next { --fr: 44px; }
+  html body .ccc-tr-prev { left: -12px; }
+  html body .ccc-tr-next { right: -12px; }
+  html body .ccc-tr-nav:hover { transform: translateY(-50%) scale(1.06); }
+  html body .ccc-tr-nav:disabled { opacity: 0; pointer-events: none; }
+}
 </style>
 </head>
 <body>
@@ -7954,6 +8166,18 @@ try {
     </section>
   </div>
 
+  <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <a class="ccc-tr-all" href="https://shopee.co.th/buyer/66064118/rating?shop_id=66062662" target="_blank" rel="noopener noreferrer">ดูทั้งหมดบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail" tabindex="0" role="region" aria-label="รีวิวจากลูกค้า ปัดซ้ายขวาเพื่ออ่านรีวิวถัดไป"></div>
+      <button type="button" class="ccc-tr-nav ccc-tr-prev" aria-label="รีวิวก่อนหน้า"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ccc-tr-nav ccc-tr-next" aria-label="รีวิวถัดไป"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
+
 </div>
 
 <div id="tattoo" class="page-section pcx-page">
@@ -7992,6 +8216,17 @@ try {
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ประเภทแทททู</span><span class="pcx-acc-peek">ปกติ · พื้นขาว · ฟอยล์</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="pcx-dl"><div><dt>แบบปกติ</dt><dd>พื้นหลังโปร่งใส สีสดสมจริง<br>เหมาะกับผิวทุกโทนสี</dd></div><div><dt>แบบพื้นขาว</dt><dd>เหมาะกับแทททูสีขาวหรือสีอ่อน<br>ช่วยให้สีไม่ดรอปและไม่กลืนไปกับผิวจริง</dd></div><div><dt>แบบฟอยล์</dt><dd>ทอง / เงิน / โฮโลแกรม ประกายวาวหรูหรา<br>เหมาะกับ Cosplay สาย Fantasy หรือดีไซน์ที่ต้องการเอฟเฟกต์พิเศษ<br><span class="pcx-dd-note">พื้นหลังเป็นสีดำเสมอ เพราะเป็นฟอยล์เคลือบหมึกเลเซอร์ ดูสีลายบนผิวจริงจากรูปตัวอย่างก่อนสั่งผลิต</span></dd></div></dl>
     </details>
+    <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <a class="ccc-tr-all" href="https://shopee.co.th/buyer/66064118/rating?shop_id=66062662" target="_blank" rel="noopener noreferrer">ดูทั้งหมดบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail" tabindex="0" role="region" aria-label="รีวิวจากลูกค้า ปัดซ้ายขวาเพื่ออ่านรีวิวถัดไป"></div>
+      <button type="button" class="ccc-tr-nav ccc-tr-prev" aria-label="รีวิวก่อนหน้า"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ccc-tr-nav ccc-tr-next" aria-label="รีวิวถัดไป"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
   </div>
 </div>
 
@@ -13856,6 +14091,154 @@ cccWithData(function (D) {
         clearInterval(timer);
         if (card) { card.hidden = true; card.classList.remove('show'); }
     };
+})();
+</script>
+<script>
+/* v82: รีวิวข้อความจากลูกค้า — ข้อมูลอยู่ใน reviews.json (เพิ่มรีวิวใหม่ไว้บนสุด) */
+(function () {
+    const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-tr[data-tr-cat]'));
+    if (!sections.length || !window.fetch) return;
+    const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AUTO_MS = 6000;
+
+    function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function hue(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
+        return 230 + (h % 90); // โทนม่วง-ชมพู
+    }
+    function fmtDate(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+        return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : '';
+    }
+    function card(r) {
+        const a = el('article', 'ccc-tr-card');
+        const who = el('div', 'ccc-tr-who');
+        const ava = el('span', 'ccc-tr-ava', (r.name || '?').charAt(0).toUpperCase());
+        ava.setAttribute('aria-hidden', 'true');
+        ava.style.setProperty('--h', hue(r.name || ''));
+        const nm = el('span', 'ccc-tr-name');
+        nm.appendChild(el('b', '', r.name || 'ลูกค้า'));
+        const meta = el('span', 'ccc-tr-meta');
+        const n = Math.max(0, Math.min(5, r.stars || 5));
+        const st = el('span', 'ccc-tr-stars', '★★★★★'.slice(0, n));
+        st.setAttribute('role', 'img');
+        st.setAttribute('aria-label', n + ' ดาว');
+        meta.appendChild(st);
+        meta.appendChild(document.createTextNode(fmtDate(r.date)));
+        nm.appendChild(meta);
+        who.appendChild(ava);
+        who.appendChild(nm);
+        a.appendChild(who);
+        a.appendChild(el('p', 'ccc-tr-text', r.text || ''));
+        const more = el('button', 'ccc-tr-more', 'อ่านต่อ');
+        more.type = 'button';
+        more.hidden = true;
+        more.setAttribute('aria-expanded', 'false');
+        more.addEventListener('click', function () {
+            const open = a.classList.toggle('is-open');
+            more.textContent = open ? 'ย่อ' : 'อ่านต่อ';
+            more.setAttribute('aria-expanded', String(open));
+        });
+        a.appendChild(more);
+        if (r.product) a.appendChild(el('span', 'ccc-tr-prod', r.product));
+        return a;
+    }
+    function markOverflow(rail) {
+        rail.querySelectorAll('.ccc-tr-card:not(.is-open)').forEach(function (c) {
+            const t = c.querySelector('.ccc-tr-text');
+            c.querySelector('.ccc-tr-more').hidden = !(t.scrollHeight > t.clientHeight + 2);
+        });
+    }
+
+    function setup(sec, list) {
+        const rail = sec.querySelector('.ccc-tr-rail');
+        const prev = sec.querySelector('.ccc-tr-prev');
+        const next = sec.querySelector('.ccc-tr-next');
+        const frag = document.createDocumentFragment();
+        list.forEach(function (r) { frag.appendChild(card(r)); });
+        rail.appendChild(frag);
+        sec.hidden = false;
+
+        function step() {
+            const c = rail.querySelector('.ccc-tr-card');
+            return c ? c.getBoundingClientRect().width + 10 : rail.clientWidth * 0.8;
+        }
+        function atEnd() { return rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; }
+        function updateNav() {
+            const canPrev = rail.scrollLeft > 4, canNext = !atEnd();
+            rail.classList.toggle('can-prev', canPrev);
+            rail.classList.toggle('can-next', canNext);
+            if (prev) prev.disabled = !canPrev;
+            if (next) next.disabled = !canNext;
+        }
+        let navRaf = 0;
+        rail.addEventListener('scroll', function () {
+            if (navRaf) return;
+            navRaf = requestAnimationFrame(function () { navRaf = 0; updateNav(); });
+        }, { passive: true });
+
+        // เลื่อนเองช้าๆ ทีละใบ — หยุดเมื่อชี้เมาส์ค้าง, หยุดถาวรเมื่อลูกค้าเลื่อน/แตะ/กดเอง
+        let stopped = reduceMotion, hover = false, visible = false, timer = 0;
+        function schedule() {
+            clearTimeout(timer);
+            if (stopped || !visible || hover || document.hidden) return;
+            timer = setTimeout(function () {
+                if (stopped || !visible || hover || document.hidden) return;
+                if (atEnd()) rail.scrollTo({ left: 0, behavior: 'smooth' });
+                else rail.scrollBy({ left: step(), behavior: 'smooth' });
+                schedule();
+            }, AUTO_MS);
+        }
+        function stop() { stopped = true; clearTimeout(timer); }
+        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+            rail.addEventListener(ev, stop, { passive: true });
+        });
+        rail.addEventListener('mouseenter', function () { hover = true; clearTimeout(timer); });
+        rail.addEventListener('mouseleave', function () { hover = false; schedule(); });
+        document.addEventListener('visibilitychange', schedule);
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting;
+                if (visible) { markOverflow(rail); updateNav(); }
+                schedule();
+            }, { threshold: 0.5 }).observe(rail);
+        }
+        if (prev) prev.addEventListener('click', function () { stop(); rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
+        if (next) next.addEventListener('click', function () { stop(); rail.scrollBy({ left: step(), behavior: 'smooth' }); });
+        window.addEventListener('resize', function () { markOverflow(rail); updateNav(); }, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { markOverflow(rail); });
+        markOverflow(rail);
+        updateNav();
+    }
+
+    function load() {
+        fetch('reviews.json', { cache: 'no-cache' })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+                const all = data && Array.isArray(data.reviews) ? data.reviews.filter(function (r) { return r && r.text; }) : [];
+                if (!all.length) return;
+                sections.forEach(function (sec) {
+                    const cat = sec.getAttribute('data-tr-cat');
+                    const list = cat ? all.filter(function (r) { return r.cat === cat; }) : all;
+                    if (list.length) setup(sec, list);
+                });
+            })
+            .catch(function () {});
+    }
+    // อยู่ด้านล่างของหน้า — โหลดหลังหน้าเว็บพร้อมแล้ว ไม่แย่งโหลดกับส่วนบนสุด
+    function idle() {
+        if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+        else setTimeout(load, 200);
+    }
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
 })();
 </script>
 </body></html>
