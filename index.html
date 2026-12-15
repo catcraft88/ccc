@@ -7511,6 +7511,13 @@ html body.dark-theme .product-nav.product-active .product-nav-toggle {
 /* v77: ตะกร้าว่าง → ซ่อนปุ่มถัดไป และแถวล้าง/เลือกเพิ่ม ในขั้นที่ 1 */
 html body #orderPanel1.is-cart-empty .order-step-nav,
 html body #orderPanel1.is-cart-empty .order-cart-actions { display: none !important; }
+/* v78: แถบเพิ่มลงรายการ (หน้าสินค้า): ปิดอยู่ = แคปซูลโค้งมนเต็ม, เปิดรายละเอียด = มุมโค้งมน */
+html body .pcx-page .pcx-bar { border-radius: 999px !important; padding-left: 22px !important; }
+html body .pcx-page .pcx-bar.open { border-radius: 28px !important; padding-left: 18px !important; }
+@media (min-width: 768px) {
+  html body .pcx-page .pcx-bar { padding: 10px 10px 10px 26px !important; }
+  html body .pcx-page .pcx-bar.open { padding-left: 22px !important; border-radius: 30px !important; }
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
