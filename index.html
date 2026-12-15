@@ -4,6 +4,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <title>CCC 猫 Cat Craft Custom</title>
 <meta name="ccc-version" content="v73">
 <meta name="description" content="รับผลิตแทททูชั่วคราว บริการพิมพ์รูปภาพ โพลารอยด์ และอื่นๆ อีกมากมาย — Temporary Tattoo, Photo Print, Photo Card, Name Card, PVC Card, Sticker, Acrylic Keychain, Mini CD Keychain และ Round Badge">
@@ -7605,9 +7608,6 @@ html body.dark-theme .addr-paste-msg.warn { color: #ffb3c2; }
 html body .order-field .addr-filled { animation: addrFilled 0.9s ease-out; }
 @media (prefers-reduced-motion: reduce) { html body .order-field .addr-filled { animation: none; } }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E7%8C%AB&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -12615,7 +12615,6 @@ cccWithData(function (D) {
     let loadSequence = 0;
     function categoryCandidates(category) {
         const files = [];
-        if (category.legacy) files.push(category.legacy);
         for (let index = 1; index <= maxReviewSlots; index += 1) {
             files.push('assets/images/reviews/' + category.id + '/' + String(index).padStart(2, '0') + '.webp');
         }
@@ -12650,14 +12649,50 @@ cccWithData(function (D) {
             image.src = url;
         });
     }
+    // รูปย่อ 560px อยู่ใน reviews/<หมวด>/thumb/ ถ้ายังไม่มีรูปย่อ ใช้รูปเต็มแทน
+    // รอให้หน้าเว็บโหลดเสร็จและเครื่องว่างก่อน (ไม่แย่งเน็ต/CPU กับส่วนบนสุดและเมนู)
+    function whenPageIdle(fn) {
+        const idle = function () {
+            if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 1500 });
+            else setTimeout(fn, 200);
+        };
+        if (document.readyState === 'complete') idle();
+        else window.addEventListener('load', idle, { once: true });
+    }
+    // เตรียมรูปแมวและฟอนต์ของหน้าติดต่อไว้ก่อน กดเข้าครั้งแรกแอนิเมชันจะเล่นได้ทันที
+    whenPageIdle(function () {
+        setTimeout(function () {
+            document.querySelectorAll('#contact img[src]').forEach(function (img) {
+                const pre = new Image();
+                pre.decoding = 'async';
+                pre.src = img.currentSrc || img.src;
+            });
+            if (document.fonts && document.fonts.load) {
+                ['400', '600', '700'].forEach(function (w) {
+                    document.fonts.load(w + ' 16px "IBM Plex Sans Thai"', 'ก').catch(function () {});
+                });
+            }
+        }, 800);
+    });
+    function thumbUrl(url) {
+        return url.replace(/\/(\d+\.webp)$/, '/thumb/$1');
+    }
+    function testReviewImage(url) {
+        return testImage(thumbUrl(url)).then(function (thumb) {
+            if (thumb) return { src: url, thumb: thumb };
+            return testImage(url).then(function (full) {
+                return full ? { src: full, thumb: full } : null;
+            });
+        });
+    }
     async function loadCover(category) {
         if (category.coverResolved) return category.coverResolved;
         const candidates = categoryCandidates(category).slice(0, 2);
         for (const url of candidates) {
-            const validUrl = await testImage(url);
-            if (validUrl) {
-                category.coverResolved = validUrl;
-                return validUrl;
+            const found = await testReviewImage(url);
+            if (found) {
+                category.coverResolved = found.thumb;
+                return found.thumb;
             }
         }
         category.coverResolved = fallbackSvg(category);
@@ -12666,13 +12701,14 @@ cccWithData(function (D) {
     async function loadCategory(category) {
         if (category.images) return category.images;
         if (category.loadingPromise) return category.loadingPromise;
-        category.loadingPromise = Promise.all(categoryCandidates(category).map(testImage)).then(function (results) {
+        category.loadingPromise = Promise.all(categoryCandidates(category).map(testReviewImage)).then(function (results) {
             const valid = results.filter(Boolean);
             category.hasRealImages = valid.length > 0;
             category.images = valid.length
-                ? valid.map(function (url, index) {
+                ? valid.map(function (found, index) {
                       return {
-                          src: url,
+                          src: found.src,
+                          thumb: found.thumb,
                           title: category.title + ' — รีวิว ' + (index + 1),
                           caption: 'ตัวอย่างงานและรีวิวจากลูกค้า',
                       };
@@ -12857,7 +12893,7 @@ cccWithData(function (D) {
             image.alt = '';
             image.loading = 'lazy';
             image.decoding = 'async';
-            image.src = item.src;
+            image.src = item.thumb || item.src;
             button.appendChild(image);
             grid.appendChild(button);
         });
@@ -12882,8 +12918,10 @@ cccWithData(function (D) {
         document.querySelectorAll('.ccc-review-card[data-review-category]').forEach(function (card) {
             const category = categoryMap.get(card.dataset.reviewCategory);
             if (!category) return;
-            loadCover(category).then(function (url) {
-                setCover(card, url);
+            whenPageIdle(function () {
+                loadCover(category).then(function (url) {
+                    setCover(card, url);
+                });
             });
             card.addEventListener('click', function () {
                 openReviewSheet(category.id, card);
