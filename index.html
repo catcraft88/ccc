@@ -7647,10 +7647,16 @@ html body .ccat-peek:not(.is-ready) .ccat-paws,
 html body .ccat-peek:not(.is-ready) .ccat-spark { opacity: 0; }
 html body .ccat-peek.is-ready .ccat-clip { animation: ccatShow 0.3s ease-out backwards; }
 html body .ccat-peek.is-ready .ccat-head { animation: ccatRise 0.95s cubic-bezier(0.3, 1.15, 0.5, 1) backwards; }
-html body .ccat-peek.is-ready .ccat-paws { animation: ccatPaws 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) 0.32s backwards; }
+html body .ccat-peek.is-ready .ccat-paws { animation: ccatPaws 0.75s 0.4s backwards; }
 @keyframes ccatShow { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ccatRise { from { transform: translateY(72%); } to { transform: translateY(0); } }
-@keyframes ccatPaws { from { opacity: 0; transform: translateY(26%); } to { opacity: 1; transform: translateY(0); } }
+/* อุ้งเท้าโผล่ขึ้นมาจากหลังขอบกล่อง (ถูกตัดที่เส้นขอบเหมือนหัว) ยกขึ้นเหนือขอบนิดหนึ่ง แล้ววางลงเกาะขอบ */
+@keyframes ccatPaws {
+  0% { transform: translateY(18%); clip-path: inset(-40% -40% calc(var(--cat-overlap) + 18%) -40%); animation-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1); }
+  45% { transform: translateY(-4%); clip-path: inset(-40% -40% calc(var(--cat-overlap) - 4%) -40%); animation-timing-function: ease-in; }
+  60% { transform: translateY(-4%); clip-path: inset(-40% -40% -40% -40%); animation-timing-function: cubic-bezier(0.35, 1.45, 0.55, 1); }
+  100% { transform: translateY(0); clip-path: inset(-40% -40% -40% -40%); }
+}
 @media (prefers-reduced-motion: reduce) {
   html body .ccat-peek.is-ready .ccat-head,
   html body .ccat-peek.is-ready .ccat-paws { animation: ccatShow 0.3s ease-out backwards; }
