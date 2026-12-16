@@ -6,7 +6,7 @@
   "full = รูปเต็มไม่ครอป (ไม่บังคับ) ใช้กับรูปแนวนอน/รูปหมู่: การ์ดแสดง photo (ครอปแนวตั้ง) กดแล้วเปิด full",
   "credit = ชื่อลูกค้า/คอสเพลย์เยอร์, photographer = ชื่อช่างภาพ (ถ้ามี), series = ชื่อเรื่อง/เกม (ถ้ามี)",
   "แถบจะแสดงเมื่อมีรูปตั้งแต่ 2 คนขึ้นไป",
-  "รีวิว Xiao (Pimsuthang) อยู่ในส่วน 'ติดทนแค่ไหน?' หน้าแทททูแล้ว ไม่ต้องใส่ที่นี่"
+  "รีวิว Xiao (Pimsuthang) ชุดภาพ Day 1–6 อยู่ในส่วน 'ติดทนแค่ไหน?' หน้าแทททู; โพสต์ Alatus (ภาพ Sakan Umsakul) อยู่ในแถบนี้"
  ],
  "fans": [
   {
@@ -85,6 +85,26 @@
    "credit": "Churi Matcha",
    "photo": "assets/images/fans/churi-booth.webp",
    "link": "https://www.facebook.com/share/p/1HQYtVtcK3/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Xiao",
+   "series": "Genshin Impact",
+   "credit": "Pimsuthang Toon Varopas",
+   "photographer": "Sakan Umsakul",
+   "photo": "assets/images/fans/xiao-alatus.webp",
+   "full": "assets/images/fans/xiao-alatus-full.webp",
+   "link": "https://www.facebook.com/share/p/1CrnRSvTV9/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Matthew Dorothy",
+   "series": "Killer Peter",
+   "credit": "An Aizu",
+   "photographer": "Mongkol Sookying",
+   "photo": "assets/images/fans/dorothy.webp",
+   "full": "assets/images/fans/dorothy-full.webp",
+   "link": "https://www.facebook.com/share/p/1Cidq8gRMn/"
   }
  ]
 }
