@@ -8245,6 +8245,90 @@ html body .lightbox-close:focus-visible { outline: 3px solid var(--lg-focus); ou
 @media (min-width: 768px) {
   html body .lightbox-close { top: 24px; right: 28px; width: 46px; height: 46px; }
 }
+/* ===== v84: กล่องหมวดหมู่หน้าแรก — รูปเต็มกล่อง ข้อความลอยบนเงาไล่ระดับ (สไตล์เดียวกับ Customer Review) ===== */
+html body #homeProductGroups .home-rail > .card {
+  position: relative;
+  padding: 0 !important;
+  overflow: hidden;
+  aspect-ratio: 4 / 3; /* รูปหมวดหมู่เป็น 4:3 เห็นรูปเต็มไม่ถูกครอป */
+  text-align: left;
+}
+html body #homeProductGroups .home-rail--single > .card { aspect-ratio: 2.4 / 1; }
+html body #homeProductGroups .home-rail > .card .img-placeholder {
+  position: absolute !important;
+  inset: 0;
+  height: 100% !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+html body #homeProductGroups .home-rail > .card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(28, 18, 64, 0.82));
+}
+html body #homeProductGroups .home-rail > .card.secret-card::after {
+  background: linear-gradient(180deg, transparent, rgba(160, 46, 92, 0.8)); /* Private Print: เงาชมพู */
+}
+html body #homeProductGroups .home-rail > .card h3,
+html body #homeProductGroups .home-rail > .card p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0 11px !important;
+  color: #fff !important;
+  text-align: left;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+html body #homeProductGroups .home-rail > .card h3 {
+  bottom: 26px;
+  font-family: "Mitr", sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+html body #homeProductGroups .home-rail > .card p { bottom: 9px; font-size: 11px; opacity: 0.88; }
+
+/* ===== v84: เอฟเฟกต์ระหว่างโหลดรูป — ใช้แบบเดียวกันทั้งเว็บ (พื้นพาสเทล + แสงวิ่ง แล้วรูปค่อยๆ จางเข้า) =====
+   .ccc-skel ใส่ให้กล่องรูประหว่างรอ (initMediaPreviews / cccImgSkel) แล้วเอาออกเมื่อโหลดเสร็จ */
+@keyframes cccSkel { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
+@keyframes cccImgIn { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+html body .ccc-skel {
+  background-image:
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%),
+    linear-gradient(135deg, rgba(224, 216, 250, 0.82), rgba(214, 235, 250, 0.76)) !important;
+  background-size: 250% 100%, 100% 100% !important;
+  background-repeat: no-repeat !important;
+  animation: cccSkel 1.3s ease-in-out infinite;
+}
+html body.dark-theme .ccc-skel {
+  background-image:
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%),
+    linear-gradient(135deg, rgba(185, 167, 255, 0.13), rgba(159, 211, 255, 0.09)) !important;
+}
+html body .ccc-skel.secret-card,
+html body .ccc-skel.secret-thumb {
+  background-image:
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%),
+    linear-gradient(135deg, rgba(255, 214, 226, 0.9), rgba(255, 232, 240, 0.85)) !important;
+}
+/* ซ่อนข้อความสำรอง "[ รูป... ]" ระหว่างโหลด (จะโผล่เฉพาะเมื่อโหลดรูปไม่ได้) */
+html body [data-image].ccc-skel { color: transparent !important; }
+html body [data-image].ccc-skel > * { visibility: hidden; }
+html body .ccc-img-in { animation: cccImgIn 0.5s ease both; }
+html body .ccc-img-wait { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html body .ccc-skel { animation: none; }
+  html body .ccc-img-in { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -9595,6 +9679,21 @@ function resetLightboxMedia() {
     }
 }
 
+/* กล่องรูปแบบ <img>: แสงวิ่งที่กล่องระหว่างรอ แล้วรูปค่อยๆ จางเข้า (ใช้กับการ์ดที่สร้างจาก JSON) */
+window.cccImgSkel = function (img, box) {
+    if (!img || !box) return;
+    if (img.complete && img.naturalWidth) return; // อยู่ในแคชแล้ว แสดงทันที
+    box.classList.add('ccc-skel');
+    img.classList.add('ccc-img-wait');
+    function done(ok) {
+        box.classList.remove('ccc-skel');
+        img.classList.remove('ccc-img-wait');
+        if (ok) img.classList.add('ccc-img-in');
+    }
+    img.addEventListener('load', function () { done(true); }, { once: true });
+    img.addEventListener('error', function () { done(false); }, { once: true });
+};
+
 function initMediaPreviews() {
     const mediaNodes = document.querySelectorAll('[data-image]');
     mediaNodes.forEach(function (node) {
@@ -9604,7 +9703,11 @@ function initMediaPreviews() {
         if (!previewTarget) return;
         const probe = new Image();
         probe.decoding = 'async';
+        const t0 = Date.now();
+        previewTarget.classList.add('ccc-skel'); // แสงวิ่งระหว่างรอรูป
         probe.onload = function () {
+            previewTarget.classList.remove('ccc-skel');
+            if (Date.now() - t0 > 80) previewTarget.classList.add('ccc-img-in'); // โหลดจากเน็ต: ค่อยๆ จางเข้า (รูปที่อยู่ในแคชขึ้นทันที)
             previewTarget.style.backgroundImage = 'url("' + imageSrc + '")';
             if (previewTarget.closest && previewTarget.closest('.home-rail')) {
                 previewTarget.style.setProperty('background-image', 'url("' + imageSrc + '")', 'important');
@@ -9613,6 +9716,7 @@ function initMediaPreviews() {
             node.classList.add('media-ready');
         };
         probe.onerror = function () {
+            previewTarget.classList.remove('ccc-skel');
             previewTarget.classList.remove('media-ready');
             node.classList.remove('media-ready');
         };
@@ -14620,6 +14724,7 @@ cccWithData(function (D) {
         img.decoding = 'async';
         img.src = f.photo;
         b.appendChild(img);
+        if (window.cccImgSkel) window.cccImgSkel(img, wrap);
         const meta = el('span', 'ccc-fan-meta');
         meta.appendChild(el('b', '', f.character));
         if (f.series) meta.appendChild(el('span', '', f.series));
@@ -14758,6 +14863,7 @@ cccWithData(function (D) {
             img.onerror = function () { logo.classList.add('is-empty'); img.remove(); };
             img.src = e.logo;
             logo.appendChild(img);
+            if (window.cccImgSkel) window.cccImgSkel(img, logo);
         } else {
             logo.classList.add('is-empty');
         }
@@ -14865,6 +14971,7 @@ cccWithData(function (D) {
             im.height = 48;
             im.onerror = function () { if (im.src.indexOf('/thumb/') > -1) im.src = r.photo; };
             pic.appendChild(im);
+            if (window.cccImgSkel) window.cccImgSkel(im, pic);
             pic.addEventListener('click', function (e) {
                 if (typeof window.openLightbox === 'function') window.openLightbox(pic, e);
             });
