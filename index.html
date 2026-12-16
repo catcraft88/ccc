@@ -8325,25 +8325,25 @@ html body #homeProductGroups .home-rail > .card p {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 html body #homeProductGroups .home-rail > .card h3 {
-  bottom: 31px;
+  bottom: 23px; /* ชิดบรรทัดคำอธิบายด้านล่าง */
   font-family: "Mitr", sans-serif;
-  font-size: clamp(14px, 3.9vw, 16px); /* จอ 360 = 14px ชื่อยาวสุด (Mini CD Keychain) ยังไม่ล้นกล่อง */
+  font-size: clamp(13px, 3.6vw, 14.5px);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.2;
 }
-html body #homeProductGroups .home-rail > .card p { bottom: 11px; font-size: 13px; line-height: 1.4; opacity: 0.9; }
+html body #homeProductGroups .home-rail > .card p { bottom: 7px; font-size: 12px; line-height: 1.3; opacity: 0.9; }
 @media (max-width: 340px) {
   html body #homeProductGroups .home-rail:not(.home-rail--single) > .card h3 { font-size: 12px; }
 }
-/* กล่องเดี่ยวแบบกว้าง (Temporary Tattoo) ตัวหนังสือใหญ่ขึ้นอีกให้สมกับขนาดกล่อง */
-html body #homeProductGroups .home-rail--single > .card h3 { bottom: 36px; padding: 0 14px !important; font-size: 18px; }
-html body #homeProductGroups .home-rail--single > .card p { bottom: 13px; padding: 0 14px !important; font-size: 14px; }
-/* ชื่อบนกล่องรีวิวแถวบนสุดของหน้าแรก */
-html body .home-top .ccc-review-card .ccc-review-meta strong { font-size: 14px; }
+/* กล่องเดี่ยวแบบกว้าง (Temporary Tattoo) ตัวหนังสือใหญ่กว่าเล็กน้อยให้สมกับขนาดกล่อง */
+html body #homeProductGroups .home-rail--single > .card h3 { bottom: 26px; padding: 0 13px !important; font-size: 16px; }
+html body #homeProductGroups .home-rail--single > .card p { bottom: 9px; padding: 0 13px !important; font-size: 13px; }
+/* ชื่อบนกล่องรีวิวแถวบนสุดของหน้าแรก: ชิดขอบล่างขึ้น */
+html body .home-top .ccc-review-card .ccc-review-meta { padding-bottom: 6px; }
+html body .home-top .ccc-review-card .ccc-review-meta strong { font-size: 13px; line-height: 1.2; }
 @media (min-width: 768px) {
-  html body .home-top .ccc-review-card .ccc-review-meta strong { font-size: 15px; }
+  html body .home-top .ccc-review-card .ccc-review-meta strong { font-size: 14px; }
 }
-
 /* ===== v85: แถบข้อความใต้รูป — กระจกฝ้าแบบแอปแกลเลอรี
    .ccc-frost (ใส่ด้วย cccFrost) = สำเนารูปเดียวกันที่เบลอ วางทับเต็มกล่อง แล้วใช้ mask ไล่จางขึ้นด้านบนแบบ smoothstep
    (ใช้ filter บนสำเนารูป ไม่ใช้ backdrop-filter เพราะ backdrop-filter เบลอได้แค่ในกรอบตัวเอง เกิดขอบแข็ง/เป็นหย่อมๆ)
