@@ -1,7 +1,7 @@
 {
  "source": "Props&Ops",
  "source_url": "https://propsops.com/event/",
- "updated": "2026-12-16T10:33+07:00",
+ "updated": "2026-12-16T10:43+07:00",
  "events": [
   {
    "name": "Anime Event Thailand 8 Christmas Time!",
@@ -11,7 +11,8 @@
    "province": "กรุงเทพฯ",
    "link": "https://www.facebook.com/Anime.Event.Thailand",
    "status": "confirmed",
-   "contest": false
+   "contest": false,
+   "logo": "assets/images/events/2026-AnimeEventThailand8.png"
   },
   {
    "name": "Cosplay Carnival 2026",
@@ -21,7 +22,8 @@
    "province": "กรุงเทพฯ",
    "link": "https://www.facebook.com/share/p/14y1b72eFgx/",
    "status": "confirmed",
-   "contest": false
+   "contest": false,
+   "logo": "assets/images/events/2026-cosplaycarnival2026.png"
   },
   {
    "name": "CosNatsu Xmas 2026",
@@ -31,7 +33,8 @@
    "province": "กรุงเทพฯ",
    "link": "https://www.facebook.com/CosNatsu",
    "status": "confirmed",
-   "contest": false
+   "contest": false,
+   "logo": "assets/images/events/2026-cosnatsu-xmas.png"
   },
   {
    "name": "Lysandra Medieval Winter Festival",
@@ -41,7 +44,8 @@
    "province": "เชียงใหม่",
    "link": "https://www.facebook.com/profile.php?id=61568553042830",
    "status": "confirmed",
-   "contest": false
+   "contest": false,
+   "logo": "assets/images/events/2026-LysandraMedievalWinterFestival.png"
   },
   {
    "name": "T21 Community Games",
@@ -71,7 +75,8 @@
    "province": "ขอนแก่น",
    "link": "https://www.facebook.com/TChiCulCos",
    "status": "confirmed",
-   "contest": false
+   "contest": false,
+   "logo": "assets/images/events/2027-WicitrCos.png"
   },
   {
    "name": "Japan Expo Thailand 2027",
@@ -81,7 +86,8 @@
    "province": "กรุงเทพฯ",
    "link": "https://www.facebook.com/japanexpothailand/",
    "status": "confirmed",
-   "contest": false
+   "contest": false,
+   "logo": "assets/images/events/2027-JapanExpoThailand2027.png"
   },
   {
    "name": "Corrupted Heart",

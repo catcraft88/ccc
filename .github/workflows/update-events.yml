@@ -28,11 +28,11 @@ jobs:
       - name: Commit if changed
         run: |
           # เวลาอัปเดตเปลี่ยนทุกวัน — commit เฉพาะเมื่อรายการงานเปลี่ยนจริง
-          if git diff --quiet -I '"updated":' -- events.json; then
+          git add -A events.json assets/images/events
+          if git diff --cached --quiet -I '"updated":' -- events.json assets/images/events; then
             echo "ไม่มีงานเปลี่ยน"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.json
           git commit -m "Update cosplay events from Props&Ops"
           git push

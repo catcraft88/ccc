@@ -7707,31 +7707,62 @@ html body .ccc-ev-place {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html body .ccc-ev-dl {
-  display: grid;
-  gap: 4px;
-  margin: 2px 0 0;
-  padding: 9px 10px;
-  border-radius: 12px;
-  background: rgba(167, 148, 230, 0.1);
-  list-style: none;
-}
-body.dark-theme .ccc-ev-dl { background: rgba(255, 255, 255, 0.05); }
-html body .ccc-ev-dl-h { font-size: var(--fs-xs); font-weight: 700; color: var(--lg-accent-text); }
-html body .ccc-ev-dl li {
+html body .ccc-ev-logo {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: var(--fs-xs);
-  color: var(--text-main);
+  align-items: center;
+  justify-content: center;
+  height: 84px;
+  margin: -2px -3px 2px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff; /* โลโก้งานออกแบบมาบนพื้นขาว ใช้พื้นขาวทั้งโหมดสว่างและมืด */
+  box-shadow: inset 0 0 0 1px rgba(167, 148, 230, 0.14);
+  overflow: hidden;
 }
-html body .ccc-ev-dl li b { font-weight: 700; white-space: nowrap; }
-html body .ccc-ev-dl li.is-today b { color: #e0567a; }
-html body .ccc-ev-dl li.is-late b { font-weight: 600; color: var(--text-muted); }
-html body .ccc-ev-dl li.is-late a { color: var(--lg-accent-text); }
-html body .ccc-ev-link {
+html body .ccc-ev-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+html body .ccc-ev-logo-alt { display: none; }
+html body .ccc-ev-logo.is-empty {
+  background: linear-gradient(135deg, rgba(167, 148, 230, 0.22), rgba(144, 194, 231, 0.22));
+}
+html body .ccc-ev-logo.is-empty .ccc-ev-logo-alt {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: "Mitr", sans-serif;
+  font-size: var(--fs-md);
+  line-height: 1.25;
+  text-align: center;
+  color: var(--lg-accent-text);
+}
+html body .ccc-ev-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   margin-top: auto;
-  align-self: flex-start;
+  padding-top: 2px;
+}
+html body .ccc-ev-ask {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--lg-accent-text);
+  background: rgba(167, 148, 230, 0.16);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+html body .ccc-ev-ask:hover { background: rgba(167, 148, 230, 0.26); }
+html body .ccc-ev-ask:active { transform: scale(0.97); }
+html body .ccc-ev-ask.is-rush { color: #fff; background: linear-gradient(135deg, #f07a9b, #e0567a); }
+body.dark-theme .ccc-ev-ask:not(.is-rush) { color: var(--primary); background: rgba(185, 167, 255, 0.16); }
+html body .ccc-ev-ask:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
+html body .ccc-ev-link {
+  align-self: center;
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--lg-accent-text);
@@ -8298,7 +8329,7 @@ try {
       <h2 class="ccc-tr-title" id="homeEventsTitle">งานคอสที่กำลังจะมา</h2>
       <a class="ccc-tr-all" href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">ดูทั้งหมด<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <p class="ccc-ev-sub">สั่งตามวันด้านล่าง ส่ง EMS ถึงก่อนวันงาน</p>
+    <p class="ccc-ev-sub">จะใช้ของในงาน แนะนำสั่งล่วงหน้า 5–7 วัน</p>
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail ccc-ev-rail" tabindex="0" role="region" aria-label="งานคอสที่กำลังจะมา ปัดซ้ายขวาเพื่อดูงานถัดไป"></div>
     </div>
@@ -14312,21 +14343,13 @@ cccWithData(function (D) {
 })();
 </script>
 <script>
-/* งานคอสที่กำลังจะมา — events.json อัปเดตอัตโนมัติจาก Props&Ops (scripts/fetch_events.py)
-   วันสั่งล่าสุด = วันงาน − (เตรียมของ + ส่ง EMS) − 1 วันเผื่อ ให้ของถึงก่อนวันงาน */
+/* งานคอสที่กำลังจะมา — events.json อัปเดตอัตโนมัติจาก Props&Ops (scripts/fetch_events.py) */
 (function () {
     const sec = document.getElementById('homeEvents');
     if (!sec || !window.fetch) return;
     const SHOW_STATUS = { confirmed: true }; // แสดงเฉพาะงานที่ Props&Ops ยืนยันแล้ว
     const MAX_EVENTS = 8;
-    const SHIP_DAYS = 2; // EMS 1-2 วัน
-    const BUFFER_DAYS = 1; // ให้ของถึงก่อนวันงานอย่างน้อย 1 วัน
-    const PRODUCTS = [
-        { label: 'แทททูลายที่มีอยู่แล้ว', prep: 2 },
-        { label: 'แทททูแกะลายใหม่', prep: 5 },
-        { label: 'งานพิมพ์', prep: 4 },
-    ];
-    const CHAT_URL = 'https://line.me/R/ti/p/@496czvao';
+    const RUSH_DAYS = 7; // เหลือน้อยกว่านี้ = สั่งตามปกติอาจไม่ทัน ให้ทักถามส่งด่วน
     const DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
     const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
     const DAY = 86400000;
@@ -14357,48 +14380,54 @@ cccWithData(function (D) {
         const sameMonth = da.getUTCMonth() === db.getUTCMonth();
         return DOW[da.getUTCDay()] + '–' + DOW[db.getUTCDay()] + ' ' + (sameMonth ? da.getUTCDate() + '–' + fmt(b, false, thisYear) : fmt(a, false, thisYear) + ' – ' + fmt(b, false, thisYear));
     }
+    function countdown(left, end, today) {
+        if (left > 1) return 'อีก ' + left + ' วัน';
+        if (left === 1) return 'พรุ่งนี้';
+        return end > today ? 'กำลังจัดอยู่' : 'วันนี้';
+    }
+    function goContact() {
+        if (typeof window.showPage === 'function') window.showPage('contact');
+        else location.hash = 'contact';
+    }
     function card(e, today, thisYear) {
         const start = parseDay(e.start), end = parseDay(e.end || e.start);
         const left = Math.round((start - today) / DAY);
+        const rush = left < RUSH_DAYS;
         const a = el('article', 'ccc-tr-card ccc-ev-card');
+        const logo = el('div', 'ccc-ev-logo');
+        if (e.logo) {
+            const img = el('img');
+            img.alt = e.name;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.onerror = function () { logo.classList.add('is-empty'); img.remove(); };
+            img.src = e.logo;
+            logo.appendChild(img);
+        } else {
+            logo.classList.add('is-empty');
+        }
+        logo.appendChild(el('span', 'ccc-ev-logo-alt', e.name));
+        a.appendChild(logo);
         const top = el('div', 'ccc-ev-top');
         top.appendChild(el('span', 'ccc-ev-date', fmtRange(start, end, thisYear)));
-        top.appendChild(el('span', 'ccc-ev-in' + (left <= 7 ? ' is-soon' : ''), left <= 0 ? 'วันนี้' : left === 1 ? 'พรุ่งนี้' : 'อีก ' + left + ' วัน'));
+        top.appendChild(el('span', 'ccc-ev-in' + (rush ? ' is-soon' : ''), countdown(left, end, today)));
         if (e.contest) top.appendChild(el('span', 'ccc-ev-tag', 'มีประกวด'));
         a.appendChild(top);
         a.appendChild(el('h3', 'ccc-ev-name', e.name));
         a.appendChild(el('p', 'ccc-ev-place', '📍 ' + e.venue + (e.province && e.venue.indexOf(e.province) < 0 ? ' · ' + e.province : '')));
-        const dl = el('ul', 'ccc-ev-dl');
-        dl.appendChild(el('li', 'ccc-ev-dl-h', 'สั่งให้ทันงาน ภายใน'));
-        PRODUCTS.forEach(function (p) {
-            const by = start - (p.prep + SHIP_DAYS + BUFFER_DAYS) * DAY;
-            const li = el('li');
-            li.appendChild(el('span', '', p.label));
-            if (by > today) {
-                li.appendChild(el('b', '', fmt(by, false, thisYear)));
-            } else if (by === today) {
-                li.className = 'is-today';
-                li.appendChild(el('b', '', 'วันนี้วันสุดท้าย!'));
-            } else {
-                li.className = 'is-late';
-                const b = el('b');
-                const chat = el('a', '', 'ทักถามส่งด่วน');
-                chat.href = CHAT_URL;
-                chat.target = '_blank';
-                chat.rel = 'noopener noreferrer';
-                b.appendChild(chat);
-                li.appendChild(b);
-            }
-            dl.appendChild(li);
-        });
-        a.appendChild(dl);
+        const actions = el('div', 'ccc-ev-actions');
+        const ask = el('button', 'ccc-ev-ask' + (rush ? ' is-rush' : ''), rush ? 'ใกล้งานแล้ว · ทักถามส่งด่วน' : 'สอบถาม / สั่งของให้ทันงาน');
+        ask.type = 'button';
+        ask.addEventListener('click', goContact);
+        actions.appendChild(ask);
         if (e.link) {
             const link = el('a', 'ccc-ev-link', 'รายละเอียดงาน ↗');
             link.href = e.link;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
-            a.appendChild(link);
+            actions.appendChild(link);
         }
+        a.appendChild(actions);
         return a;
     }
     function render(data) {

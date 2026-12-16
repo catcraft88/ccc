@@ -12,8 +12,10 @@ Props&Ops อนุญาตให้นำข้อมูลไปใช้ โ
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 SOURCE_URL = "https://propsops.com/event/"
@@ -25,12 +27,53 @@ TH_MONTHS = {
 # สถานะตามไอคอนของ Props&Ops
 STATUSES = {"confirmed", "waiting", "preannounce", "observed", "caution", "postponed", "canceled"}
 BANGKOK_TZ = dt.timezone(dt.timedelta(hours=7))
+# โลโก้งาน: เก็บสำเนาไว้ในเว็บเรา ไม่ดึงรูปจากเซิร์ฟเวอร์ของ Props&Ops ทุกครั้งที่มีคนเปิดเว็บ
+LOGO_DIR = "assets/images/events"
+LOGO_HOSTS = {"propsops.net", "propsops.com", "www.propsops.com"}
+LOGO_MAX_BYTES = 400_000
+
+
+def fetch_bytes(url, limit=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ccc-events/1.0)"})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return res.read(limit + 1 if limit else -1)
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ccc-events/1.0)"})
-    with urllib.request.urlopen(req, timeout=30) as res:
-        return res.read().decode("utf-8", "replace")
+    return fetch_bytes(url).decode("utf-8", "replace")
+
+
+def logo_url(cell):
+    m = re.search(r'<img[^>]+src="([^"]*/event/logo/[^"]+\.(?:png|jpe?g|gif|webp))"', cell, re.I)
+    if not m:
+        return None
+    url = urllib.parse.urljoin(SOURCE_URL, m.group(1))
+    return url if urllib.parse.urlparse(url).hostname in LOGO_HOSTS else None
+
+
+def save_logo(url, root):
+    """ดาวน์โหลดโลโก้ (ถ้ายังไม่มี) คืน path ในเว็บ เช่น assets/images/events/2027-ERA21.png"""
+    parts = urllib.parse.urlparse(url).path.split("/")
+    name = re.sub(r"[^A-Za-z0-9._-]", "", "-".join(parts[-2:]))
+    if not name or not re.search(r"\.(png|jpe?g|gif|webp)$", name, re.I):
+        return None
+    rel = f"{LOGO_DIR}/{name}"
+    dest = os.path.join(root, rel)
+    if os.path.exists(dest):
+        return rel
+    try:
+        data = fetch_bytes(url, LOGO_MAX_BYTES)
+    except Exception as exc:  # ไม่มีโลโก้ก็ยังแสดงงานได้
+        print(f"  โหลดโลโก้ไม่ได้ {url}: {exc}")
+        return None
+    sigs = (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"RIFF")
+    if len(data) > LOGO_MAX_BYTES or not data.startswith(sigs):
+        print(f"  ข้ามโลโก้ {url}: ไม่ใช่รูป หรือใหญ่เกิน")
+        return None
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, "wb") as f:
+        f.write(data)
+    return rel
 
 
 def text(fragment):
@@ -127,6 +170,7 @@ def parse(page):
             "link": links[0] if links else SOURCE_URL,
             "status": status if status in STATUSES else "unknown",
             "contest": "cat_cosplaycontest" in body,
+            "_logo_url": logo_url(cells[1]),
         })
     return events
 
@@ -138,6 +182,20 @@ def main():
         sys.exit(f"อ่านได้แค่ {len(events)} งาน น้อยผิดปกติ ไม่เขียนทับ {out} (Props&Ops อาจเปลี่ยนหน้าเว็บ)")
     today = dt.datetime.now(BANGKOK_TZ).date().isoformat()
     events = sorted((e for e in events if e["end"] >= today), key=lambda e: (e["start"], e["name"]))
+    root = os.path.dirname(os.path.abspath(out))
+    used = set()
+    for e in events:
+        src = e.pop("_logo_url")
+        logo = save_logo(src, root) if src and e["status"] == "confirmed" else None
+        if logo:
+            e["logo"] = logo
+            used.add(os.path.basename(logo))
+    # ลบโลโก้ของงานที่จบไปแล้ว
+    logo_dir = os.path.join(root, LOGO_DIR)
+    if os.path.isdir(logo_dir):
+        for f in os.listdir(logo_dir):
+            if f not in used:
+                os.remove(os.path.join(logo_dir, f))
     data = {
         "source": "Props&Ops",
         "source_url": SOURCE_URL,
