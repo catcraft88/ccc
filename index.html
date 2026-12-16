@@ -8329,7 +8329,7 @@ try {
       <h2 class="ccc-tr-title" id="homeEventsTitle">งานคอสที่กำลังจะมา</h2>
       <a class="ccc-tr-all" href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">ดูทั้งหมด<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <p class="ccc-ev-sub">จะใช้ของในงาน แนะนำสั่งล่วงหน้า 5–7 วัน</p>
+    <p class="ccc-ev-sub">แนะนำสั่งล่วงหน้า 5–7 วัน</p>
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail ccc-ev-rail" tabindex="0" role="region" aria-label="งานคอสที่กำลังจะมา ปัดซ้ายขวาเพื่อดูงานถัดไป"></div>
     </div>
@@ -14416,7 +14416,7 @@ cccWithData(function (D) {
         a.appendChild(el('h3', 'ccc-ev-name', e.name));
         a.appendChild(el('p', 'ccc-ev-place', '📍 ' + e.venue + (e.province && e.venue.indexOf(e.province) < 0 ? ' · ' + e.province : '')));
         const actions = el('div', 'ccc-ev-actions');
-        const ask = el('button', 'ccc-ev-ask' + (rush ? ' is-rush' : ''), rush ? 'ใกล้งานแล้ว · ทักถามส่งด่วน' : 'สอบถาม / สั่งของให้ทันงาน');
+        const ask = el('button', 'ccc-ev-ask' + (rush ? ' is-rush' : ''), rush ? 'ใกล้งานแล้ว / ทักถามส่งด่วน' : 'สอบถาม / สั่งสินค้า');
         ask.type = 'button';
         ask.addEventListener('click', goContact);
         actions.appendChild(ask);
