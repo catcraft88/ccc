@@ -7,5 +7,32 @@
   "แถบจะแสดงเมื่อมีรูปตั้งแต่ 2 คนขึ้นไป",
   "รีวิว Xiao (Pimsuthang) อยู่ในส่วน 'ติดทนแค่ไหน?' หน้าแทททูแล้ว ไม่ต้องใส่ที่นี่"
  ],
- "fans": []
+ "fans": [
+  {
+   "cat": "tattoo",
+   "character": "Midnight Spider-Man",
+   "series": "Marvel",
+   "credit": "Passwitman01",
+   "photographer": "Schrass Rattanadechawarakorn",
+   "photo": "assets/images/fans/midnight-spiderman.webp",
+   "link": "https://www.facebook.com/share/p/1EGsVZU4eL/"
+  },
+  {
+   "cat": "photoprint",
+   "character": "Aquila",
+   "series": "Brown Dust 2",
+   "credit": "Earnies Hime",
+   "photographer": "Delta イメージ",
+   "photo": "assets/images/fans/aquila.webp",
+   "link": "https://www.facebook.com/share/p/19MUnWbxVh/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Sparkle",
+   "series": "Honkai: Star Rail",
+   "credit": "Yoshino Hoshiaki",
+   "photo": "assets/images/fans/sparkle.webp",
+   "link": "https://www.facebook.com/share/p/1JxGpNDEti/"
+  }
+ ]
 }
