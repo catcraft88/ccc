@@ -7791,8 +7791,18 @@ html body .ccc-tr-card.ccc-fan-card {
   gap: 0;
   overflow: hidden;
   aspect-ratio: 3 / 4;
+}
+html body .ccc-fan-zoom {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
   cursor: zoom-in;
   font: inherit;
+  color: inherit;
   text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
@@ -7816,11 +7826,54 @@ html body .ccc-fan-meta {
   background: linear-gradient(180deg, transparent, rgba(28, 18, 64, 0.82));
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
+html body .ccc-fan-card.has-post .ccc-fan-meta { padding-right: 36px; } /* เว้นที่ให้ไอคอนโพสต์มุมขวาล่าง */
 html body .ccc-fan-meta b { font-family: "Mitr", sans-serif; font-size: var(--fs-sm); font-weight: 500; line-height: 1.25; }
 html body .ccc-fan-meta span { font-size: 11px; opacity: 0.88; }
 html body .ccc-fan-meta .ccc-fan-credit { margin-top: 3px; font-size: 11px; opacity: 1; }
+html body .ccc-fan-cat {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--lg-accent-text);
+  /* กระจกฝ้า: โปร่งแสง + เบลอรูปด้านหลัง + ขอบใส */
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 8px rgba(28, 18, 64, 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  backdrop-filter: blur(12px) saturate(1.6);
+  pointer-events: none;
+}
+body.dark-theme .ccc-fan-cat {
+  color: #fff;
+  background: rgba(48, 41, 76, 0.42);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body .ccc-fan-cat { background: rgba(255, 255, 255, 0.88); }
+  body.dark-theme .ccc-fan-cat { background: rgba(48, 41, 76, 0.85); }
+}
+/* ไอคอนไปโพสต์ต้นทาง: มุมขวาล่าง ไม่มีกรอบ (กดรูป = ดูรูปเต็ม, กดไอคอน = เปิดโพสต์ Facebook) */
+html body .ccc-fan-post {
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  display: flex;
+  color: #fff;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+  -webkit-tap-highlight-color: transparent;
+}
+html body .ccc-fan-post svg { width: 18px; height: 18px; }
+html body .ccc-fan-post::before { content: ""; position: absolute; inset: -12px; } /* ขยายพื้นที่กดบนมือถือ */
+html body .ccc-fan-post:active { opacity: 0.6; }
+html body .ccc-fan .ccc-fan-note { margin-top: -8px; }
 html body .ccc-fan-card:active { transform: scale(0.98); }
-html body .ccc-fan-card:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.55); outline-offset: 2px; }
+html body .ccc-fan-zoom:focus-visible { outline: 3px solid var(--lg-focus); outline-offset: -3px; }
+html body .ccc-fan-post:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 
 html body .ccc-last { margin-top: 6px; }
 html body .ccc-last-card {
@@ -7897,8 +7950,10 @@ html body .ccc-last-tip b { color: var(--lg-accent-text); }
 html body .ccc-last-by a { color: var(--lg-accent-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
 html body .ccc-last-by a:hover { text-decoration: underline; }
 html body .ccc-fan-note {
-  margin: 8px 4px 0;
-  font-size: 11px;
+  margin: 8px 0 0;
+  white-space: nowrap; /* บรรทัดเดียว: ย่อตัวอักษรตามความกว้างจอ */
+  font-size: clamp(7px, 2.3vw, 12px);
+  letter-spacing: -0.1px;
   line-height: 1.5;
   text-align: center;
   color: var(--text-muted);
@@ -8463,9 +8518,20 @@ try {
     <p class="ccc-ev-credit"><span>ข้อมูลจาก <a href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">Props&amp;Ops</a><span class="ccc-ev-updated"></span></span><span>วันงานอาจเปลี่ยน โปรดเช็กกับผู้จัดอีกครั้ง</span></p>
   </section>
 
+  <section class="ccc-tr ccc-fan" data-fan-cat="" aria-labelledby="homeFanTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="homeFanTitle">Customer Review</h2>
+      <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปรีวิวจากลูกค้า ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
+    </div>
+    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
+  </section>
+
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
@@ -8513,16 +8579,6 @@ try {
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ประเภทแทททู</span><span class="pcx-acc-peek">ปกติ · พื้นขาว · ฟอยล์</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="pcx-dl"><div><dt>แบบปกติ</dt><dd>พื้นหลังโปร่งใส สีสดสมจริง<br>เหมาะกับผิวทุกโทนสี</dd></div><div><dt>แบบพื้นขาว</dt><dd>เหมาะกับแทททูสีขาวหรือสีอ่อน<br>ช่วยให้สีไม่ดรอปและไม่กลืนไปกับผิวจริง</dd></div><div><dt>แบบฟอยล์</dt><dd>ทอง / เงิน / โฮโลแกรม ประกายวาวหรูหรา<br>เหมาะกับ Cosplay สาย Fantasy หรือดีไซน์ที่ต้องการเอฟเฟกต์พิเศษ<br><span class="pcx-dd-note">พื้นหลังเป็นสีดำเสมอ เพราะเป็นฟอยล์เคลือบหมึกเลเซอร์ ดูสีลายบนผิวจริงจากรูปตัวอย่างก่อนสั่งผลิต</span></dd></div></dl>
     </details>
-    <section class="ccc-tr ccc-tr--page ccc-fan" data-fan-cat="tattoo" aria-labelledby="tattooFanTitle" hidden>
-    <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="tattooFanTitle">ลูกค้าใส่จริง</h2>
-      <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="ccc-tr-wrap">
-      <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปลูกค้าใส่แทททูจริง ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
-    </div>
-  </section>
-
   <section class="ccc-last" aria-labelledby="tattooLastTitle">
     <div class="ccc-tr-head">
       <h2 class="ccc-tr-title" id="tattooLastTitle">ติดทนแค่ไหน?</h2>
@@ -8544,12 +8600,12 @@ try {
         <p class="ccc-last-tip"><b>อยากลอกออก?</b> เช็ดด้วยสำลีชุบเบบี้ออยล์ ออกง่ายที่สุด</p>
       </div>
     </div>
-    <p class="ccc-fan-note">รูปและรีวิวใช้โดยได้รับอนุญาตจากลูกค้า · เจ้าของรูปต้องการให้ลบ ทักร้านได้เลยค่ะ</p>
+    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
   </section>
 
     <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
@@ -14504,11 +14560,15 @@ cccWithData(function (D) {
 })();
 </script>
 <script>
-/* ลูกค้าใส่จริง — fans.json (ใส่เฉพาะรูปที่เจ้าของอนุญาตแล้ว) */
+/* Customer Review (หน้าแรก) — fans.json (ใส่เฉพาะรูปที่เจ้าของอนุญาตแล้ว) */
 (function () {
     const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-fan[data-fan-cat]'));
     if (!sections.length || !window.fetch) return;
     const MIN_FANS = 2; // แสดงแถบเมื่อมีรูปตั้งแต่ 2 คนขึ้นไป
+    const CAT_LABEL = {
+        tattoo: 'แทททู', polaroid: 'เชกิ', photocard: 'โฟโต้การ์ด', photoprint: 'Photo Print', namecard: 'นามบัตร',
+        pvc: 'PVC Card', sticker: 'สติ๊กเกอร์', keychain: 'พวงกุญแจ', minicd: 'Mini CD', roundbadge: 'เข็มกลัด',
+    };
     function el(tag, cls, text) {
         const e = document.createElement(tag);
         if (cls) e.className = cls;
@@ -14516,26 +14576,40 @@ cccWithData(function (D) {
         return e;
     }
     function card(f) {
-        const b = el('button', 'ccc-tr-card ccc-fan-card');
+        // การ์ด (div) มี 2 จุดกดแยกกัน: กดรูป = ดูรูปเต็ม (lightbox), ไอคอน ↗ มุมขวาล่าง = เปิดโพสต์ต้นทาง
+        const wrap = el('div', 'ccc-tr-card ccc-fan-card');
+        const b = el('button', 'ccc-fan-zoom');
         b.type = 'button';
         const credit = '📷 ' + f.credit + (f.photographer ? ' · ภาพ ' + f.photographer : '');
         b.dataset.image = f.photo;
         b.setAttribute('aria-label', 'ขยายรูป ' + f.character + ' โดย ' + f.credit);
         const img = el('img');
-        img.alt = f.character + ' (' + f.series + ') โดย ' + f.credit;
+        img.alt = f.character + (f.series ? ' (' + f.series + ')' : '') + ' โดย ' + f.credit;
         img.loading = 'lazy';
         img.decoding = 'async';
         img.src = f.photo;
         b.appendChild(img);
         const meta = el('span', 'ccc-fan-meta');
         meta.appendChild(el('b', '', f.character));
-        meta.appendChild(el('span', '', f.series));
+        if (f.series) meta.appendChild(el('span', '', f.series));
         meta.appendChild(el('span', 'ccc-fan-credit', credit));
         b.appendChild(meta);
         b.addEventListener('click', function (ev) {
             if (typeof window.openLightbox === 'function') window.openLightbox(b, ev);
         });
-        return b;
+        wrap.appendChild(b);
+        if (CAT_LABEL[f.cat]) wrap.appendChild(el('span', 'ccc-fan-cat', CAT_LABEL[f.cat]));
+        if (/^https:\/\//.test(f.link || '')) {
+            const a = el('a', 'ccc-fan-post');
+            a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+            a.href = f.link;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.setAttribute('aria-label', 'ดูโพสต์ต้นฉบับของ ' + f.credit + ' บน Facebook (เปิดแท็บใหม่)');
+            wrap.appendChild(a);
+            wrap.classList.add('has-post');
+        }
+        return wrap;
     }
     function load() {
         fetch('fans.json', { cache: 'no-cache' })
@@ -14543,8 +14617,9 @@ cccWithData(function (D) {
             .then(function (data) {
                 const all = data && Array.isArray(data.fans) ? data.fans.filter(function (f) { return f && f.photo && f.character; }) : [];
                 sections.forEach(function (sec) {
-                    const list = all.filter(function (f) { return f.cat === sec.getAttribute('data-fan-cat'); });
-                    if (list.length < MIN_FANS) return; // คนเดียวอยู่ในส่วน "ติดทนแค่ไหน" แล้ว
+                    const cat = sec.getAttribute('data-fan-cat');
+                    const list = cat ? all.filter(function (f) { return f.cat === cat; }) : all; // หน้าแรก: ทุกหมวด
+                    if (list.length < MIN_FANS) return;
                     const rail = sec.querySelector('.ccc-fan-rail');
                     list.forEach(function (f) { rail.appendChild(card(f)); });
                     sec.hidden = false;
