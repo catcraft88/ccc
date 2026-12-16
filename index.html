@@ -7658,6 +7658,129 @@ html body .ccat-peek.is-ready .ccat-paws { animation: ccatPaws 0.75s 0.4s backwa
   html body .ccat-peek.is-ready .ccat-paws { animation: ccatShow 0.3s ease-out backwards; }
 }
 
+/* ===== งานคอสที่กำลังจะมา (ข้อมูลจาก Props&Ops ใน events.json) ===== */
+html body .ccc-ev { --tr-card: min(80%, 280px); }
+@media (min-width: 768px) { html body .ccc-ev { --tr-card: 270px; } }
+html body .ccc-ev[hidden] { display: none; }
+html body .ccc-ev-sub {
+  margin: -2px 4px 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+html body .ccc-ev-card { gap: 8px; padding: 13px 14px 12px; }
+html body .ccc-ev-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+html body .ccc-ev-date {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+html body .ccc-ev-in { font-size: var(--fs-xs); font-weight: 600; color: var(--lg-accent-text); }
+html body .ccc-ev-in.is-soon { color: #e0567a; }
+html body .ccc-ev-tag {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  color: #b0761b;
+  background: rgba(245, 166, 35, 0.14);
+}
+html body .ccc-ev-name {
+  margin: 0;
+  font-family: "Mitr", sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-main);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+html body .ccc-ev-place {
+  margin: -3px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body .ccc-ev-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84px;
+  margin: -2px -3px 2px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff; /* โลโก้งานออกแบบมาบนพื้นขาว ใช้พื้นขาวทั้งโหมดสว่างและมืด */
+  box-shadow: inset 0 0 0 1px rgba(167, 148, 230, 0.14);
+  overflow: hidden;
+}
+html body .ccc-ev-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+html body .ccc-ev-logo-alt { display: none; }
+html body .ccc-ev-logo.is-empty {
+  background: linear-gradient(135deg, rgba(167, 148, 230, 0.22), rgba(144, 194, 231, 0.22));
+}
+html body .ccc-ev-logo.is-empty .ccc-ev-logo-alt {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: "Mitr", sans-serif;
+  font-size: var(--fs-md);
+  line-height: 1.25;
+  text-align: center;
+  color: var(--lg-accent-text);
+}
+html body .ccc-ev-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+html body .ccc-ev-ask {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--lg-accent-text);
+  background: rgba(167, 148, 230, 0.16);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+html body .ccc-ev-ask:hover { background: rgba(167, 148, 230, 0.26); }
+html body .ccc-ev-ask:active { transform: scale(0.97); }
+html body .ccc-ev-ask.is-rush { color: #fff; background: linear-gradient(135deg, #f07a9b, #e0567a); }
+body.dark-theme .ccc-ev-ask:not(.is-rush) { color: var(--primary); background: rgba(185, 167, 255, 0.16); }
+html body .ccc-ev-ask:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
+html body .ccc-ev-link {
+  align-self: center;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--lg-accent-text);
+  text-decoration: none;
+}
+html body .ccc-ev-link:hover { text-decoration: underline; }
+html body .ccc-ev-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: -8px 4px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+html body .ccc-ev-credit a { color: inherit; font-weight: 600; }
+
 /* ===== v82: รีวิวข้อความจากลูกค้า (Shopee) หน้าแรก + หน้าแทททู ===== */
 html body .ccc-tr {
   --rail-bleed: 18px;
@@ -8204,6 +8327,18 @@ try {
       </div>
     </section>
   </div>
+
+  <section class="ccc-tr ccc-ev" id="homeEvents" aria-labelledby="homeEventsTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="homeEventsTitle">งานคอสที่กำลังจะมา</h2>
+      <a class="ccc-tr-all" href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">ดูทั้งหมด<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="ccc-ev-sub">แนะนำสั่งล่วงหน้า 5–7 วัน</p>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail ccc-ev-rail" tabindex="0" role="region" aria-label="งานคอสที่กำลังจะมา ปัดซ้ายขวาเพื่อดูงานถัดไป"></div>
+    </div>
+    <p class="ccc-ev-credit"><span>ข้อมูลจาก <a href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">Props&amp;Ops</a><span class="ccc-ev-updated"></span></span><span>วันงานอาจเปลี่ยน โปรดเช็กกับผู้จัดอีกครั้ง</span></p>
+  </section>
 
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
@@ -14212,6 +14347,123 @@ cccWithData(function (D) {
 })();
 </script>
 <script>
+/* งานคอสที่กำลังจะมา — events.json อัปเดตอัตโนมัติจาก Props&Ops (scripts/fetch_events.py) */
+(function () {
+    const sec = document.getElementById('homeEvents');
+    if (!sec || !window.fetch) return;
+    const SHOW_STATUS = { confirmed: true }; // แสดงเฉพาะงานที่ Props&Ops ยืนยันแล้ว
+    const MAX_EVENTS = 8;
+    const RUSH_DAYS = 7; // เหลือน้อยกว่านี้ = สั่งตามปกติอาจไม่ทัน ให้ทักถามส่งด่วน
+    const DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+    const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const DAY = 86400000;
+
+    function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    // ทำงานกับวันที่เป็น "วัน" ตามเวลาไทย (ไม่สนชั่วโมง)
+    function todayBkk() {
+        const d = new Date(Date.now() + 7 * 3600000);
+        return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    }
+    function parseDay(iso) {
+        const p = String(iso).split('-');
+        return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    }
+    function fmt(t, withDow, thisYear) {
+        const d = new Date(t);
+        const y = d.getUTCFullYear();
+        return (withDow ? DOW[d.getUTCDay()] + ' ' : '') + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + (y !== thisYear ? ' ' + String(y + 543).slice(-2) : '');
+    }
+    function fmtRange(a, b, thisYear) {
+        if (a === b) return fmt(a, true, thisYear);
+        const da = new Date(a), db = new Date(b);
+        const sameMonth = da.getUTCMonth() === db.getUTCMonth();
+        return DOW[da.getUTCDay()] + '–' + DOW[db.getUTCDay()] + ' ' + (sameMonth ? da.getUTCDate() + '–' + fmt(b, false, thisYear) : fmt(a, false, thisYear) + ' – ' + fmt(b, false, thisYear));
+    }
+    function countdown(left, end, today) {
+        if (left > 1) return 'อีก ' + left + ' วัน';
+        if (left === 1) return 'พรุ่งนี้';
+        return end > today ? 'กำลังจัดอยู่' : 'วันนี้';
+    }
+    function goContact() {
+        if (typeof window.showPage === 'function') window.showPage('contact');
+        else location.hash = 'contact';
+    }
+    function card(e, today, thisYear) {
+        const start = parseDay(e.start), end = parseDay(e.end || e.start);
+        const left = Math.round((start - today) / DAY);
+        const rush = left < RUSH_DAYS;
+        const a = el('article', 'ccc-tr-card ccc-ev-card');
+        const logo = el('div', 'ccc-ev-logo');
+        if (e.logo) {
+            const img = el('img');
+            img.alt = e.name;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.onerror = function () { logo.classList.add('is-empty'); img.remove(); };
+            img.src = e.logo;
+            logo.appendChild(img);
+        } else {
+            logo.classList.add('is-empty');
+        }
+        logo.appendChild(el('span', 'ccc-ev-logo-alt', e.name));
+        a.appendChild(logo);
+        const top = el('div', 'ccc-ev-top');
+        top.appendChild(el('span', 'ccc-ev-date', fmtRange(start, end, thisYear)));
+        top.appendChild(el('span', 'ccc-ev-in' + (rush ? ' is-soon' : ''), countdown(left, end, today)));
+        if (e.contest) top.appendChild(el('span', 'ccc-ev-tag', 'มีประกวด'));
+        a.appendChild(top);
+        a.appendChild(el('h3', 'ccc-ev-name', e.name));
+        a.appendChild(el('p', 'ccc-ev-place', '📍 ' + e.venue + (e.province && e.venue.indexOf(e.province) < 0 ? ' · ' + e.province : '')));
+        const actions = el('div', 'ccc-ev-actions');
+        const ask = el('button', 'ccc-ev-ask' + (rush ? ' is-rush' : ''), rush ? 'ใกล้งานแล้ว / ทักถามส่งด่วน' : 'สอบถาม / สั่งสินค้า');
+        ask.type = 'button';
+        ask.addEventListener('click', goContact);
+        actions.appendChild(ask);
+        if (e.link) {
+            const link = el('a', 'ccc-ev-link', 'รายละเอียดงาน ↗');
+            link.href = e.link;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            actions.appendChild(link);
+        }
+        a.appendChild(actions);
+        return a;
+    }
+    function render(data) {
+        const today = todayBkk();
+        const thisYear = new Date(today).getUTCFullYear();
+        const list = (data && Array.isArray(data.events) ? data.events : [])
+            .filter(function (e) { return e && e.name && e.start && SHOW_STATUS[e.status] && parseDay(e.end || e.start) >= today; })
+            .sort(function (a, b) { return parseDay(a.start) - parseDay(b.start); })
+            .slice(0, MAX_EVENTS);
+        if (!list.length) return;
+        const rail = sec.querySelector('.ccc-ev-rail');
+        list.forEach(function (e) { rail.appendChild(card(e, today, thisYear)); });
+        if (data.updated) {
+            const u = parseDay(String(data.updated).slice(0, 10));
+            sec.querySelector('.ccc-ev-updated').textContent = ' · อัปเดต ' + fmt(u, false, thisYear);
+        }
+        sec.hidden = false;
+    }
+    function load() {
+        fetch('events.json', { cache: 'no-cache' })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(render)
+            .catch(function () {});
+    }
+    function idle() {
+        if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+        else setTimeout(load, 200);
+    }
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+})();
+
 /* v82: รีวิวข้อความจากลูกค้า — ข้อมูลอยู่ใน reviews.json (เพิ่มรีวิวใหม่ไว้บนสุด) */
 (function () {
     const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-tr[data-tr-cat]'));

@@ -1,0 +1,203 @@
+{
+ "source": "Props&Ops",
+ "source_url": "https://propsops.com/event/",
+ "updated": "2026-12-16T10:43+07:00",
+ "events": [
+  {
+   "name": "Anime Event Thailand 8 Christmas Time!",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "venue": "ไอส์แลนด์ ฮอลล์ ชั้น 3 Fashion Island",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/Anime.Event.Thailand",
+   "status": "confirmed",
+   "contest": false,
+   "logo": "assets/images/events/2026-AnimeEventThailand8.png"
+  },
+  {
+   "name": "Cosplay Carnival 2026",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "venue": "ชั้น 7 ICONSIAM",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/share/p/14y1b72eFgx/",
+   "status": "confirmed",
+   "contest": false,
+   "logo": "assets/images/events/2026-cosplaycarnival2026.png"
+  },
+  {
+   "name": "CosNatsu Xmas 2026",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "venue": "Siamscape",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/CosNatsu",
+   "status": "confirmed",
+   "contest": false,
+   "logo": "assets/images/events/2026-cosnatsu-xmas.png"
+  },
+  {
+   "name": "Lysandra Medieval Winter Festival",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "venue": "สวนช้างเผือก จ.เชียงใหม่",
+   "province": "เชียงใหม่",
+   "link": "https://www.facebook.com/profile.php?id=61568553042830",
+   "status": "confirmed",
+   "contest": false,
+   "logo": "assets/images/events/2026-LysandraMedievalWinterFestival.png"
+  },
+  {
+   "name": "T21 Community Games",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "venue": "ชั้น 4 ซานฟรานซิสโก Terminal 21 Korat จ.นครราชสีมา",
+   "province": "นครราชสีมา",
+   "link": "https://www.facebook.com/profile.php?id=61597295136573",
+   "status": "waiting",
+   "contest": true
+  },
+  {
+   "name": "FeluFest #1",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "venue": "โรงยิมชั้น 7 อาคาร 32 มหาวิทยาลัยราชภัฏจันทรเกษม",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/profile.php?id=61590504966566",
+   "status": "waiting",
+   "contest": false
+  },
+  {
+   "name": "WicitrCos - วิจิตรคอส",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "venue": "เรือนไทยคุณแม่ดร.ประภา ภักดิ์โพธิ์ จ.ขอนแก่น",
+   "province": "ขอนแก่น",
+   "link": "https://www.facebook.com/TChiCulCos",
+   "status": "confirmed",
+   "contest": false,
+   "logo": "assets/images/events/2027-WicitrCos.png"
+  },
+  {
+   "name": "Japan Expo Thailand 2027",
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "venue": "CentralwOrld",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/japanexpothailand/",
+   "status": "confirmed",
+   "contest": false,
+   "logo": "assets/images/events/2027-JapanExpoThailand2027.png"
+  },
+  {
+   "name": "Corrupted Heart",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "venue": "Platinum POP",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/profile.php?id=61592551612195",
+   "status": "waiting",
+   "contest": false
+  },
+  {
+   "name": "Maruya",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "venue": "รอประกาศสถานที่",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/maruya.in.th",
+   "status": "preannounce",
+   "contest": false
+  },
+  {
+   "name": "KOKORO cos #14",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "venue": "Central ลาดพร้าว",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/ai.kokorocos",
+   "status": "preannounce",
+   "contest": false
+  },
+  {
+   "name": "CosQuest 4 Kawaii",
+   "start": "2027-03-28",
+   "end": "2027-03-28",
+   "venue": "สถานีกลางกรุงเทพอภิวัฒน์",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/cosquest.th",
+   "status": "preannounce",
+   "contest": false
+  },
+  {
+   "name": "Costle",
+   "start": "2027-04-04",
+   "end": "2027-04-04",
+   "venue": "ไปรษณีย์กลาง บางรัก",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/aniex.event/",
+   "status": "waiting",
+   "contest": false
+  },
+  {
+   "name": "DokiDoki Matsuri 3 : Original Character",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "venue": "Central ลาดพร้าว",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/DokiDoki.Matsuri/",
+   "status": "preannounce",
+   "contest": false
+  },
+  {
+   "name": "ERA21",
+   "start": "2027-05-08",
+   "end": "2027-05-08",
+   "venue": "Sixbysix Space ชั้น 36 SKYY9 Centre",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/era21.event",
+   "status": "waiting",
+   "contest": false
+  },
+  {
+   "name": "Anime Festival Asia Thailand 2027 | AFATH2027",
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "venue": "ศูนย์การประชุมแห่งชาติสิริกิติ์",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/animefestivalasia",
+   "status": "preannounce",
+   "contest": false
+  },
+  {
+   "name": "KOKORO cos #15",
+   "start": "2027-06-20",
+   "end": "2027-06-20",
+   "venue": "IMPACT เมืองทองธานี นนทบุรี",
+   "province": "นนทบุรี",
+   "link": "https://www.facebook.com/ai.kokorocos",
+   "status": "preannounce",
+   "contest": false
+  },
+  {
+   "name": "Game Festival 4 : Remaster",
+   "start": "2027-07-03",
+   "end": "2027-07-03",
+   "venue": "ไอส์แลนด์ ฮอลล์ ชั้น 3 Fashion Island",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/GameFestivalTH",
+   "status": "waiting",
+   "contest": false
+  },
+  {
+   "name": "gamescom asia x Thailand Game Show",
+   "start": "2027-10-21",
+   "end": "2027-10-24",
+   "venue": "ศูนย์การประชุมแห่งชาติสิริกิติ์",
+   "province": "กรุงเทพฯ",
+   "link": "https://www.facebook.com/thailandgameshow/",
+   "status": "preannounce",
+   "contest": false
+  }
+ ]
+}
