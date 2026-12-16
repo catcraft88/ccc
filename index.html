@@ -7830,6 +7830,7 @@ html body .ccc-fan-card.has-post .ccc-fan-meta { padding-right: 36px; } /* เ�
 html body .ccc-fan-meta b { font-family: "Mitr", sans-serif; font-size: var(--fs-sm); font-weight: 500; line-height: 1.25; }
 html body .ccc-fan-meta span { font-size: 11px; opacity: 0.88; }
 html body .ccc-fan-meta .ccc-fan-credit { margin-top: 3px; font-size: 11px; opacity: 1; }
+html body .ccc-fan-meta .ccc-fan-photog { font-size: 9.5px; line-height: 1.3; opacity: 0.8; overflow-wrap: anywhere; }
 html body .ccc-fan-cat {
   /* Liquid glass แบบเดียวกับแถบลอยหน้าแรก: ใสบาง เบลอรูปด้านหลัง ขอบสะท้อนแสงเส้นบาง */
   position: absolute;
@@ -14589,7 +14590,6 @@ cccWithData(function (D) {
         const wrap = el('div', 'ccc-tr-card ccc-fan-card');
         const b = el('button', 'ccc-fan-zoom');
         b.type = 'button';
-        const credit = '📷 ' + f.credit + (f.photographer ? ' · ภาพ ' + f.photographer : '');
         b.dataset.image = f.photo;
         b.setAttribute('aria-label', 'ขยายรูป ' + f.character + ' โดย ' + f.credit);
         const img = el('img');
@@ -14601,7 +14601,8 @@ cccWithData(function (D) {
         const meta = el('span', 'ccc-fan-meta');
         meta.appendChild(el('b', '', f.character));
         if (f.series) meta.appendChild(el('span', '', f.series));
-        meta.appendChild(el('span', 'ccc-fan-credit', credit));
+        meta.appendChild(el('span', 'ccc-fan-credit', '📷 ' + f.credit));
+        if (f.photographer) meta.appendChild(el('span', 'ccc-fan-photog', 'ภาพ: ' + f.photographer)); // ช่างภาพ: บรรทัดแยก ตัวเล็กลง
         b.appendChild(meta);
         b.addEventListener('click', function (ev) {
             if (typeof window.openLightbox === 'function') window.openLightbox(b, ev);
