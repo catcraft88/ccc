@@ -8294,6 +8294,69 @@ html body #homeProductGroups .home-rail > .card h3 {
 }
 html body #homeProductGroups .home-rail > .card p { bottom: 9px; font-size: 11px; opacity: 0.88; }
 
+/* ===== v85: แถบข้อความใต้รูป — กระจกฝ้าเบาๆ แบบแอปแกลเลอรี (แทนเงาม่วงเข้ม)
+   ชั้นเบลอรูปด้านหลัง + ไล่จางขึ้นด้านบนด้วย mask ไม่มีขอบตัด; อมม่วงจางๆ พอให้ตัวขาวอ่านได้บนรูปพื้นขาว ===== */
+:root {
+  --frost-blur: blur(14px) saturate(1.25);
+  --frost-tint: linear-gradient(
+    180deg,
+    rgba(70, 58, 120, 0) 0,
+    rgba(70, 58, 120, 0.16) 45%,
+    rgba(58, 46, 104, 0.34) 100%
+  );
+  --frost-mask: linear-gradient(180deg, transparent 0, #000 55%);
+}
+body.dark-theme {
+  --frost-tint: linear-gradient(
+    180deg,
+    rgba(24, 20, 42, 0) 0,
+    rgba(24, 20, 42, 0.24) 45%,
+    rgba(20, 16, 36, 0.46) 100%
+  );
+}
+html body #homeProductGroups .home-rail > .card::after,
+html body .home-top .ccc-review-card .ccc-review-meta::before,
+html body .ccc-fan-meta::before {
+  background: var(--frost-tint);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+  -webkit-mask-image: var(--frost-mask);
+  mask-image: var(--frost-mask);
+}
+html body #homeProductGroups .home-rail > .card::after { height: 46%; }
+/* การ์ดรีวิว + การ์ดลูกค้าใส่จริง: ข้อความอยู่ในกล่องเดียวกัน จึงย้ายเลเยอร์ฝ้าไปไว้ที่ ::before ด้านหลังตัวหนังสือ */
+html body .home-top .ccc-review-card .ccc-review-meta,
+html body .ccc-fan-meta {
+  z-index: 2;
+  background: none;
+  isolation: isolate;
+}
+html body .home-top .ccc-review-card .ccc-review-meta::before,
+html body .ccc-fan-meta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html body .ccc-fan-post { z-index: 3; }
+html body #homeProductGroups .home-rail > .card h3,
+html body #homeProductGroups .home-rail > .card p,
+html body .ccc-fan-meta,
+html body .home-top .ccc-review-card .ccc-review-meta strong {
+  text-shadow: 0 1px 3px rgba(30, 20, 60, 0.45), 0 0 10px rgba(30, 20, 60, 0.25);
+}
+/* เบราว์เซอร์ที่ไม่มี backdrop-filter: กลับไปใช้เงาไล่ระดับแบบเดิมแต่จางลง */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body #homeProductGroups .home-rail > .card::after,
+  html body .home-top .ccc-review-card .ccc-review-meta::before,
+  html body .ccc-fan-meta::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: linear-gradient(180deg, transparent, rgba(54, 40, 108, 0.6));
+  }
+}
+
 /* ===== v84: เอฟเฟกต์ระหว่างโหลดรูป — ใช้แบบเดียวกันทั้งเว็บ (พื้นพาสเทล + แสงวิ่ง แล้วรูปค่อยๆ จางเข้า) =====
    .ccc-skel ใส่ให้กล่องรูประหว่างรอ (initMediaPreviews / cccImgSkel) แล้วเอาออกเมื่อโหลดเสร็จ */
 @keyframes cccSkel { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
