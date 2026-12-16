@@ -3,6 +3,7 @@
   "รูปรีวิวจากลูกค้า แสดงในแถบ Customer Review หน้าแรก ใส่เฉพาะโพสต์ที่เจ้าของรูปอนุญาตแล้วเท่านั้น",
   "cat = หมวดสินค้า (tattoo, polaroid, photocard, photoprint, namecard, pvc, sticker, keychain, minicd, roundbadge)",
   "photo = รูปใน assets/images/fans/, link = ลิงก์โพสต์ต้นฉบับ (https://...) ถ้ามีจะขึ้นไอคอน ↗ มุมขวาล่างของรูป",
+  "full = รูปเต็มไม่ครอป (ไม่บังคับ) ใช้กับรูปแนวนอน/รูปหมู่: การ์ดแสดง photo (ครอปแนวตั้ง) กดแล้วเปิด full",
   "credit = ชื่อลูกค้า/คอสเพลย์เยอร์, photographer = ชื่อช่างภาพ (ถ้ามี), series = ชื่อเรื่อง/เกม (ถ้ามี)",
   "แถบจะแสดงเมื่อมีรูปตั้งแต่ 2 คนขึ้นไป",
   "รีวิว Xiao (Pimsuthang) อยู่ในส่วน 'ติดทนแค่ไหน?' หน้าแทททูแล้ว ไม่ต้องใส่ที่นี่"
@@ -33,6 +34,49 @@
    "credit": "Yoshino Hoshiaki",
    "photo": "assets/images/fans/sparkle.webp",
    "link": "https://www.facebook.com/share/p/1JxGpNDEti/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Denia",
+   "series": "Wuthering Waves",
+   "credit": "Kuromi Sora",
+   "photo": "assets/images/fans/denia.webp",
+   "link": "https://www.facebook.com/share/p/1KjbXMowcq/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Hsin",
+   "series": "Wuthering Waves",
+   "credit": "IamAi Ops",
+   "photographer": "Guntapich Sudasna Na Ayudhya",
+   "photo": "assets/images/fans/hsin.webp",
+   "link": "https://www.facebook.com/share/p/19v5ZA4Ybp/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Hsin",
+   "series": "Wuthering Waves",
+   "credit": "Bunni Bun",
+   "photo": "assets/images/fans/hsin-bunni.webp",
+   "link": "https://www.facebook.com/share/p/1RaAKHsVrP/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Sylus",
+   "series": "Love and Deepspace",
+   "credit": "Zwaki coser",
+   "photographer": "Kitsadasviel Cassano",
+   "photo": "assets/images/fans/sylus.webp",
+   "link": "https://www.facebook.com/share/p/1KYPQXrJAW/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Aemeath",
+   "series": "Wuthering Waves",
+   "credit": "ARC Art & Reverie Creations",
+   "photo": "assets/images/fans/aemeath.webp",
+   "full": "assets/images/fans/aemeath-full.webp",
+   "link": "https://www.facebook.com/share/p/1AJCNuJJtD/"
   }
  ]
 }
