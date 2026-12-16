@@ -14575,9 +14575,9 @@ cccWithData(function (D) {
     const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-fan[data-fan-cat]'));
     if (!sections.length || !window.fetch) return;
     const MIN_FANS = 2; // แสดงแถบเมื่อมีรูปตั้งแต่ 2 คนขึ้นไป
-    const CAT_LABEL = {
-        tattoo: 'แทททู', polaroid: 'เชกิ', photocard: 'โฟโต้การ์ด', photoprint: 'Photo Print', namecard: 'นามบัตร',
-        pvc: 'PVC Card', sticker: 'สติ๊กเกอร์', keychain: 'พวงกุญแจ', minicd: 'Mini CD', roundbadge: 'เข็มกลัด',
+    const CAT_LABEL = { // ป้ายหมวดใช้ภาษาอังกฤษทั้งหมด (ชื่อเดียวกับเมนูสินค้า แบบสั้น)
+        tattoo: 'Tattoo', polaroid: 'Polaroid', photocard: 'Photo Card', photoprint: 'Photo Print', namecard: 'Name Card',
+        pvc: 'PVC Card', sticker: 'Sticker', keychain: 'Keychain', minicd: 'Mini CD', roundbadge: 'Round Badge',
     };
     function el(tag, cls, text) {
         const e = document.createElement(tag);
