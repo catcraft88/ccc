@@ -1,0 +1,18 @@
+{
+ "_อ่านก่อนแก้": [
+  "รูปลูกค้าใส่จริง ใส่เฉพาะโพสต์ที่เจ้าของรูปอนุญาตแล้วเท่านั้น",
+  "cat = หมวดสินค้า (tattoo), photo = รูปใน assets/images/fans/, link = ลิงก์โพสต์ต้นฉบับ",
+  "credit = ชื่อคอสเพลย์เยอร์, photographer = ชื่อช่างภาพ (ถ้ามี)",
+  "แถบ \"ลูกค้าใส่จริง\" จะแสดงเมื่อมีรูปในหมวดนั้นตั้งแต่ 2 คนขึ้นไป"
+ ],
+ "fans": [
+  {
+   "cat": "tattoo",
+   "character": "Xiao",
+   "series": "Genshin Impact",
+   "credit": "Pimsuthang Toon Varopas",
+   "photo": "assets/images/fans/xiao.webp",
+   "link": "https://www.facebook.com/share/p/1XUqhwaLsh/"
+  }
+ ]
+}

@@ -7781,6 +7781,129 @@ html body .ccc-ev-credit {
 }
 html body .ccc-ev-credit a { color: inherit; font-weight: 600; }
 
+/* ===== ลูกค้าใส่จริง (fans.json) + ติดทนแค่ไหน — หน้าแทททู ===== */
+html body .ccc-tr.ccc-fan { --tr-card: min(46%, 190px); }
+@media (min-width: 768px) { html body .ccc-tr.ccc-fan { --tr-card: 200px; } }
+html body .ccc-fan[hidden] { display: none; }
+html body .ccc-tr-card.ccc-fan-card {
+  position: relative;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  cursor: zoom-in;
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+html body .ccc-fan-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html body .ccc-fan-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 28px 11px 10px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(28, 18, 64, 0.82));
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+html body .ccc-fan-meta b { font-family: "Mitr", sans-serif; font-size: var(--fs-sm); font-weight: 500; line-height: 1.25; }
+html body .ccc-fan-meta span { font-size: 11px; opacity: 0.88; }
+html body .ccc-fan-meta .ccc-fan-credit { margin-top: 3px; font-size: 11px; opacity: 1; }
+html body .ccc-fan-card:active { transform: scale(0.98); }
+html body .ccc-fan-card:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.55); outline-offset: 2px; }
+
+html body .ccc-last { margin-top: 6px; }
+html body .ccc-last-card {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--tr-fill, rgba(255, 255, 255, 0.72));
+  border: 1px solid var(--lg-edge);
+  box-shadow: var(--lg-spec), 0 4px 12px rgba(70, 50, 140, 0.1);
+}
+body.dark-theme .ccc-last-card { --tr-fill: rgba(48, 41, 76, 0.72); }
+@media (min-width: 768px) {
+  html body .ccc-last-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 16px; gap: 20px; }
+}
+html body .ccc-last-photo {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: none;
+  cursor: zoom-in;
+}
+html body .ccc-last-photo img { display: block; width: 100%; height: auto; }
+html body .ccc-last-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 3px 10px rgba(70, 50, 140, 0.3);
+}
+html body .ccc-last-body { display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px; }
+html body .ccc-last-quote {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--text-main);
+}
+html body .ccc-last-by { margin: -2px 0 0; font-size: var(--fs-xs); color: var(--text-muted); }
+html body .ccc-last-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+html body .ccc-last-list li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--lg-accent-text);
+  background: rgba(167, 148, 230, 0.14);
+}
+html body .ccc-last-list li::before { content: "✓ "; }
+html body .ccc-last-tip {
+  margin: 2px 0 0;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-main);
+  background: rgba(144, 194, 231, 0.16);
+}
+html body .ccc-last-tip b { color: var(--lg-accent-text); }
+html body .ccc-last-by a { color: var(--lg-accent-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
+html body .ccc-last-by a:hover { text-decoration: underline; }
+html body .ccc-fan-note {
+  margin: 8px 4px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-muted);
+}
+
 /* ===== v82: รีวิวข้อความจากลูกค้า (Shopee) หน้าแรก + หน้าแทททู ===== */
 html body .ccc-tr {
   --rail-bleed: 18px;
@@ -8390,6 +8513,40 @@ try {
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ประเภทแทททู</span><span class="pcx-acc-peek">ปกติ · พื้นขาว · ฟอยล์</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="pcx-dl"><div><dt>แบบปกติ</dt><dd>พื้นหลังโปร่งใส สีสดสมจริง<br>เหมาะกับผิวทุกโทนสี</dd></div><div><dt>แบบพื้นขาว</dt><dd>เหมาะกับแทททูสีขาวหรือสีอ่อน<br>ช่วยให้สีไม่ดรอปและไม่กลืนไปกับผิวจริง</dd></div><div><dt>แบบฟอยล์</dt><dd>ทอง / เงิน / โฮโลแกรม ประกายวาวหรูหรา<br>เหมาะกับ Cosplay สาย Fantasy หรือดีไซน์ที่ต้องการเอฟเฟกต์พิเศษ<br><span class="pcx-dd-note">พื้นหลังเป็นสีดำเสมอ เพราะเป็นฟอยล์เคลือบหมึกเลเซอร์ ดูสีลายบนผิวจริงจากรูปตัวอย่างก่อนสั่งผลิต</span></dd></div></dl>
     </details>
+    <section class="ccc-tr ccc-tr--page ccc-fan" data-fan-cat="tattoo" aria-labelledby="tattooFanTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="tattooFanTitle">ลูกค้าใส่จริง</h2>
+      <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปลูกค้าใส่แทททูจริง ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
+    </div>
+  </section>
+
+  <section class="ccc-last" aria-labelledby="tattooLastTitle">
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="tattooLastTitle">ติดทนแค่ไหน?</h2>
+    </div>
+    <div class="ccc-last-card">
+      <button type="button" class="ccc-last-photo" data-image="assets/images/fans/xiao-days.webp" aria-label="ขยายรูป แทททู Xiao วันที่ 1 ถึง 6" onclick="openLightbox(this, event)">
+        <img src="assets/images/fans/xiao-days.webp" alt="แทททู Xiao ที่ลูกค้าใส่ต่อเนื่อง 6 วัน" loading="lazy" decoding="async">
+        <span class="ccc-last-badge">ใส่ต่อเนื่อง 6 วัน</span>
+      </button>
+      <div class="ccc-last-body">
+        <blockquote class="ccc-last-quote">“ตากฝน + ชุ่มเหงื่อตั้งแต่วันแรก ออกกำลังกาย ทาครีม เกาแกรกๆ เช็ดถู ฟอกสบู่ ล้างด้วยคลีนซิ่งก็แทบไม่สะเทือน… ทนมือทนเท้า 99999/10”</blockquote>
+        <p class="ccc-last-by">— Pimsuthang Toon Varopas · Xiao (Genshin Impact) · <a href="https://www.facebook.com/share/p/1XUqhwaLsh/" target="_blank" rel="noopener noreferrer">ดูโพสต์ต้นฉบับ ↗</a></p>
+        <ul class="ccc-last-list">
+          <li>กันน้ำ กันเหงื่อ</li>
+          <li>ออกกำลังกายได้</li>
+          <li>ฟอกสบู่ได้</li>
+          <li>ลายคม ไม่เงา</li>
+        </ul>
+        <p class="ccc-last-tip"><b>อยากลอกออก?</b> เช็ดด้วยสำลีชุบเบบี้ออยล์ ออกง่ายที่สุด</p>
+      </div>
+    </div>
+    <p class="ccc-fan-note">รูปและรีวิวใช้โดยได้รับอนุญาตจากลูกค้า · เจ้าของรูปต้องการให้ลบ ทักร้านได้เลยค่ะ</p>
+  </section>
+
     <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
       <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
@@ -14347,6 +14504,58 @@ cccWithData(function (D) {
 })();
 </script>
 <script>
+/* ลูกค้าใส่จริง — fans.json (ใส่เฉพาะรูปที่เจ้าของอนุญาตแล้ว) */
+(function () {
+    const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-fan[data-fan-cat]'));
+    if (!sections.length || !window.fetch) return;
+    const MIN_FANS = 2; // แสดงแถบเมื่อมีรูปตั้งแต่ 2 คนขึ้นไป
+    function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function card(f) {
+        const b = el('button', 'ccc-tr-card ccc-fan-card');
+        b.type = 'button';
+        const credit = '📷 ' + f.credit + (f.photographer ? ' · ภาพ ' + f.photographer : '');
+        b.dataset.image = f.photo;
+        b.setAttribute('aria-label', 'ขยายรูป ' + f.character + ' โดย ' + f.credit);
+        const img = el('img');
+        img.alt = f.character + ' (' + f.series + ') โดย ' + f.credit;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = f.photo;
+        b.appendChild(img);
+        const meta = el('span', 'ccc-fan-meta');
+        meta.appendChild(el('b', '', f.character));
+        meta.appendChild(el('span', '', f.series));
+        meta.appendChild(el('span', 'ccc-fan-credit', credit));
+        b.appendChild(meta);
+        b.addEventListener('click', function (ev) {
+            if (typeof window.openLightbox === 'function') window.openLightbox(b, ev);
+        });
+        return b;
+    }
+    function load() {
+        fetch('fans.json', { cache: 'no-cache' })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+                const all = data && Array.isArray(data.fans) ? data.fans.filter(function (f) { return f && f.photo && f.character; }) : [];
+                sections.forEach(function (sec) {
+                    const list = all.filter(function (f) { return f.cat === sec.getAttribute('data-fan-cat'); });
+                    if (list.length < MIN_FANS) return; // คนเดียวอยู่ในส่วน "ติดทนแค่ไหน" แล้ว
+                    const rail = sec.querySelector('.ccc-fan-rail');
+                    list.forEach(function (f) { rail.appendChild(card(f)); });
+                    sec.hidden = false;
+                });
+            })
+            .catch(function () {});
+    }
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
+})();
+
 /* งานคอสที่กำลังจะมา — events.json อัปเดตอัตโนมัติจาก Props&Ops (scripts/fetch_events.py) */
 (function () {
     const sec = document.getElementById('homeEvents');
