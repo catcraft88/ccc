@@ -7780,6 +7780,11 @@ html body .ccc-ev-credit {
   color: var(--text-muted);
 }
 html body .ccc-ev-credit a { color: inherit; font-weight: 600; }
+@media (min-width: 768px) {
+  /* คอม: รวมเป็นบรรทัดเดียว คั่นด้วย · (มือถือยังเป็น 2 บรรทัด) */
+  html body .ccc-ev-credit { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  html body .ccc-ev-credit > span + span::before { content: "\00a0·\00a0"; }
+}
 
 /* ===== ลูกค้าใส่จริง (fans.json) + ติดทนแค่ไหน — หน้าแทททู ===== */
 html body .ccc-tr.ccc-fan { --tr-card: min(46%, 190px); }
@@ -8189,6 +8194,24 @@ html body .ccc-tr-nav {
   html body .ccc-tr-next { right: -12px; }
   html body .ccc-tr-nav:hover { transform: translateY(-50%) scale(1.06); }
   html body .ccc-tr-nav:disabled { opacity: 0; pointer-events: none; }
+}
+/* คอม (เมาส์): แสดงแถบเลื่อนบางๆ + ลากด้วยเมาส์ได้ — มือถือยังซ่อนแถบเหมือนเดิม */
+@media (hover: hover) and (pointer: fine) {
+  html body .ccc-tr-rail {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(167, 148, 230, 0.45) transparent;
+    cursor: grab;
+  }
+  html body .ccc-tr-rail::-webkit-scrollbar { display: block; height: 6px; }
+  html body .ccc-tr-rail::-webkit-scrollbar-track { background: transparent; }
+  html body .ccc-tr-rail::-webkit-scrollbar-thumb { background: rgba(167, 148, 230, 0.45); border-radius: 6px; }
+  html body .ccc-tr-rail::-webkit-scrollbar-thumb:hover { background: rgba(167, 148, 230, 0.7); }
+  html body .ccc-tr-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+  html body .ccc-tr-rail.is-dragging * { pointer-events: none; }
+  html body .ccc-tr-rail img { -webkit-user-drag: none; }
+  /* เว้นที่ให้แถบเลื่อน ไม่ให้ทับข้อความเครดิตใต้แถบ */
+  html body .ccc-ev-credit,
+  html body .ccc-fan .ccc-fan-note { margin-top: 4px; }
 }
 
 /* ===== v83: ปุ่มปิดภาพขยาย — วงกลมกระจกแบบเดียวกับปุ่มอื่นของเว็บ ===== */
@@ -14932,6 +14955,78 @@ cccWithData(function (D) {
     }
     if (document.readyState === 'complete') idle();
     else window.addEventListener('load', idle, { once: true });
+})();
+
+/* แถบเลื่อนแนวนอน (งานคอส / Customer Review / รีวิว Shopee) บนคอม:
+   - เพิ่มปุ่มลูกศรซ้าย/ขวาให้แถบที่ยังไม่มี (แถบรีวิว Shopee มีปุ่มของตัวเองอยู่แล้ว)
+   - กดค้างแล้วลากด้วยเมาส์เพื่อเลื่อนได้ */
+(function () {
+    const wraps = Array.prototype.slice.call(document.querySelectorAll('.ccc-tr-wrap'));
+    if (!wraps.length) return;
+    const ARROW = {
+        prev: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        next: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    };
+    wraps.forEach(function (wrap) {
+        const rail = wrap.querySelector('.ccc-tr-rail');
+        if (!rail) return;
+
+        // ลากด้วยเมาส์ (เฉพาะเมาส์ — นิ้วบนจอสัมผัสเลื่อนเองได้อยู่แล้ว)
+        let down = false, dragged = false, startX = 0, startLeft = 0;
+        rail.addEventListener('pointerdown', function (e) {
+            if (e.pointerType !== 'mouse' || e.button !== 0) return;
+            down = true; dragged = false; startX = e.clientX; startLeft = rail.scrollLeft;
+        });
+        window.addEventListener('pointermove', function (e) {
+            if (!down) return;
+            const dx = e.clientX - startX;
+            if (!dragged && Math.abs(dx) > 5) { dragged = true; rail.classList.add('is-dragging'); }
+            if (dragged) { rail.scrollLeft = startLeft - dx; e.preventDefault(); }
+        });
+        window.addEventListener('pointerup', function () {
+            if (!down) return;
+            down = false;
+            if (dragged) setTimeout(function () { rail.classList.remove('is-dragging'); dragged = false; }, 0);
+        });
+        // ลากแล้วปล่อยบนการ์ด ไม่ให้นับเป็นการกด (ไม่เปิดรูป/ลิงก์โดยไม่ตั้งใจ)
+        rail.addEventListener('click', function (e) {
+            if (rail.classList.contains('is-dragging')) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+        rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+        if (wrap.querySelector('.ccc-tr-nav')) return; // แถบนี้มีปุ่มและตัวจัดการของตัวเองแล้ว
+        function btn(dir) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ccc-tr-nav ccc-tr-' + dir;
+            b.setAttribute('aria-label', dir === 'prev' ? 'เลื่อนไปทางซ้าย' : 'เลื่อนไปทางขวา');
+            b.innerHTML = ARROW[dir];
+            wrap.appendChild(b);
+            return b;
+        }
+        const prev = btn('prev'), next = btn('next');
+        function step() {
+            const c = rail.querySelector('.ccc-tr-card');
+            return c ? (c.getBoundingClientRect().width + 10) * Math.max(1, Math.floor(rail.clientWidth / (c.getBoundingClientRect().width + 10)) - 1) : rail.clientWidth * 0.8;
+        }
+        function update() {
+            const canPrev = rail.scrollLeft > 4;
+            const canNext = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4;
+            rail.classList.toggle('can-prev', canPrev);
+            rail.classList.toggle('can-next', canNext);
+            prev.disabled = !canPrev;
+            next.disabled = !canNext;
+        }
+        let raf = 0;
+        function queue() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }
+        prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
+        next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); });
+        rail.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue, { passive: true });
+        if ('MutationObserver' in window) new MutationObserver(queue).observe(rail, { childList: true });
+        if ('ResizeObserver' in window) new ResizeObserver(queue).observe(rail);
+        update();
+    });
 })();
 </script>
 </body></html>
