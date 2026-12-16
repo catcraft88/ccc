@@ -7819,6 +7819,20 @@ html body .ccc-fan-meta {
 html body .ccc-fan-meta b { font-family: "Mitr", sans-serif; font-size: var(--fs-sm); font-weight: 500; line-height: 1.25; }
 html body .ccc-fan-meta span { font-size: 11px; opacity: 0.88; }
 html body .ccc-fan-meta .ccc-fan-credit { margin-top: 3px; font-size: 11px; opacity: 1; }
+html body .ccc-fan-cat {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--lg-accent-text);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(28, 18, 64, 0.18);
+}
+body.dark-theme .ccc-fan-cat { color: #fff; background: rgba(48, 41, 76, 0.88); }
+html body .ccc-fan .ccc-fan-note { margin-top: -8px; }
 html body .ccc-fan-card:active { transform: scale(0.98); }
 html body .ccc-fan-card:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.55); outline-offset: 2px; }
 
@@ -8463,6 +8477,17 @@ try {
     <p class="ccc-ev-credit"><span>ข้อมูลจาก <a href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">Props&amp;Ops</a><span class="ccc-ev-updated"></span></span><span>วันงานอาจเปลี่ยน โปรดเช็กกับผู้จัดอีกครั้ง</span></p>
   </section>
 
+  <section class="ccc-tr ccc-fan" data-fan-cat="" aria-labelledby="homeFanTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="homeFanTitle">Customer Review</h2>
+      <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปรีวิวจากลูกค้า ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
+    </div>
+    <p class="ccc-fan-note">รูปและรีวิวใช้โดยได้รับอนุญาตจากลูกค้า · เจ้าของรูปต้องการให้ลบ ทักร้านได้เลยค่ะ</p>
+  </section>
+
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
       <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
@@ -8513,16 +8538,6 @@ try {
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ประเภทแทททู</span><span class="pcx-acc-peek">ปกติ · พื้นขาว · ฟอยล์</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="pcx-dl"><div><dt>แบบปกติ</dt><dd>พื้นหลังโปร่งใส สีสดสมจริง<br>เหมาะกับผิวทุกโทนสี</dd></div><div><dt>แบบพื้นขาว</dt><dd>เหมาะกับแทททูสีขาวหรือสีอ่อน<br>ช่วยให้สีไม่ดรอปและไม่กลืนไปกับผิวจริง</dd></div><div><dt>แบบฟอยล์</dt><dd>ทอง / เงิน / โฮโลแกรม ประกายวาวหรูหรา<br>เหมาะกับ Cosplay สาย Fantasy หรือดีไซน์ที่ต้องการเอฟเฟกต์พิเศษ<br><span class="pcx-dd-note">พื้นหลังเป็นสีดำเสมอ เพราะเป็นฟอยล์เคลือบหมึกเลเซอร์ ดูสีลายบนผิวจริงจากรูปตัวอย่างก่อนสั่งผลิต</span></dd></div></dl>
     </details>
-    <section class="ccc-tr ccc-tr--page ccc-fan" data-fan-cat="tattoo" aria-labelledby="tattooFanTitle" hidden>
-    <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="tattooFanTitle">ลูกค้าใส่จริง</h2>
-      <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="ccc-tr-wrap">
-      <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปลูกค้าใส่แทททูจริง ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
-    </div>
-  </section>
-
   <section class="ccc-last" aria-labelledby="tattooLastTitle">
     <div class="ccc-tr-head">
       <h2 class="ccc-tr-title" id="tattooLastTitle">ติดทนแค่ไหน?</h2>
@@ -14504,11 +14519,15 @@ cccWithData(function (D) {
 })();
 </script>
 <script>
-/* ลูกค้าใส่จริง — fans.json (ใส่เฉพาะรูปที่เจ้าของอนุญาตแล้ว) */
+/* Customer Review (หน้าแรก) — fans.json (ใส่เฉพาะรูปที่เจ้าของอนุญาตแล้ว) */
 (function () {
     const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-fan[data-fan-cat]'));
     if (!sections.length || !window.fetch) return;
     const MIN_FANS = 2; // แสดงแถบเมื่อมีรูปตั้งแต่ 2 คนขึ้นไป
+    const CAT_LABEL = {
+        tattoo: 'แทททู', polaroid: 'เชกิ', photocard: 'โฟโต้การ์ด', photoprint: 'Photo Print', namecard: 'นามบัตร',
+        pvc: 'PVC Card', sticker: 'สติ๊กเกอร์', keychain: 'พวงกุญแจ', minicd: 'Mini CD', roundbadge: 'เข็มกลัด',
+    };
     function el(tag, cls, text) {
         const e = document.createElement(tag);
         if (cls) e.className = cls;
@@ -14522,14 +14541,15 @@ cccWithData(function (D) {
         b.dataset.image = f.photo;
         b.setAttribute('aria-label', 'ขยายรูป ' + f.character + ' โดย ' + f.credit);
         const img = el('img');
-        img.alt = f.character + ' (' + f.series + ') โดย ' + f.credit;
+        img.alt = f.character + (f.series ? ' (' + f.series + ')' : '') + ' โดย ' + f.credit;
         img.loading = 'lazy';
         img.decoding = 'async';
         img.src = f.photo;
         b.appendChild(img);
+        if (CAT_LABEL[f.cat]) b.appendChild(el('span', 'ccc-fan-cat', CAT_LABEL[f.cat]));
         const meta = el('span', 'ccc-fan-meta');
         meta.appendChild(el('b', '', f.character));
-        meta.appendChild(el('span', '', f.series));
+        if (f.series) meta.appendChild(el('span', '', f.series));
         meta.appendChild(el('span', 'ccc-fan-credit', credit));
         b.appendChild(meta);
         b.addEventListener('click', function (ev) {
@@ -14543,8 +14563,9 @@ cccWithData(function (D) {
             .then(function (data) {
                 const all = data && Array.isArray(data.fans) ? data.fans.filter(function (f) { return f && f.photo && f.character; }) : [];
                 sections.forEach(function (sec) {
-                    const list = all.filter(function (f) { return f.cat === sec.getAttribute('data-fan-cat'); });
-                    if (list.length < MIN_FANS) return; // คนเดียวอยู่ในส่วน "ติดทนแค่ไหน" แล้ว
+                    const cat = sec.getAttribute('data-fan-cat');
+                    const list = cat ? all.filter(function (f) { return f.cat === cat; }) : all; // หน้าแรก: ทุกหมวด
+                    if (list.length < MIN_FANS) return;
                     const rail = sec.querySelector('.ccc-fan-rail');
                     list.forEach(function (f) { rail.appendChild(card(f)); });
                     sec.hidden = false;
