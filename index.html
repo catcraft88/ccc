@@ -7976,14 +7976,14 @@ html body .ccc-fan-note {
 /* ===== v82: รีวิวข้อความจากลูกค้า (Shopee) หน้าแรก + หน้าแทททู ===== */
 html body .ccc-tr {
   --rail-bleed: 18px;
-  --tr-card: min(60%, 210px);
+  --tr-card: min(72%, 250px);
   min-width: 0;
   margin-top: 18px;
 }
 html body .ccc-tr[hidden] { display: none; }
 html body .ccc-tr--page { margin-top: 4px; }
 @media (min-width: 768px) {
-  html body .ccc-tr { --rail-bleed: 20px; --tr-card: 210px; }
+  html body .ccc-tr { --rail-bleed: 20px; --tr-card: 236px; }
 }
 html body .ccc-tr-head {
   display: flex;
@@ -8043,10 +8043,10 @@ html body .ccc-tr-card {
   flex: 0 0 var(--tr-card);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
   min-width: 0;
   box-sizing: border-box;
-  padding: 12px 13px;
+  padding: 10px 13px;
   border-radius: 18px;
   background: var(--tr-fill, rgba(255, 255, 255, 0.72));
   border: 1px solid var(--lg-edge);
@@ -8076,8 +8076,8 @@ html body .ccc-tr-ava {
 }
 html body .ccc-tr-pic {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   margin: -2px -2px -2px auto;
   padding: 0;
   overflow: hidden;
@@ -8130,8 +8130,8 @@ html body .ccc-tr-text {
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
 }
 html body .ccc-tr-card.is-open .ccc-tr-text {
@@ -15082,8 +15082,8 @@ cccWithData(function (D) {
             im.alt = '';
             im.loading = 'lazy';
             im.decoding = 'async';
-            im.width = 48;
-            im.height = 48;
+            im.width = 40;
+            im.height = 40;
             im.onerror = function () { if (im.src.indexOf('/thumb/') > -1) im.src = r.photo; };
             pic.appendChild(im);
             if (window.cccImgSkel) window.cccImgSkel(im, pic);
