@@ -8003,6 +8003,13 @@ html body .ccc-tr-title {
 }
 html body .ccc-tr--page .ccc-tr-title { font-size: var(--fs-lg); color: var(--lg-accent-text); }
 body.dark-theme .ccc-tr-title { color: var(--primary); }
+html body .ccc-tr-score {
+  margin-left: 6px;
+  font-family: "Mitr", sans-serif;
+  font-weight: 600;
+  color: var(--text-main);
+}
+html body .ccc-tr-score + .ccc-tr-stars-mini { margin-left: 5px; }
 html body .ccc-tr-stars-mini {
   margin-left: 4px;
   font-size: 0.78em;
@@ -8437,29 +8444,6 @@ html body .ccc-img-wait { opacity: 0; }
 }
 /* หน้าแรก: ลดช่องว่างระหว่างรีวิว Shopee กับท้ายเว็บ */
 html body:has(#index.active) .footer { margin-top: 10px !important; }
-/* คะแนนร้านบน Shopee ใต้คำอธิบายร้าน */
-html body .home-rating {
-  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
-  padding: 4px 11px 4px 9px; border-radius: 999px; text-decoration: none;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%);
-  box-shadow: inset 0 1px 0 #fff, 0 3px 10px rgba(70, 50, 140, 0.1);
-}
-html body .home-rating b { font-family: "Mitr", sans-serif; font-size: 15px; font-weight: 600; line-height: 1; color: var(--text-main); }
-html body .home-rating-stars { font-size: 13px; letter-spacing: 0.5px; line-height: 1; color: #f5a623; }
-html body .home-rating small { font-size: 11.5px; line-height: 1; color: var(--text-muted); white-space: nowrap; }
-html body.dark-theme .home-rating {
-  background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 10px rgba(0, 0, 0, 0.25);
-}
-@media (min-width: 768px) {
-  html body .home-rating { margin-top: 10px; padding: 5px 14px 5px 12px; }
-  html body .home-rating b { font-size: 17px; }
-  html body .home-rating-stars { font-size: 15px; }
-  html body .home-rating small { font-size: 13px; }
-  html body .home-rating small::before { content: "คะแนนร้านบน "; }
-}
 </style>
 <!-- Cloudflare Web Analytics (นับคนเข้าเว็บ ไม่ใช้คุกกี้) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47b6070b39a145528157026d834ab3ba"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -8687,7 +8671,6 @@ try {
     <div class="home-top-head">
       <h1 class="home-top-name"><span class="htn-main">CCC<i class="neko">猫</i></span> <span class="htn-sub">Cat Craft Custom</span></h1>
       <p class="home-top-desc">รับผลิต<span style="white-space:nowrap">แทททู</span><span style="white-space:nowrap">ชั่วคราว</span> <span style="white-space:nowrap">บริการ</span><span style="white-space:nowrap">พิมพ์</span><span style="white-space:nowrap">รูปภาพ</span> <span style="white-space:nowrap">โพลารอยด์</span> และ<span style="white-space:nowrap">อื่นๆ</span> อีก<span style="white-space:nowrap">มากมาย</span></p>
-      <a class="home-rating" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer" aria-label="คะแนนร้านบน Shopee 5.0 เต็ม 5 ดาว"><b>5.0</b><span class="home-rating-stars" aria-hidden="true">★★★★★</span><small>Shopee</small></a>
     </div>
     <div class="ccc-review-rail">
       <button type="button" class="ccc-review-card" data-review-category="tattoo" aria-label="ดูรูปรีวิว Temporary Tattoo">
@@ -8837,7 +8820,7 @@ try {
 
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span style="white-space:nowrap"><span class="ccc-tr-score" aria-label="คะแนนร้าน 5.0 เต็ม 5">5.0</span><span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
@@ -8911,7 +8894,7 @@ try {
 
     <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจาก Shopee <span style="white-space:nowrap"><span class="ccc-tr-score" aria-label="คะแนนร้าน 5.0 เต็ม 5">5.0</span><span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
