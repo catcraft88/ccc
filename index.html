@@ -14590,7 +14590,7 @@ cccWithData(function (D) {
         const wrap = el('div', 'ccc-tr-card ccc-fan-card');
         const b = el('button', 'ccc-fan-zoom');
         b.type = 'button';
-        b.dataset.image = f.photo;
+        b.dataset.image = f.full || f.photo; // full = รูปเต็มไม่ครอป (ถ้ามี) ใช้ตอนกดดูรูปใหญ่
         b.setAttribute('aria-label', 'ขยายรูป ' + f.character + ' โดย ' + f.credit);
         const img = el('img');
         img.alt = f.character + (f.series ? ' (' + f.series + ')' : '') + ' โดย ' + f.credit;
