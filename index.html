@@ -13013,6 +13013,75 @@ cccWithData(function (D) {
             });
         });
     }
+    // ===== สุ่มรูปปกการ์ดรีวิว ทุกครั้งที่เข้าเว็บ =====
+    // จำนวนรูปในแต่ละหมวด (ไฟล์ 01.webp, 02.webp, ... เรียงต่อกัน) ใช้เป็นค่าเริ่มต้น
+    // ถ้าอัปโหลดรูปเพิ่ม เว็บจะเช็กเองตอนเครื่องว่าง แล้วจำจำนวนใหม่ไว้ในเครื่องผู้ชม ไม่ต้องมาแก้ตรงนี้
+    const COUNT_KEY = 'cccReviewCounts';
+    const LAST_COVER_KEY = 'cccReviewLastCover';
+    const COUNT_CHECK_MS = 12 * 60 * 60 * 1000;
+    const baseCounts = { tattoo: 12, polaroid: 8, photocard: 6, photoprint: 7, namecard: 4, pvc: 4, sticker: 4, keychain: 5, minicd: 1, roundbadge: 1 };
+    function readStore(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key) || '{}') || {};
+        } catch (e) {
+            return {};
+        }
+    }
+    function writeStore(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+    }
+    const savedCounts = readStore(COUNT_KEY);
+    function knownCount(category) {
+        const saved = savedCounts.counts && savedCounts.counts[category.id];
+        const n = typeof saved === 'number' ? saved : baseCounts[category.id] || 1;
+        return Math.max(1, Math.min(maxReviewSlots, n));
+    }
+    function rememberCount(category, n) {
+        if (!savedCounts.counts) savedCounts.counts = {};
+        savedCounts.counts[category.id] = n;
+        writeStore(COUNT_KEY, savedCounts);
+    }
+    const lastCovers = readStore(LAST_COVER_KEY);
+    function pickCoverIndex(category) {
+        const count = knownCount(category);
+        let pick = Math.floor(Math.random() * count);
+        // ไม่ให้ซ้ำกับรูปปกที่เห็นครั้งก่อน (ถ้าหมวดนั้นมีมากกว่า 1 รูป)
+        if (count > 1 && pick === lastCovers[category.id]) {
+            pick = (pick + 1 + Math.floor(Math.random() * (count - 1))) % count;
+        }
+        lastCovers[category.id] = pick;
+        return pick;
+    }
+    function fileExists(url) {
+        return fetch(url, { method: 'HEAD', cache: 'no-cache' })
+            .then(function (res) {
+                return res.ok;
+            })
+            .catch(function () {
+                return null;
+            });
+    }
+    // เช็กจำนวนรูปจริงแบบเบาๆ (HEAD ไม่โหลดตัวรูป) วันละไม่เกิน 2 ครั้ง ตอนเครื่องว่าง
+    async function refreshCounts() {
+        if (Date.now() - (savedCounts.checked || 0) < COUNT_CHECK_MS) return;
+        for (const category of reviewCategories) {
+            const files = categoryCandidates(category);
+            let n = knownCount(category);
+            const hasN = await fileExists(files[n - 1]);
+            if (hasN === null) return;
+            if (hasN) {
+                while (n < maxReviewSlots && (await fileExists(files[n]))) n += 1;
+            } else {
+                while (n > 1 && !(await fileExists(files[n - 2]))) n -= 1;
+                n = Math.max(1, n - 1);
+            }
+            rememberCount(category, n);
+        }
+        savedCounts.checked = Date.now();
+        writeStore(COUNT_KEY, savedCounts);
+    }
     async function loadCover(category) {
         if (category.coverResolved) return category.coverResolved;
         const candidates = categoryCandidates(category).slice(0, 2);
@@ -13032,6 +13101,7 @@ cccWithData(function (D) {
         category.loadingPromise = Promise.all(categoryCandidates(category).map(testReviewImage)).then(function (results) {
             const valid = results.filter(Boolean);
             category.hasRealImages = valid.length > 0;
+            if (valid.length) rememberCount(category, valid.length);
             category.images = valid.length
                 ? valid.map(function (found, index) {
                       return {
@@ -13248,12 +13318,17 @@ cccWithData(function (D) {
         document.querySelectorAll('.ccc-review-card[data-review-category]').forEach(function (card) {
             const category = categoryMap.get(card.dataset.reviewCategory);
             if (!category) return;
-            // ใส่รูปย่อให้ <img> ของการ์ดทันที (loading=lazy: การ์ดที่เห็นบนจอโหลดก่อน การ์ดถัดไปค่อยตามมา)
-            // ถ้ายังไม่มีรูปย่อ ค่อยหารูปเต็ม / รูปถัดไป ตามแบบเดิม
-            setCover(card, thumbUrl(categoryCandidates(category)[0]), function () {
+            // สุ่มรูปปกจากแกลอรี่ของหมวดนั้น ใส่รูปย่อให้ <img> ทันที (loading=lazy: การ์ดที่เห็นบนจอโหลดก่อน)
+            // ถ้ารูปที่สุ่มได้ไม่มีแล้ว กลับไปใช้รูปแรก / รูปเต็ม ตามแบบเดิม
+            const files = categoryCandidates(category);
+            const fallback = function () {
                 loadCover(category).then(function (url) {
                     setCover(card, url);
                 });
+            };
+            const pick = pickCoverIndex(category);
+            setCover(card, thumbUrl(files[pick]), pick === 0 ? fallback : function () {
+                setCover(card, thumbUrl(files[0]), fallback);
             });
             card.addEventListener('click', function () {
                 openReviewSheet(category.id, card);
@@ -13276,6 +13351,10 @@ cccWithData(function (D) {
                     once: true,
                 },
             );
+        });
+        writeStore(LAST_COVER_KEY, lastCovers);
+        whenPageIdle(function () {
+            setTimeout(refreshCounts, 4000);
         });
         const galleryOverlay = document.getElementById('cccReviewGalleryOverlay');
         const galleryShell = galleryOverlay.querySelector('.ccc-review-gallery-shell');
