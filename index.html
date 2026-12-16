@@ -7770,6 +7770,10 @@ html body .ccc-ev-link {
 }
 html body .ccc-ev-link:hover { text-decoration: underline; }
 html body .ccc-ev-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   margin: -8px 4px 0;
   font-size: 11px;
   line-height: 1.5;
@@ -8333,7 +8337,7 @@ try {
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail ccc-ev-rail" tabindex="0" role="region" aria-label="งานคอสที่กำลังจะมา ปัดซ้ายขวาเพื่อดูงานถัดไป"></div>
     </div>
-    <p class="ccc-ev-credit">ข้อมูลจาก <a href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">Props&amp;Ops</a> · <span class="ccc-ev-updated"></span> · วันงานอาจเปลี่ยน โปรดเช็กกับผู้จัดอีกครั้ง</p>
+    <p class="ccc-ev-credit"><span>ข้อมูลจาก <a href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">Props&amp;Ops</a><span class="ccc-ev-updated"></span></span><span>วันงานอาจเปลี่ยน โปรดเช็กกับผู้จัดอีกครั้ง</span></p>
   </section>
 
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
@@ -14442,7 +14446,7 @@ cccWithData(function (D) {
         list.forEach(function (e) { rail.appendChild(card(e, today, thisYear)); });
         if (data.updated) {
             const u = parseDay(String(data.updated).slice(0, 10));
-            sec.querySelector('.ccc-ev-updated').textContent = 'อัปเดต ' + fmt(u, false, thisYear);
+            sec.querySelector('.ccc-ev-updated').textContent = ' · อัปเดต ' + fmt(u, false, thisYear);
         }
         sec.hidden = false;
     }
