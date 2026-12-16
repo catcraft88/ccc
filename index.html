@@ -7771,20 +7771,18 @@ html body .ccc-ev-link {
 html body .ccc-ev-link:hover { text-decoration: underline; }
 html body .ccc-ev-credit {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  justify-content: center;
+  white-space: nowrap; /* บรรทัดเดียวทุกจอ: ขนาดตัวอักษรถูกปรับให้เต็มความกว้างพอดี (fitLine) */
+  overflow: hidden;
   text-align: center;
-  margin: -8px 4px 0;
-  font-size: 11px;
+  margin: -8px 0 0;
+  font-size: clamp(7px, 2.4vw, 12px);
   line-height: 1.5;
   color: var(--text-muted);
 }
 html body .ccc-ev-credit a { color: inherit; font-weight: 600; }
-@media (min-width: 768px) {
-  /* คอม: รวมเป็นบรรทัดเดียว คั่นด้วย · (มือถือยังเป็น 2 บรรทัด) */
-  html body .ccc-ev-credit { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  html body .ccc-ev-credit > span + span::before { content: "\00a0·\00a0"; }
-}
+html body .ccc-ev-credit > span + span::before { content: "\00a0·\00a0"; }
 
 /* ===== ลูกค้าใส่จริง (fans.json) + ติดทนแค่ไหน — หน้าแทททู ===== */
 html body .ccc-tr.ccc-fan { --tr-card: min(46%, 190px); }
@@ -7966,7 +7964,8 @@ html body .ccc-last-by a { color: var(--lg-accent-text); font-weight: 600; text-
 html body .ccc-last-by a:hover { text-decoration: underline; }
 html body .ccc-fan-note {
   margin: 8px 0 0;
-  white-space: nowrap; /* บรรทัดเดียว: ย่อตัวอักษรตามความกว้างจอ */
+  white-space: nowrap; /* บรรทัดเดียว: ขนาดตัวอักษรถูกปรับให้เต็มความกว้างพอดี (fitLine) */
+  overflow: hidden;
   font-size: clamp(7px, 2.3vw, 12px);
   letter-spacing: -0.1px;
   line-height: 1.5;
@@ -15054,6 +15053,37 @@ cccWithData(function (D) {
         if ('ResizeObserver' in window) new ResizeObserver(queue).observe(rail);
         update();
     });
+})();
+
+/* ข้อความอ้างอิงเล็กๆ ใต้แถบ (เครดิตงานคอส / ขออนุญาตใช้รูปรีวิว):
+   บรรทัดเดียว และปรับขนาดตัวอักษรให้เต็มความกว้างกล่องพอดี (สูงสุด 12px บนจอกว้าง) */
+(function () {
+    const MAX = 12, BASE = 10;
+    const els = Array.prototype.slice.call(document.querySelectorAll('.ccc-ev-credit, .ccc-fan-note'));
+    if (!els.length) return;
+    function fit(el) {
+        el.style.fontSize = BASE + 'px';
+        const avail = el.clientWidth;
+        if (!avail) { el.style.fontSize = ''; return; } // ยังซ่อนอยู่ ค่อยปรับตอนแสดง
+        el.style.width = 'max-content';
+        const need = el.getBoundingClientRect().width;
+        el.style.width = '';
+        if (!need) return;
+        const fs = Math.min(MAX, Math.floor(BASE * avail / need * 10) / 10);
+        el.style.fontSize = fs + 'px';
+        el._fitKey = avail + '|' + el.textContent;
+    }
+    function fitAll() { els.forEach(fit); }
+    els.forEach(function (el) {
+        if ('ResizeObserver' in window) new ResizeObserver(function () {
+            if (el._fitKey !== el.clientWidth + '|' + el.textContent) fit(el);
+        }).observe(el);
+        if ('MutationObserver' in window) new MutationObserver(function () { fit(el); })
+            .observe(el, { childList: true, subtree: true, characterData: true });
+    });
+    window.addEventListener('resize', fitAll, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    fitAll();
 })();
 </script>
 </body></html>
