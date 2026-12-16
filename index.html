@@ -15939,7 +15939,7 @@ cccWithData(function (D) {
         const t = e.changedTouches[0];
         const dx = t.clientX - start.x;
         const dy = t.clientY - start.y;
-        const quick = Date.now() - start.time < 800;
+        const quick = Date.now() - start.time < 1500;
         start = null;
         if (!quick || Math.abs(dx) < MIN_DX || Math.abs(dx) < Math.abs(dy) * 1.6) return;
         const sel = window.getSelection && String(window.getSelection());
