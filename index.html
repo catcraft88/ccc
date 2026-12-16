@@ -8294,48 +8294,58 @@ html body #homeProductGroups .home-rail > .card h3 {
 }
 html body #homeProductGroups .home-rail > .card p { bottom: 9px; font-size: 11px; opacity: 0.88; }
 
-/* ===== v85: แถบข้อความใต้รูป — กระจกฝ้าใสแบบแอปแกลเลอรี (progressive blur)
-   .ccc-frost (ใส่ด้วย cccFrost) ซ้อน 5 ชั้นเบลอแรงขึ้นทีละขั้น แต่ละชั้นมี mask เฉพาะช่วงของตัวเอง
-   จึงเบลอไล่ระดับจริง: บนสุดใส → ล่างสุดฝ้าเต็มที่ ไม่มีขอบตัด; ไม่ใส่สี ใช้เงาตัวหนังสือช่วยให้อ่านได้ ===== */
+/* ===== v85: แถบข้อความใต้รูป — กระจกฝ้าแบบแอปแกลเลอรี
+   .ccc-frost (ใส่ด้วย cccFrost) = สำเนารูปเดียวกันที่เบลอหนัก วางทับเต็มกล่อง แล้วใช้ mask ไล่จางขึ้นด้านบนแบบนุ่ม
+   (ใช้ filter บนสำเนารูป ไม่ใช้ backdrop-filter เพราะ backdrop-filter เบลอได้แค่ในกรอบตัวเอง เกิดขอบแข็ง/เป็นหย่อมๆ)
+   --fs = จุดเริ่มฝ้า, --fe = จุดที่ฝ้าเต็มที่ (นับจากบนกล่อง) ===== */
 html body #homeProductGroups .home-rail > .card::after { content: none; }
 html body .home-top .ccc-review-card .ccc-review-meta,
 html body .ccc-fan-meta { z-index: 2; background: none; }
 html body .ccc-fan-post { z-index: 3; }
 html body .ccc-frost {
+  --fs: 46%;
+  --fe: 74%;
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 58%;
+  inset: 0;
   z-index: 1;
-  pointer-events: none;
+  overflow: hidden;
   border-radius: inherit;
+  pointer-events: none;
+  --fm: linear-gradient(
+    180deg,
+    transparent var(--fs),
+    rgba(0, 0, 0, 0.1) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.22),
+    rgba(0, 0, 0, 0.36) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.45),
+    rgba(0, 0, 0, 0.7) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.7),
+    rgba(0, 0, 0, 0.93) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.88),
+    #000 var(--fe)
+  );
+  -webkit-mask-image: var(--fm);
+  mask-image: var(--fm);
 }
-html body .home-top .ccc-review-card .ccc-frost { height: 46%; }
-html body .ccc-fan-card .ccc-frost { height: 52%; }
+html body .home-top .ccc-review-card .ccc-frost { --fs: 60%; --fe: 82%; }
+html body .ccc-fan-card .ccc-frost { --fs: 48%; --fe: 72%; }
 html body .ccc-frost > i {
   position: absolute;
   inset: 0;
-  -webkit-backdrop-filter: blur(var(--b));
-  backdrop-filter: blur(var(--b));
-  -webkit-mask-image: var(--m);
-  mask-image: var(--m);
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(14px) saturate(1.15);
+  transform: scale(1.12); /* ขยายเล็กน้อยกันขอบรูปเบลอจางเป็นขอบใสที่ขอบล่าง/ซ้าย/ขวา */
+  transform-origin: 50% 60%;
 }
-html body .ccc-frost > i:nth-child(1) { --b: 1px;  --m: linear-gradient(180deg, transparent 0, #000 16%, #000 33%, transparent 50%); }
-html body .ccc-frost > i:nth-child(2) { --b: 2px;  --m: linear-gradient(180deg, transparent 16%, #000 33%, #000 50%, transparent 66%); }
-html body .ccc-frost > i:nth-child(3) { --b: 4px;  --m: linear-gradient(180deg, transparent 33%, #000 50%, #000 66%, transparent 83%); }
-html body .ccc-frost > i:nth-child(4) { --b: 7px;  --m: linear-gradient(180deg, transparent 50%, #000 66%, #000 83%, transparent 100%); }
-html body .ccc-frost > i:nth-child(5) { --b: 11px; --m: linear-gradient(180deg, transparent 66%, #000 83%); }
+/* หรี่แสงเป็นกลางเล็กน้อยแบบแอปแกลเลอรี (ไม่อมสี) ให้ตัวหนังสือขาวอ่านได้บนรูปพื้นขาว */
+html body .ccc-frost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent var(--fs), rgba(0, 0, 0, 0.08) var(--fe), rgba(0, 0, 0, 0.16) 100%);
+}
 html body #homeProductGroups .home-rail > .card h3,
 html body #homeProductGroups .home-rail > .card p,
 html body .ccc-fan-meta,
 html body .home-top .ccc-review-card .ccc-review-meta strong {
-  text-shadow: 0 1px 3px rgba(20, 14, 40, 0.55), 0 0 12px rgba(20, 14, 40, 0.35);
-}
-/* เบราว์เซอร์ที่ไม่มี backdrop-filter: ใช้เงาไล่ระดับจางๆ แทน */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html body .ccc-frost > i { display: none; }
-  html body .ccc-frost { background: linear-gradient(180deg, transparent, rgba(54, 40, 108, 0.55)); }
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
 /* ===== v84: เอฟเฟกต์ระหว่างโหลดรูป — ใช้แบบเดียวกันทั้งเว็บ (พื้นพาสเทล + แสงวิ่ง แล้วรูปค่อยๆ จางเข้า) =====
@@ -8375,15 +8385,40 @@ html body .ccc-img-wait { opacity: 0; }
 </head>
 <body>
 <script>
-/* v85: ชั้นกระจกฝ้าไล่ระดับใต้ข้อความบนการ์ด (CSS: .ccc-frost) */
+/* v85: กระจกฝ้าใต้ข้อความบนการ์ด — สำเนารูปของการ์ดที่เบลอ (CSS: .ccc-frost) ตามรูปเมื่อรูปเปลี่ยน/โหลดเสร็จ */
 (function () {
     function cccFrost(host) {
         if (!host || host.querySelector(':scope > .ccc-frost')) return;
         const f = document.createElement('span');
         f.className = 'ccc-frost';
         f.setAttribute('aria-hidden', 'true');
-        f.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+        const layer = document.createElement('i');
+        f.appendChild(layer);
         host.appendChild(f);
+        let last = '';
+        function sync() {
+            const img = host.querySelector('img');
+            let src = '';
+            let pos = '';
+            if (img) {
+                src = img.currentSrc || img.getAttribute('src') || '';
+                if (src && img.complete && img.naturalWidth) pos = getComputedStyle(img).objectPosition;
+                else src = '';
+            } else {
+                const ph = host.querySelector('[data-image]');
+                if (ph && ph.classList.contains('media-ready')) {
+                    src = ph.dataset.image;
+                    pos = getComputedStyle(ph).backgroundPosition;
+                }
+            }
+            if (src === last) return;
+            last = src;
+            layer.style.backgroundImage = src ? 'url("' + src.replace(/"/g, '\\"') + '")' : '';
+            layer.style.backgroundPosition = pos || '50% 50%';
+        }
+        host.addEventListener('load', sync, true);
+        new MutationObserver(sync).observe(host, { subtree: true, attributes: true, attributeFilter: ['src', 'class'] });
+        sync();
     }
     window.cccFrost = cccFrost;
     function go() {
