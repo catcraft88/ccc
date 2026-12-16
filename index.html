@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8003,6 +8003,13 @@ html body .ccc-tr-title {
 }
 html body .ccc-tr--page .ccc-tr-title { font-size: var(--fs-lg); color: var(--lg-accent-text); }
 body.dark-theme .ccc-tr-title { color: var(--primary); }
+html body .ccc-tr-score {
+  margin-left: 6px;
+  font-family: "Mitr", sans-serif;
+  font-weight: 600;
+  color: var(--text-main);
+}
+html body .ccc-tr-score + .ccc-tr-stars-mini { margin-left: 5px; }
 html body .ccc-tr-stars-mini {
   margin-left: 4px;
   font-size: 0.78em;
@@ -8435,6 +8442,8 @@ html body .ccc-img-wait { opacity: 0; }
   html body .ccc-skel { animation: none; }
   html body .ccc-img-in { animation: none; }
 }
+/* หน้าแรก: ลดช่องว่างระหว่างรีวิว Shopee กับท้ายเว็บ */
+html body:has(#index.active) .footer { margin-top: 10px !important; }
 </style>
 <!-- Cloudflare Web Analytics (นับคนเข้าเว็บ ไม่ใช้คุกกี้) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47b6070b39a145528157026d834ab3ba"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -8811,7 +8820,7 @@ try {
 
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span style="white-space:nowrap"><span class="ccc-tr-score" aria-label="คะแนนร้าน 5.0 เต็ม 5">5.0</span><span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
@@ -8885,7 +8894,7 @@ try {
 
     <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจาก Shopee <span style="white-space:nowrap"><span class="ccc-tr-score" aria-label="คะแนนร้าน 5.0 เต็ม 5">5.0</span><span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
