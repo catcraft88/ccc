@@ -14620,6 +14620,14 @@ cccWithData(function (D) {
         }
         return wrap;
     }
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
     function load() {
         fetch('fans.json', { cache: 'no-cache' })
             .then(function (res) { return res.ok ? res.json() : null; })
@@ -14627,7 +14635,7 @@ cccWithData(function (D) {
                 const all = data && Array.isArray(data.fans) ? data.fans.filter(function (f) { return f && f.photo && f.character; }) : [];
                 sections.forEach(function (sec) {
                     const cat = sec.getAttribute('data-fan-cat');
-                    const list = cat ? all.filter(function (f) { return f.cat === cat; }) : all; // หน้าแรก: ทุกหมวด
+                    const list = shuffle(cat ? all.filter(function (f) { return f.cat === cat; }) : all); // หน้าแรก: ทุกหมวด, สุ่มลำดับทุกครั้งที่เข้าเว็บ
                     if (list.length < MIN_FANS) return;
                     const rail = sec.querySelector('.ccc-fan-rail');
                     list.forEach(function (f) { rail.appendChild(card(f)); });
@@ -14757,7 +14765,7 @@ cccWithData(function (D) {
     else window.addEventListener('load', idle, { once: true });
 })();
 
-/* v82: รีวิวข้อความจากลูกค้า — ข้อมูลอยู่ใน reviews.json (เพิ่มรีวิวใหม่ไว้บนสุด) */
+/* v82: รีวิวข้อความจากลูกค้า — ข้อมูลอยู่ใน reviews.json (แสดงแบบสุ่มลำดับทุกครั้งที่เข้าเว็บ) */
 (function () {
     const sections = Array.prototype.slice.call(document.querySelectorAll('.ccc-tr[data-tr-cat]'));
     if (!sections.length || !window.fetch) return;
@@ -14894,6 +14902,14 @@ cccWithData(function (D) {
         updateNav();
     }
 
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
     function load() {
         fetch('reviews.json', { cache: 'no-cache' })
             .then(function (res) { return res.ok ? res.json() : null; })
@@ -14902,7 +14918,7 @@ cccWithData(function (D) {
                 if (!all.length) return;
                 sections.forEach(function (sec) {
                     const cat = sec.getAttribute('data-tr-cat');
-                    const list = cat ? all.filter(function (r) { return r.cat === cat; }) : all;
+                    const list = shuffle(cat ? all.filter(function (r) { return r.cat === cat; }) : all); // สุ่มลำดับทุกครั้งที่เข้าเว็บ
                     if (list.length) setup(sec, list);
                 });
             })
