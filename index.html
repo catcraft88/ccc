@@ -8487,6 +8487,39 @@ html body .ccc-img-wait { opacity: 0; }
 }
 /* หน้าแรก: ลดช่องว่างระหว่างรีวิว Shopee กับท้ายเว็บ */
 html body:has(#index.active) .footer { margin-top: 10px !important; }
+/* ===== หน้าแรก (จอคอม): หมวดหมู่สินค้าเต็มความกว้าง ไม่ชิดซ้าย =====
+   แถวบน: Tattoo กับ Private Print คนละครึ่ง / Print Service 5 ช่องเต็มแถว / Goods ขนาดเท่ากันอยู่กลาง */
+@media (min-width: 1000px) {
+  html body #homeProductGroups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "cos priv" "print print" "goods goods";
+    column-gap: 20px;
+    row-gap: 10px;
+  }
+  html body #homeProductGroups > .home-group:has(#hgCosplay) { grid-area: cos; }
+  html body #homeProductGroups > .home-group:has(#hgPrivate) { grid-area: priv; }
+  html body #homeProductGroups > .home-group:has(#hgPrint) { grid-area: print; }
+  html body #homeProductGroups > .home-group:has(#hgGoods) { grid-area: goods; }
+  html body #homeProductGroups .home-rail {
+    --gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+    overflow: visible;
+    margin-inline: 0;
+    padding: 4px 0 9px;
+  }
+  html body #homeProductGroups .home-rail::after { display: none; }
+  html body #homeProductGroups .home-rail > .card { flex: none; width: auto; }
+  html body #homeProductGroups > .home-group:has(#hgGoods) .home-rail {
+    grid-template-columns: repeat(4, calc((100% - 4 * var(--gap)) / 5));
+    justify-content: center;
+  }
+  html body #homeProductGroups .home-rail--single { grid-template-columns: minmax(0, 1fr); }
+  html body #homeProductGroups .home-rail--single > .card { aspect-ratio: 2.6 / 1; }
+}
+
 /* ===== กล่องท้ายเว็บ: กระจกแบบใหม่ (.lg-glass) ===== */
 html body .footer-card.lg-glass,
 html body.dark-theme .footer-card.lg-glass {
