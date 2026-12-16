@@ -3345,8 +3345,6 @@ body.dark-theme .home-group-title {
   overflow-y: hidden;
   margin-inline: calc(-1 * var(--rail-bleed));
   padding: 4px 0 9px var(--rail-bleed);
-  scroll-padding-inline-start: var(--rail-bleed);
-  scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -3382,7 +3380,6 @@ html body .pcx-page .pcx-thumbs::-webkit-scrollbar {
 .home-rail > .card {
   flex: 0 0 calc((100% - 2 * var(--gap)) / var(--peek));
   min-width: 0;
-  scroll-snap-align: start;
   box-sizing: border-box;
   padding: 5px !important;
   border-radius: 18px;
@@ -3471,7 +3468,6 @@ body.dark-theme .home-rail > .card p {
 .ccc-review-rail > .ccc-review-card {
   flex: 0 0 calc((100% - 2 * var(--gap)) / var(--peek));
   min-width: 0;
-  scroll-snap-align: start;
   box-sizing: border-box;
   padding: 5px;
   border-radius: 18px;
