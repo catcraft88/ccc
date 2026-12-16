@@ -8295,16 +8295,18 @@ html body #homeProductGroups .home-rail > .card h3 {
 html body #homeProductGroups .home-rail > .card p { bottom: 9px; font-size: 11px; opacity: 0.88; }
 
 /* ===== v85: แถบข้อความใต้รูป — กระจกฝ้าแบบแอปแกลเลอรี
-   .ccc-frost (ใส่ด้วย cccFrost) = สำเนารูปเดียวกันที่เบลอหนัก วางทับเต็มกล่อง แล้วใช้ mask ไล่จางขึ้นด้านบนแบบนุ่ม
+   .ccc-frost (ใส่ด้วย cccFrost) = สำเนารูปเดียวกันที่เบลอ วางทับเต็มกล่อง แล้วใช้ mask ไล่จางขึ้นด้านบนแบบ smoothstep
    (ใช้ filter บนสำเนารูป ไม่ใช้ backdrop-filter เพราะ backdrop-filter เบลอได้แค่ในกรอบตัวเอง เกิดขอบแข็ง/เป็นหย่อมๆ)
-   --fs = จุดเริ่มฝ้า, --fe = จุดที่ฝ้าเต็มที่ (นับจากบนกล่อง) ===== */
+   ความสูงฝ้าคิดจากตำแหน่งตัวหนังสือจริงของแต่ละกล่อง (JS วัดแล้วใส่ --fd = ระยะจากขอบล่างถึงบนสุดของข้อความ, px)
+   จึงพอดีทุกขนาดกล่อง: ฝ้าเต็มที่ถึงราวครึ่งล่างของข้อความ (--ff) แล้วจางหมดเหนือข้อความเล็กน้อย ===== */
 html body #homeProductGroups .home-rail > .card::after { content: none; }
 html body .home-top .ccc-review-card .ccc-review-meta,
 html body .ccc-fan-meta { z-index: 2; background: none; }
 html body .ccc-fan-post { z-index: 3; }
 html body .ccc-frost {
-  --fs: 46%;
-  --fe: 74%;
+  --fd: 50px;
+  --ff: calc(var(--fd) * 0.4);
+  --fl: calc(var(--fd) * 0.6 + 12px);
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -8312,40 +8314,43 @@ html body .ccc-frost {
   border-radius: inherit;
   pointer-events: none;
   --fm: linear-gradient(
-    180deg,
-    transparent var(--fs),
-    rgba(0, 0, 0, 0.1) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.22),
-    rgba(0, 0, 0, 0.36) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.45),
-    rgba(0, 0, 0, 0.7) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.7),
-    rgba(0, 0, 0, 0.93) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.88),
-    #000 var(--fe)
+    0deg,
+    #000 calc(var(--ff) + var(--fl) * 0),
+    rgba(0, 0, 0, 0.957) calc(var(--ff) + var(--fl) * 0.125),
+    rgba(0, 0, 0, 0.844) calc(var(--ff) + var(--fl) * 0.25),
+    rgba(0, 0, 0, 0.684) calc(var(--ff) + var(--fl) * 0.375),
+    rgba(0, 0, 0, 0.5) calc(var(--ff) + var(--fl) * 0.5),
+    rgba(0, 0, 0, 0.316) calc(var(--ff) + var(--fl) * 0.625),
+    rgba(0, 0, 0, 0.156) calc(var(--ff) + var(--fl) * 0.75),
+    rgba(0, 0, 0, 0.043) calc(var(--ff) + var(--fl) * 0.875),
+    transparent calc(var(--ff) + var(--fl) * 1)
   );
   -webkit-mask-image: var(--fm);
   mask-image: var(--fm);
 }
-html body .home-top .ccc-review-card .ccc-frost { --fs: 60%; --fe: 82%; }
-html body .ccc-fan-card .ccc-frost { --fs: 48%; --fe: 72%; }
+html body .home-top .ccc-review-card .ccc-frost { --fd: 30px; }
+html body .ccc-fan-card .ccc-frost { --fd: 90px; }
+/* 2 ชั้นซ้อนกัน: ขอบรูปที่เบลอจะจางใส ซ้อน 2 ชั้นให้ขอบล่างทึบพอ ไม่เห็นเส้นคมที่ขอบกล่อง */
 html body .ccc-frost > i {
   position: absolute;
   inset: 0;
   background-repeat: no-repeat;
   background-size: cover;
-  filter: blur(14px) saturate(1.15);
-  transform: scale(1.12); /* ขยายเล็กน้อยกันขอบรูปเบลอจางเป็นขอบใสที่ขอบล่าง/ซ้าย/ขวา */
-  transform-origin: 50% 60%;
+  filter: blur(8px) saturate(1.1);
+  transform: scale(1.08);
 }
 /* หรี่แสงเป็นกลางเล็กน้อยแบบแอปแกลเลอรี (ไม่อมสี) ให้ตัวหนังสือขาวอ่านได้บนรูปพื้นขาว */
 html body .ccc-frost::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent var(--fs), rgba(0, 0, 0, 0.08) var(--fe), rgba(0, 0, 0, 0.16) 100%);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0, rgba(0, 0, 0, 0.06) var(--ff), transparent calc(var(--ff) + var(--fl)));
 }
 html body #homeProductGroups .home-rail > .card h3,
 html body #homeProductGroups .home-rail > .card p,
 html body .ccc-fan-meta,
 html body .home-top .ccc-review-card .ccc-review-meta strong {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 10px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 0, 0, 0.22);
 }
 
 /* ===== v84: เอฟเฟกต์ระหว่างโหลดรูป — ใช้แบบเดียวกันทั้งเว็บ (พื้นพาสเทล + แสงวิ่ง แล้วรูปค่อยๆ จางเข้า) =====
@@ -8385,15 +8390,17 @@ html body .ccc-img-wait { opacity: 0; }
 </head>
 <body>
 <script>
-/* v85: กระจกฝ้าใต้ข้อความบนการ์ด — สำเนารูปของการ์ดที่เบลอ (CSS: .ccc-frost) ตามรูปเมื่อรูปเปลี่ยน/โหลดเสร็จ */
+/* v85: กระจกฝ้าใต้ข้อความบนการ์ด — สำเนารูปของการ์ดที่เบลอ (CSS: .ccc-frost)
+   ตามรูปเมื่อรูปเปลี่ยน/โหลดเสร็จ และวัดตำแหน่งข้อความจริงใส่ --fd ให้ฝ้าพอดีกับแต่ละกล่อง */
 (function () {
+    const TEXT = '#homeProductGroups .card > h3, .ccc-review-meta strong, .ccc-fan-meta > b';
     function cccFrost(host) {
         if (!host || host.querySelector(':scope > .ccc-frost')) return;
         const f = document.createElement('span');
         f.className = 'ccc-frost';
         f.setAttribute('aria-hidden', 'true');
-        const layer = document.createElement('i');
-        f.appendChild(layer);
+        f.innerHTML = '<i></i><i></i>';
+        const layers = f.querySelectorAll('i');
         host.appendChild(f);
         let last = '';
         function sync() {
@@ -8413,12 +8420,23 @@ html body .ccc-img-wait { opacity: 0; }
             }
             if (src === last) return;
             last = src;
-            layer.style.backgroundImage = src ? 'url("' + src.replace(/"/g, '\\"') + '")' : '';
-            layer.style.backgroundPosition = pos || '50% 50%';
+            layers.forEach(function (l) {
+                l.style.backgroundImage = src ? 'url("' + src.replace(/"/g, '\\"') + '")' : '';
+                l.style.backgroundPosition = pos || '50% 50%';
+            });
+        }
+        function measure() {
+            const t = host.querySelector(TEXT);
+            if (!t || !host.offsetHeight) return;
+            const d = host.getBoundingClientRect().bottom - t.getBoundingClientRect().top;
+            if (d > 0) f.style.setProperty('--fd', Math.round(d) + 'px');
         }
         host.addEventListener('load', sync, true);
         new MutationObserver(sync).observe(host, { subtree: true, attributes: true, attributeFilter: ['src', 'class'] });
+        if (window.ResizeObserver) new ResizeObserver(measure).observe(host);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
         sync();
+        measure();
     }
     window.cccFrost = cccFrost;
     function go() {
