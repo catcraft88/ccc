@@ -7911,8 +7911,10 @@ html body .ccc-last-tip b { color: var(--lg-accent-text); }
 html body .ccc-last-by a { color: var(--lg-accent-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
 html body .ccc-last-by a:hover { text-decoration: underline; }
 html body .ccc-fan-note {
-  margin: 8px 4px 0;
-  font-size: 11px;
+  margin: 8px 0 0;
+  white-space: nowrap; /* บรรทัดเดียว: ย่อตัวอักษรตามความกว้างจอ */
+  font-size: clamp(7px, 2.3vw, 12px);
+  letter-spacing: -0.1px;
   line-height: 1.5;
   text-align: center;
   color: var(--text-muted);
@@ -8485,12 +8487,12 @@ try {
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปรีวิวจากลูกค้า ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
     </div>
-    <p class="ccc-fan-note">รูปและรีวิวใช้โดยได้รับอนุญาตจากลูกค้า · เจ้าของรูปต้องการให้ลบ ทักร้านได้เลยค่ะ</p>
+    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
   </section>
 
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
@@ -8559,12 +8561,12 @@ try {
         <p class="ccc-last-tip"><b>อยากลอกออก?</b> เช็ดด้วยสำลีชุบเบบี้ออยล์ ออกง่ายที่สุด</p>
       </div>
     </div>
-    <p class="ccc-fan-note">รูปและรีวิวใช้โดยได้รับอนุญาตจากลูกค้า · เจ้าของรูปต้องการให้ลบ ทักร้านได้เลยค่ะ</p>
+    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
   </section>
 
     <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจากลูกค้า <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
+      <h2 class="ccc-tr-title" id="tattooTextReviewsTitle">รีวิวจาก Shopee <span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></h2>
       <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
