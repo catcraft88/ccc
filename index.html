@@ -14629,6 +14629,33 @@ cccWithData(function (D) {
         }
         return a;
     }
+    // ตัวละครเดียวกันไม่ให้ขึ้นติดกัน: ถ้าเจอซ้ำกับใบก่อนหน้า สลับกับใบถัดไปที่เป็นตัวละครอื่น
+    function charKey(f) { return String(f.character || '').trim().toLowerCase(); }
+    function spreadSame(a) {
+        for (let i = 1; i < a.length; i++) {
+            if (charKey(a[i]) !== charKey(a[i - 1])) continue;
+            for (let j = i + 1; j < a.length; j++) {
+                if (charKey(a[j]) !== charKey(a[i - 1])) { // จุดที่สลับไปจะถูกตรวจซ้ำในรอบถัด ๆ ไป
+                    const t = a[i]; a[i] = a[j]; a[j] = t;
+                    break;
+                }
+            }
+        }
+        return a;
+    }
+    function hasAdjacent(a) {
+        for (let i = 1; i < a.length; i++) if (charKey(a[i]) === charKey(a[i - 1])) return true;
+        return false;
+    }
+    // สุ่มใหม่จนไม่มีตัวละครเดียวกันติดกัน (ลองได้สูงสุด 30 ครั้ง กรณีจัดไม่ได้จริง ๆ ใช้ผลล่าสุด)
+    function shuffleSpread(list) {
+        let a = list;
+        for (let t = 0; t < 30; t++) {
+            a = spreadSame(shuffle(list));
+            if (!hasAdjacent(a)) break;
+        }
+        return a;
+    }
     function load() {
         fetch('fans.json', { cache: 'no-cache' })
             .then(function (res) { return res.ok ? res.json() : null; })
@@ -14636,7 +14663,7 @@ cccWithData(function (D) {
                 const all = data && Array.isArray(data.fans) ? data.fans.filter(function (f) { return f && f.photo && f.character; }) : [];
                 sections.forEach(function (sec) {
                     const cat = sec.getAttribute('data-fan-cat');
-                    const list = shuffle(cat ? all.filter(function (f) { return f.cat === cat; }) : all); // หน้าแรก: ทุกหมวด, สุ่มลำดับทุกครั้งที่เข้าเว็บ
+                    const list = shuffleSpread(cat ? all.filter(function (f) { return f.cat === cat; }) : all); // หน้าแรก: ทุกหมวด, สุ่มลำดับทุกครั้งที่เข้าเว็บ
                     if (list.length < MIN_FANS) return;
                     const rail = sec.querySelector('.ccc-fan-rail');
                     list.forEach(function (f) { rail.appendChild(card(f)); });
