@@ -8054,6 +8054,44 @@ html body .ccc-tr-card {
 }
 body.dark-theme .ccc-tr-card { --tr-fill: rgba(48, 41, 76, 0.72); }
 body.dark-theme .ccc-tr-card { box-shadow: var(--lg-spec), 0 4px 12px rgba(0, 0, 0, 0.3); }
+/* กล่องรีวิว Shopee แบบ liquid glass: พื้นใสอมขาว เบลอฉากหลัง ขอบสะท้อนแสง + เงาสะท้อนมุมบน */
+html body .ccc-tr[data-tr-cat] .ccc-tr-card {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(160deg, var(--lgx-tint), var(--lgx-tint2));
+  border: 1px solid var(--lgx-pill-edge);
+  -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(190%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 var(--lgx-edge),
+    inset 0 -1px 0 var(--lgx-edge-low),
+    inset 0 -12px 20px -14px rgba(167, 148, 230, 0.32),
+    0 6px 16px rgba(70, 50, 140, 0.12),
+    0 1px 3px rgba(70, 50, 140, 0.06);
+}
+html body .ccc-tr[data-tr-cat] .ccc-tr-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 18% -12%, rgba(255, 255, 255, 0.6), transparent 58%),
+    radial-gradient(80% 55% at 105% 118%, rgba(255, 255, 255, 0.22), transparent 62%);
+}
+html body.dark-theme .ccc-tr[data-tr-cat] .ccc-tr-card {
+  box-shadow:
+    inset 0 1px 0 var(--lgx-edge),
+    inset 0 -1px 0 var(--lgx-edge-low),
+    inset 0 -12px 20px -14px rgba(0, 0, 0, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.32);
+}
+html body.dark-theme .ccc-tr[data-tr-cat] .ccc-tr-card::before { opacity: 0.3; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body .ccc-tr[data-tr-cat] .ccc-tr-card { background: rgba(255, 255, 255, 0.78); }
+  html body.dark-theme .ccc-tr[data-tr-cat] .ccc-tr-card { background: rgba(44, 38, 70, 0.86); }
+}
 html body .ccc-tr-who {
   display: flex;
   align-items: center;
