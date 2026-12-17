@@ -38,7 +38,7 @@ LINKS = {
     'minicd': ('/#minicd', 'Mini CD Keychain'),
     'roundbadge': ('/#roundbadge', 'Round Badge'),
     'prices': ('/#prices', 'ตารางราคาทั้งหมด'),
-    'order': ('/#order', 'สั่งซื้อ'),
+    'order': ('/#order', 'คิดราคา'),
     'faq': ('/#faq', 'คำถามที่พบบ่อย'),
     'contact': ('/#contact', 'ติดต่อเรา'),
 }

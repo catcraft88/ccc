@@ -7643,12 +7643,14 @@ html body .addr-paste-btn {
 html body .addr-paste-btn:active { transform: scale(0.96); }
 html body .addr-paste-btn:disabled { opacity: 0.7; }
 html body .addr-paste-msg {
-  margin: 0;
+  margin: 8px 2px 0;
   min-width: 0;
   font-size: var(--fs-sm, 0.875rem);
   line-height: 1.45;
   color: var(--text-muted);
 }
+html body .addr-paste-msg:empty { display: none; }
+html body .addr-acc { margin-top: 0; }
 html body .addr-paste-msg.ok { color: #3d9a6a; }
 html body .addr-paste-msg.warn { color: #c4708a; }
 html body.dark-theme .addr-paste-msg.ok { color: #7fd6a6; }
@@ -8851,7 +8853,7 @@ try {
         </div>
       </div>
     </li>
-    <li><a onclick="showPage('order')" class="nav-link" id="nav-order" role="link" tabindex="0">สั่งซื้อ</a></li>
+    <li><a onclick="showPage('order')" class="nav-link" id="nav-order" role="link" tabindex="0">คิดราคา</a></li>
     <li><a onclick="showPage('faq')" class="nav-link" id="nav-faq" role="link" tabindex="0">ช่วยเหลือ</a></li>
     <li><a onclick="showPage('contact')" class="nav-link" id="nav-contact" role="link" tabindex="0">ติดต่อเรา</a></li>
   </ul>
@@ -9548,7 +9550,7 @@ try {
         <div><span>Lalamove ด่วน</span><b>+<span data-p="shipping.lalamove.rushFee">50</span>฿</b><small>+ ค่ารถตามระยะทาง</small></div>
       </div>
       <p class="prl-note">งานส่วนตัว (Private Print) ใช้ราคาเดียวกับตารางนี้ ส่งไฟล์ทางแชทได้เลย <button type="button" class="prl-link" onclick="showPage('secret18')">อ่านเพิ่ม ›</button></p>
-      <button type="button" class="prl-order" onclick="showPage('order')">ไปหน้าสั่งซื้อ</button>
+      <button type="button" class="prl-order" onclick="showPage('order')">ไปหน้าคิดราคา</button>
     </div>
   </div>
 </div>
@@ -9582,7 +9584,7 @@ try {
 </div>
 
 <div id="order" class="page-section">
-  <h1 class="page-title bilingual-title"><span class="title-en">Order</span><span class="title-th">รายการสั่งซื้อ / วิธีสั่งซื้อ</span></h1>
+  <h1 class="page-title bilingual-title"><span class="title-en">Price Calculator</span><span class="title-th">คิดราคา · รวมยอดก่อนทักแชท</span></h1>
 
   <div class="ost-wrap" role="group" aria-label="ขั้นตอนการสั่งซื้อ">
     <div class="ost lg-glass" id="orderStepList">
@@ -9597,7 +9599,7 @@ try {
   <div class="order-panels" id="orderPanels">
     <div class="order-panel" id="orderPanel1" data-order-panel="1" tabindex="-1" role="group" aria-label="ขั้นที่ 1 เลือกสินค้า">
       <div class="order-builder-box">
-        <h2>รายการสั่งซื้อของฉัน</h2>
+        <h2>รายการของฉัน</h2>
         <p style="color:var(--text-muted); margin-top:0;">ใช้คิดราคาได้เลย เลือกสินค้าจากหน้าสินค้า ระบบจะรวมราคาไว้ที่หน้านี้ จะสั่งต่อหรือคัดลอกไปถามในแชทก็ได้ค่ะ</p>
         <div id="cartItems" class="cart-items"></div>
         <div class="order-cart-actions">
@@ -9684,16 +9686,16 @@ try {
     <div class="order-panel" id="orderPanel4" data-order-panel="4" tabindex="-1" role="group" aria-label="ขั้นที่ 4 ที่อยู่" hidden>
       <div class="order-builder-box delivery-info-box" style="margin-top: var(--gap-section);">
         <h2>ข้อมูลสำหรับจัดส่ง <small class="order-optional">(ไม่บังคับ)</small></h2>
-        <p class="ship-privacy-note">กรอกไว้ตอนนี้ หรือแจ้งร้านในแชทภายหลังก็ได้ ข้อมูลนี้ใช้เพื่อจัดส่งสินค้าเท่านั้น และบันทึกไว้ในเครื่องนี้เพื่อให้ไม่ต้องกรอกใหม่</p>
+        <p class="ship-privacy-note">กรอกตอนนี้ หรือแจ้งร้านในแชทภายหลังก็ได้ · ใช้เพื่อจัดส่งเท่านั้น และบันทึกไว้ในเครื่องนี้</p>
         <div class="addr-paste">
           <label class="addr-paste-title" for="addrPasteInput"><span class="addr-paste-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></svg></span>วางที่อยู่</label>
-          <p class="addr-paste-hint">วางชื่อ เบอร์โทร และที่อยู่ทั้งหมดในช่องนี้ ระบบจะแยกลงช่องด้านล่างให้</p>
+          <p class="addr-paste-hint">วางหรือพิมพ์ ชื่อ เบอร์โทร และที่อยู่ ในช่องเดียวได้เลย ระบบจะจัดให้เอง</p>
           <div class="order-field addr-paste-field"><textarea id="addrPasteInput" rows="3" placeholder="เช่น สมชาย ใจดี 081-234-5678&#10;99/9 ม.3 ต.ลาดยาว อ.จตุจักร กทม. 10900"></textarea></div>
-          <div class="addr-paste-row">
-            <button type="button" class="addr-paste-btn" id="addrPasteBtn">แยกลงช่อง</button>
-            <p class="addr-paste-msg" id="addrPasteMsg" aria-live="polite"></p>
-          </div>
+          <p class="addr-paste-msg" id="addrPasteMsg" aria-live="polite"></p>
         </div>
+        <details class="ord-acc addr-acc" id="addrFieldsAcc">
+          <summary><span class="ord-acc-head"><span class="ord-acc-title">ตรวจ / แก้ไขทีละช่อง</span><span class="ord-acc-peek">ชื่อ · เบอร์ · ที่อยู่ · วันใช้งาน · หมายเหตุ</span></span><svg class="ord-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="ord-acc-body">
         <div class="order-form-grid">
           <div class="order-field">
             <label for="receiverNameInput">ชื่อผู้รับ</label>
@@ -9734,10 +9736,11 @@ try {
             <input id="deliveryNoteInput" type="text" placeholder="">
           </div>
         </div>
-        <p class="order-small-note">ใช้สำหรับคัดลอกส่งแชทเท่านั้น</p>
         <div class="order-cart-actions">
           <button type="button" class="clear-cart-btn" id="clearDeliveryBtn">ลบข้อมูลจัดส่ง</button>
         </div>
+          </div>
+        </details>
       </div>
       <div class="order-step-error" role="alert" data-order-error="4"></div>
       <div class="order-step-nav"><button type="button" class="order-nav-btn order-nav-prev lg-glass" data-order-prev><svg class="onb-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg><span>ย้อนกลับ</span></button><button type="button" class="order-nav-btn order-nav-next lg-glass" data-order-next><span>ถัดไป</span><svg class="onb-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg></button></div>
@@ -9919,9 +9922,9 @@ try {
     <span class="lg-nav-ic"><svg class="r" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"></path></svg><svg class="f" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"></path></svg></span>
     <span class="lg-nav-lb">สินค้า</span>
   </button>
-  <button type="button" class="lg-nav-item" id="bn-order" data-page="order" aria-label="สั่งซื้อ">
+  <button type="button" class="lg-nav-item" id="bn-order" data-page="order" aria-label="คิดราคา">
     <span class="lg-nav-ic"><svg class="r" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M104,216a16,16,0,1,1-16-16A16,16,0,0,1,104,216Zm88-16a16,16,0,1,0,16,16A16,16,0,0,0,192,200ZM239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM221.47,80H61.64l22.81,82.14A8,8,0,0,0,92.16,168H191a8,8,0,0,0,7.71-5.86Z"></path></svg><svg class="f" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM88,200a16,16,0,1,0,16,16A16,16,0,0,0,88,200Zm104,0a16,16,0,1,0,16,16A16,16,0,0,0,192,200Z"></path></svg></span>
-    <span class="lg-nav-lb">สั่งซื้อ</span>
+    <span class="lg-nav-lb">คิดราคา</span>
   </button>
   <button type="button" class="lg-nav-item" id="bn-faq" data-page="faq" aria-label="ช่วยเหลือ">
     <span class="lg-nav-ic"><svg class="r" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path></svg><svg class="f" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,168a12,12,0,1,1,12-12A12,12,0,0,1,128,192Zm8-48.72V144a8,8,0,0,1-16,0v-8a8,8,0,0,1,8-8c13.23,0,24-9,24-20s-10.77-20-24-20-24,9-24,20v4a8,8,0,0,1-16,0v-4c0-19.85,17.94-36,40-36s40,16.15,40,36C168,125.38,154.24,139.93,136,143.28Z"></path></svg></span>
@@ -11707,7 +11710,7 @@ cccWithData(function (D) {
     }
     function updateOrderShortcutHint(formEl) {
         const hint = formEl.querySelector('[data-cart-hint]');
-        if (hint) hint.textContent = 'เพิ่มแล้ว ดูรายการได้ที่เมนู “สั่งซื้อ” ด้านล่าง';
+        if (hint) hint.textContent = 'เพิ่มแล้ว ดูราคารวมได้ที่เมนู “คิดราคา” ด้านล่าง';
     }
     function addCartItem(pageId, formEl) {
         const summary = currentSummary(formEl, pageId);
@@ -12570,12 +12573,19 @@ cccWithData(function (D) {
                 value: shipLabel || '-',
                 step: 3,
             },
-            {
-                label: 'ผู้รับ',
-                value: [meta.receiverName, meta.receiverPhone].filter(Boolean).join(' · ') || '-',
-                sub: address,
-                step: 4,
-            },
+            meta.addressRaw && !meta.addressRawOk
+                ? {
+                      label: 'ผู้รับ',
+                      value: 'ตามที่พิมพ์ไว้',
+                      sub: meta.addressRaw.replace(/\s*\n\s*/g, ' '),
+                      step: 4,
+                  }
+                : {
+                      label: 'ผู้รับ',
+                      value: [meta.receiverName, meta.receiverPhone].filter(Boolean).join(' · ') || 'แจ้งในแชทภายหลัง',
+                      sub: address,
+                      step: 4,
+                  },
         ];
         box.textContent = '';
         rows.forEach(function (r) {
@@ -13147,9 +13157,11 @@ cccWithData(function (D) {
     }
     function initAddressPaste() {
         const box = document.getElementById('addrPasteInput');
-        const btn = document.getElementById('addrPasteBtn');
         const msg = document.getElementById('addrPasteMsg');
-        if (!box || !btn || !msg) return;
+        const acc = document.getElementById('addrFieldsAcc');
+        if (!box || !msg) return;
+        let lastText = box.value.trim();
+        let timer = 0;
         const fields = {
             name: ['receiverNameInput', 'ชื่อผู้รับ'],
             phone: ['receiverPhoneInput', 'เบอร์โทร'],
@@ -13163,17 +13175,21 @@ cccWithData(function (D) {
             msg.textContent = text;
             msg.className = 'addr-paste-msg' + (type ? ' ' + type : '');
         };
-        async function run() {
+        // จัดข้อความในช่องลงช่องย่อยเบื้องหลัง: quiet = ระหว่างพิมพ์ ไม่ย้ายเคอร์เซอร์ไปไหน
+        async function run(opts) {
+            opts = opts || {};
+            clearTimeout(timer);
             const text = box.value.trim();
-            if (!text) {
-                say('วางที่อยู่ลงในช่องก่อนนะ', 'warn');
-                box.focus();
-                return;
-            }
-            btn.disabled = true;
+            if (!text || text === lastText) return;
+            lastText = text;
             await tryUpgradeThaiAddressDataFromCDN();
-            btn.disabled = false;
+            if (box.value.trim() !== text) return;
             const r = cccParseThaiAddress(text, thaiAddressList);
+            const markRaw = (ok) => {
+                const meta = getMeta();
+                meta.addressRawOk = ok;
+                saveMeta(meta);
+            };
             // เจอข้อมูลพื้นที่: ช่องพื้นที่ที่หาไม่เจอให้ว่างไว้ ไม่ค้างค่าจากที่อยู่เดิม
             const placeKeys = ['subdistrict', 'district', 'province', 'postcode'];
             if (placeKeys.some((k) => r[k])) {
@@ -13195,12 +13211,16 @@ cccWithData(function (D) {
             });
             clearAddressSuggestions();
             saveMetaFromInputs();
+            const complete = !!(r.name && r.phone && r.address && (r.postcode || r.province)) && !r.ambiguous;
+            markRaw(complete);
             if (missing.length === Object.keys(fields).length) {
-                say('อ่านข้อมูลไม่ได้ ลองกรอกในช่องด้านล่างแทนนะ', 'warn');
+                say('รับข้อความแล้ว ร้านจะได้ที่อยู่นี้ตามที่พิมพ์ไว้', '');
                 return;
             }
             if (r.ambiguous) {
-                say('เติมให้แล้ว · เลือกตำบลจากรายการแนะนำอีกครั้งนะ', 'warn');
+                say('จัดให้แล้ว · ตำบลมีหลายที่ ช่วยเลือกให้ถูกใน "ตรวจ / แก้ไขทีละช่อง" นะ', 'warn');
+                if (opts.quiet) return;
+                if (acc) acc.open = true;
                 const target = ['subdistrict', 'postcode', 'district']
                     .filter((k) => r[k])
                     .map((k) => document.getElementById(fields[k][0]))[0];
@@ -13213,10 +13233,10 @@ cccWithData(function (D) {
                 return;
             }
             say(
-                missing.length
-                    ? 'เติมให้แล้ว ตรวจอีกครั้งนะ · ยังขาด: ' + missing.join(', ')
-                    : 'เติมให้ครบแล้ว ตรวจความถูกต้องอีกครั้งนะ',
-                missing.length ? 'warn' : 'ok',
+                complete
+                    ? '✓ จัดให้แล้ว: ' + [r.name, r.phone, r.district || r.province, r.postcode].filter(Boolean).join(' · ')
+                    : 'รับไว้แล้ว ร้านจะได้ที่อยู่ตามที่พิมพ์ไว้ครบ',
+                complete ? 'ok' : '',
             );
         }
         box.addEventListener('focus', function () {
@@ -13225,7 +13245,31 @@ cccWithData(function (D) {
         box.addEventListener('paste', function () {
             setTimeout(run, 0);
         });
-        btn.addEventListener('click', run);
+        box.addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                run({ quiet: true });
+            }, 900);
+        });
+        box.addEventListener('blur', function () {
+            run({ quiet: true });
+        });
+        // ลูกค้าแก้ทีละช่องเอง: ใช้ค่าในช่องย่อยแทนข้อความที่พิมพ์
+        Object.keys(fields).forEach(function (key) {
+            const el = document.getElementById(fields[key][0]);
+            if (el)
+                el.addEventListener('input', function () {
+                    const m = getMeta();
+                    if (m.addressRawOk) return;
+                    m.addressRawOk = true;
+                    saveMeta(m);
+                });
+        });
+        // ลูกค้าเก่า: มีที่อยู่บันทึกไว้แล้ว แต่ไม่มีข้อความในช่อง
+        const meta = getMeta();
+        if (!box.value.trim() && (meta.receiverName || meta.receiverAddress)) {
+            say('มีที่อยู่ที่บันทึกไว้แล้ว: ' + [meta.receiverName, meta.receiverDistrict || meta.receiverProvince].filter(Boolean).join(' · ') + ' · ดูได้ใน "ตรวจ / แก้ไขทีละช่อง"', 'ok');
+        }
     }
     function initThaiAddressAutocomplete() {
         const inputs = getAddressInputs();
@@ -13290,6 +13334,8 @@ cccWithData(function (D) {
         if (receiverPostcode) meta.receiverPostcode = receiverPostcode.value.trim();
         if (needDate) meta.needDate = needDate.value.trim();
         if (deliveryNote) meta.deliveryNote = deliveryNote.value.trim();
+        const addrRaw = document.getElementById('addrPasteInput');
+        if (addrRaw) meta.addressRaw = addrRaw.value.trim();
         meta.shipping = currentShippingKey();
         saveMeta(meta);
         updateOrderProgress();
@@ -13323,9 +13369,14 @@ cccWithData(function (D) {
         lines.push('จัดส่ง');
         lines.push(`${ship.label} ${shippingSummaryText}`);
         const deliveryLines = [];
-        if (meta.receiverName) deliveryLines.push(`ชื่อ: ${meta.receiverName}`);
-        if (meta.receiverPhone) deliveryLines.push(`โทร: ${meta.receiverPhone}`);
-        if (deliveryAddress) deliveryLines.push(`ที่อยู่: ${deliveryAddress}`);
+        if (meta.addressRaw && !meta.addressRawOk) {
+            // ระบบแยกที่อยู่ได้ไม่ครบ: ส่งข้อความที่ลูกค้าพิมพ์ไปตามจริง ร้านจะได้ไม่ขาดข้อมูล
+            deliveryLines.push(`ที่อยู่: ${meta.addressRaw.replace(/\s*\n\s*/g, ' ')}`);
+        } else {
+            if (meta.receiverName) deliveryLines.push(`ชื่อ: ${meta.receiverName}`);
+            if (meta.receiverPhone) deliveryLines.push(`โทร: ${meta.receiverPhone}`);
+            if (deliveryAddress) deliveryLines.push(`ที่อยู่: ${deliveryAddress}`);
+        }
         if (meta.needDate) deliveryLines.push(`วันใช้งาน: ${meta.needDate}`);
         if (meta.deliveryNote) deliveryLines.push(`หมายเหตุจัดส่ง: ${meta.deliveryNote}`);
         if (deliveryLines.length) {
@@ -13508,6 +13559,8 @@ cccWithData(function (D) {
         if (receiverPostcode && meta.receiverPostcode) receiverPostcode.value = meta.receiverPostcode;
         if (needDate && meta.needDate) needDate.value = meta.needDate;
         if (deliveryNote && meta.deliveryNote) deliveryNote.value = meta.deliveryNote;
+        const addrRaw = document.getElementById('addrPasteInput');
+        if (addrRaw && meta.addressRaw) addrRaw.value = meta.addressRaw;
         if (meta.shipping) {
             const radio = document.querySelector(`input[name="shipping"][value="${meta.shipping}"]`);
             if (radio) radio.checked = true;
@@ -13624,6 +13677,12 @@ cccWithData(function (D) {
                     }
                     delete meta[fields[id]];
                 });
+                delete meta.addressRaw;
+                delete meta.addressRawOk;
+                const addrRaw = document.getElementById('addrPasteInput');
+                if (addrRaw) addrRaw.value = '';
+                const addrMsg = document.getElementById('addrPasteMsg');
+                if (addrMsg) addrMsg.textContent = '';
                 saveMeta(meta);
                 setOrderStepError(4, '');
                 showCartToast('ลบข้อมูลจัดส่งแล้ว');
@@ -14509,9 +14568,9 @@ cccWithData(function (D) {
         var PAGES = [
             {
                 id: 'order',
-                title: 'สั่งซื้อ',
-                sub: 'รายการสั่งซื้อ · วิธีจัดส่ง · ค่าส่ง',
-                kw: ['สั่งซื้อ', 'วิธีสั่ง', 'ออเดอร์', 'order', 'ค่าส่ง', 'จัดส่ง', 'ems', 'ที่อยู่', 'ตะกร้า'],
+                title: 'คิดราคา',
+                sub: 'รวมยอดสินค้า · วิธีจัดส่ง · ค่าส่ง',
+                kw: ['คิดราคา', 'รวมราคา', 'ราคารวม', 'สั่งซื้อ', 'วิธีสั่ง', 'ออเดอร์', 'order', 'ค่าส่ง', 'จัดส่ง', 'ems', 'ที่อยู่', 'ตะกร้า'],
                 icon: 'order',
             },
             {
