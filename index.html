@@ -8851,7 +8851,7 @@ try {
         </div>
       </div>
     </li>
-    <li><a onclick="showPage('order')" class="nav-link" id="nav-order" role="link" tabindex="0">สั่งซื้อ</a></li>
+    <li><a onclick="showPage('order')" class="nav-link" id="nav-order" role="link" tabindex="0">คิดราคา</a></li>
     <li><a onclick="showPage('faq')" class="nav-link" id="nav-faq" role="link" tabindex="0">ช่วยเหลือ</a></li>
     <li><a onclick="showPage('contact')" class="nav-link" id="nav-contact" role="link" tabindex="0">ติดต่อเรา</a></li>
   </ul>
@@ -9548,7 +9548,7 @@ try {
         <div><span>Lalamove ด่วน</span><b>+<span data-p="shipping.lalamove.rushFee">50</span>฿</b><small>+ ค่ารถตามระยะทาง</small></div>
       </div>
       <p class="prl-note">งานส่วนตัว (Private Print) ใช้ราคาเดียวกับตารางนี้ ส่งไฟล์ทางแชทได้เลย <button type="button" class="prl-link" onclick="showPage('secret18')">อ่านเพิ่ม ›</button></p>
-      <button type="button" class="prl-order" onclick="showPage('order')">ไปหน้าสั่งซื้อ</button>
+      <button type="button" class="prl-order" onclick="showPage('order')">ไปหน้าคิดราคา</button>
     </div>
   </div>
 </div>
@@ -9582,7 +9582,7 @@ try {
 </div>
 
 <div id="order" class="page-section">
-  <h1 class="page-title bilingual-title"><span class="title-en">Order</span><span class="title-th">รายการสั่งซื้อ / วิธีสั่งซื้อ</span></h1>
+  <h1 class="page-title bilingual-title"><span class="title-en">Price Calculator</span><span class="title-th">คิดราคา · รวมยอดก่อนทักแชท</span></h1>
 
   <div class="ost-wrap" role="group" aria-label="ขั้นตอนการสั่งซื้อ">
     <div class="ost lg-glass" id="orderStepList">
@@ -9597,7 +9597,7 @@ try {
   <div class="order-panels" id="orderPanels">
     <div class="order-panel" id="orderPanel1" data-order-panel="1" tabindex="-1" role="group" aria-label="ขั้นที่ 1 เลือกสินค้า">
       <div class="order-builder-box">
-        <h2>รายการสั่งซื้อของฉัน</h2>
+        <h2>รายการของฉัน</h2>
         <p style="color:var(--text-muted); margin-top:0;">ใช้คิดราคาได้เลย เลือกสินค้าจากหน้าสินค้า ระบบจะรวมราคาไว้ที่หน้านี้ จะสั่งต่อหรือคัดลอกไปถามในแชทก็ได้ค่ะ</p>
         <div id="cartItems" class="cart-items"></div>
         <div class="order-cart-actions">
@@ -9919,9 +9919,9 @@ try {
     <span class="lg-nav-ic"><svg class="r" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"></path></svg><svg class="f" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"></path></svg></span>
     <span class="lg-nav-lb">สินค้า</span>
   </button>
-  <button type="button" class="lg-nav-item" id="bn-order" data-page="order" aria-label="สั่งซื้อ">
+  <button type="button" class="lg-nav-item" id="bn-order" data-page="order" aria-label="คิดราคา">
     <span class="lg-nav-ic"><svg class="r" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M104,216a16,16,0,1,1-16-16A16,16,0,0,1,104,216Zm88-16a16,16,0,1,0,16,16A16,16,0,0,0,192,200ZM239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM221.47,80H61.64l22.81,82.14A8,8,0,0,0,92.16,168H191a8,8,0,0,0,7.71-5.86Z"></path></svg><svg class="f" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM88,200a16,16,0,1,0,16,16A16,16,0,0,0,88,200Zm104,0a16,16,0,1,0,16,16A16,16,0,0,0,192,200Z"></path></svg></span>
-    <span class="lg-nav-lb">สั่งซื้อ</span>
+    <span class="lg-nav-lb">คิดราคา</span>
   </button>
   <button type="button" class="lg-nav-item" id="bn-faq" data-page="faq" aria-label="ช่วยเหลือ">
     <span class="lg-nav-ic"><svg class="r" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path></svg><svg class="f" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,168a12,12,0,1,1,12-12A12,12,0,0,1,128,192Zm8-48.72V144a8,8,0,0,1-16,0v-8a8,8,0,0,1,8-8c13.23,0,24-9,24-20s-10.77-20-24-20-24,9-24,20v4a8,8,0,0,1-16,0v-4c0-19.85,17.94-36,40-36s40,16.15,40,36C168,125.38,154.24,139.93,136,143.28Z"></path></svg></span>
@@ -11707,7 +11707,7 @@ cccWithData(function (D) {
     }
     function updateOrderShortcutHint(formEl) {
         const hint = formEl.querySelector('[data-cart-hint]');
-        if (hint) hint.textContent = 'เพิ่มแล้ว ดูรายการได้ที่เมนู “สั่งซื้อ” ด้านล่าง';
+        if (hint) hint.textContent = 'เพิ่มแล้ว ดูราคารวมได้ที่เมนู “คิดราคา” ด้านล่าง';
     }
     function addCartItem(pageId, formEl) {
         const summary = currentSummary(formEl, pageId);
@@ -14509,9 +14509,9 @@ cccWithData(function (D) {
         var PAGES = [
             {
                 id: 'order',
-                title: 'สั่งซื้อ',
-                sub: 'รายการสั่งซื้อ · วิธีจัดส่ง · ค่าส่ง',
-                kw: ['สั่งซื้อ', 'วิธีสั่ง', 'ออเดอร์', 'order', 'ค่าส่ง', 'จัดส่ง', 'ems', 'ที่อยู่', 'ตะกร้า'],
+                title: 'คิดราคา',
+                sub: 'รวมยอดสินค้า · วิธีจัดส่ง · ค่าส่ง',
+                kw: ['คิดราคา', 'รวมราคา', 'ราคารวม', 'สั่งซื้อ', 'วิธีสั่ง', 'ออเดอร์', 'order', 'ค่าส่ง', 'จัดส่ง', 'ems', 'ที่อยู่', 'ตะกร้า'],
                 icon: 'order',
             },
             {
