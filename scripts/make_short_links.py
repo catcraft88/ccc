@@ -51,13 +51,14 @@ PAGE = """<!DOCTYPE html>
 <title>{title} · CCC 猫 Cat Craft Custom</title>
 <meta name="robots" content="noindex">
 <meta property="og:site_name" content="CCC 猫 Cat Craft Custom">
-<meta property="og:title" content="{title} · CCC 猫 Cat Craft Custom">
-<meta property="og:description" content="รับผลิตแทททูชั่วคราว บริการพิมพ์รูปภาพ โพลารอยด์ และอื่นๆ อีกมากมาย">
+<meta property="og:title" content="{og_title}">
+<meta property="og:description" content="{og_desc}">
+<meta name="description" content="{og_desc}">
 <meta property="og:image" content="{site}og-image.png?v=2">
 <meta property="og:url" content="{site}{path}/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
-{refresh}<style>
+{prefetch}{refresh}<style>
 body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif;
   background: linear-gradient(160deg, #efeaff, #e4f1fb); color: #5f5b6a; text-align: center; }}
 a {{ color: #7a62d6; font-weight: 600; }}
@@ -76,6 +77,69 @@ img {{ width: 72px; height: 72px; border-radius: 18px; }}
 """
 
 
+DEFAULT_DESC = 'รับผลิตแทททูชั่วคราว บริการพิมพ์รูปภาพ โพลารอยด์ และอื่นๆ อีกมากมาย'
+
+
+def load_products():
+    with open(os.path.join(ROOT, 'assets', 'data', 'products.json'), encoding='utf-8') as f:
+        return json.load(f)['products']
+
+
+def all_prices(obj):
+    """ราคาทุกตัวที่อยู่ในข้อมูลสินค้า (ทุกระดับ)"""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == 'price' and isinstance(v, (int, float)):
+                yield v
+            else:
+                yield from all_prices(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from all_prices(v)
+
+
+def baht(n):
+    return f'{n:,.0f}'
+
+
+def previews(products):
+    """ข้อความการ์ดตัวอย่างลิงก์ตอนส่งในแชท: path -> (หัวข้อ, คำอธิบาย)
+    ราคาดึงจาก assets/data/products.json จึงตรงกับหน้าเว็บเสมอ (แก้ราคาแล้วรันสคริปต์นี้ใหม่)"""
+    p = products
+    lo = {k: min(all_prices(v)) for k, v in p.items() if any(True for _ in all_prices(v))}
+    # พิมพ์รูป: ใช้ราคาปกติ ไม่นับราคาส่งโปสการ์ด (ต้องสั่ง 31 ใบขึ้นไป)
+    lo['photoprint'] = min(s['price'] for s in p['photoprint']['sizes'])
+    nc = p['namecard']
+    cd = p['minicd']
+    film_count = len(p['photocard']['films'])
+    out = {
+        'tattoo': ('Temporary Tattoo แทททูลอกลายน้ำ',
+                   'กันน้ำ กันเหงื่อ ติดทน · ส่งลายให้ร้านประเมินราคาได้เลย'),
+        'polaroid': (f"Polaroid / Cheki · ใบละ {baht(lo['polaroid'])} บาท",
+                     'โพลารอยด์ เชกิ ฟิล์มแท้ Fujifilm instax mini · ดูรายละเอียดและราคาในเว็บ'),
+        'photoprint': (f"Photo Print พิมพ์รูป · เริ่มต้น {baht(lo['photoprint'])} บาท",
+                       'รูปติดบัตร โปสการ์ด 4×6 Photo Booth A5 A4 · เลือกผิวกระดาษได้ · ดูตารางราคาเต็มในเว็บ'),
+        'photocard': (f"Photo Card โฟโต้การ์ด · เริ่มต้นใบละ {baht(lo['photocard'])} บาท",
+                      f'พิมพ์ 1–2 ด้าน · เคลือบฟิล์ม {film_count} แบบ · ฟอยล์ทอง เงิน โฮโลแกรม · ดูตารางราคาเต็มในเว็บ'),
+        'namecard': (f"Name Card นามบัตร · {nc['piecesPerSet']} ใบ เริ่มต้น {baht(min(nc['printPrice'].values()))} บาท",
+                     'พิมพ์ 1–2 ด้าน · ผิวด้านหรือเงา · ดูตารางราคาเต็มในเว็บ'),
+        'pvc': (f"PVC Card บัตรพลาสติก · เริ่มต้นใบละ {baht(lo['pvc'])} บาท",
+                'พิมพ์ 1–2 ด้าน · ผิวมันหรือผิวด้าน · ดูตารางราคาเต็มในเว็บ'),
+        'sticker': (f"Sticker สติ๊กเกอร์ · A4 เริ่มต้นแผ่นละ {baht(min(m['price'] for m in p['sticker']['materials']))} บาท",
+                    'มันวาว ด้าน · เคลือบฟิล์ม · ไดคัทได้ · ดูตารางราคาเต็มในเว็บ'),
+        'keychain': (f"Acrylic Keychain พวงกุญแจอะคริลิค · ชิ้นละ {baht(lo['keychain'])} บาท",
+                     f"มีให้เลือก {len(p['keychain']['options'])} ทรง · ดูขนาดและราคาในเว็บ"),
+        'minicd': (f"Mini CD Keychain พวงกุญแจซีดีจิ๋ว · ชิ้นละ {baht(cd['price'])} บาท",
+                   f"แบบ NFC {baht(cd['nfcPrice'])} บาท · {cd['note']}"),
+        'roundbadge': (f"Round Badge เข็มกลัดวงกลม · เริ่มต้นชิ้นละ {baht(lo['roundbadge'])} บาท",
+                       p['roundbadge']['note'] + ' · ดูราคาทุกแบบในเว็บ'),
+        'prices': ('ตารางราคาทั้งหมด · CCC 猫 Cat Craft Custom',
+                   f"โฟโต้การ์ดเริ่ม {baht(lo['photocard'])} บาท · พิมพ์รูปเริ่ม {baht(lo['photoprint'])} บาท · "
+                   f"พวงกุญแจ {baht(lo['keychain'])} บาท · ราคาทุกสินค้าในหน้าเดียว ไม่มีมัดจำ"),
+    }
+    return out
+
+
 def beacon_tag():
     """ดึงโค้ด Cloudflare Web Analytics จาก index.html (ถ้ามี)"""
     with open(os.path.join(ROOT, 'index.html'), encoding='utf-8') as f:
@@ -85,17 +149,22 @@ def beacon_tag():
 
 def main():
     token_json = beacon_tag()
+    cards = previews(load_products())
     for path, (dest, title) in LINKS.items():
         if token_json:
-            # รอโค้ดนับสถิติโหลดก่อน (นานสุด 0.9 วินาที) แล้วค่อยพาไป
+            # รอโค้ดนับสถิติโหลดก่อน (นานสุด 0.6 วินาที) แล้วค่อยพาไป
+            # ระหว่างรอ หน้าเว็บหลักโหลดล่วงหน้าไปด้วย (link rel=prefetch) จึงเปิดได้เร็วขึ้น
             beacon = ("<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
                       "data-cf-beacon='" + token_json + "' onload=\"setTimeout(go, 150)\" onerror=\"go()\"></script>\n"
-                      "<script>setTimeout(go, 900);</script>\n")
-            refresh = '<meta http-equiv="refresh" content="2;url=' + html.escape(dest) + '">\n'
+                      "<script>setTimeout(go, 600);</script>\n")
+            refresh = '<meta http-equiv="refresh" content="1;url=' + html.escape(dest) + '">\n'
         else:
             beacon = '<script>go();</script>\n'
             refresh = '<meta http-equiv="refresh" content="0;url=' + html.escape(dest) + '">\n'
-        out = PAGE.format(title=html.escape(title), site=SITE, path=path, dest=html.escape(dest),
+        og_title, og_desc = cards.get(path, (title + ' · CCC 猫 Cat Craft Custom', DEFAULT_DESC))
+        out = PAGE.format(title=html.escape(title), site=SITE,
+                          og_title=html.escape(og_title), og_desc=html.escape(og_desc),
+                          prefetch='<link rel="prefetch" href="/">\n' if dest.startswith('/') else '', path=path, dest=html.escape(dest),
                           dest_js=json.dumps(dest), refresh=refresh, beacon=beacon)
         d = os.path.join(ROOT, path)
         os.makedirs(d, exist_ok=True)
