@@ -112,6 +112,7 @@ def previews(products):
     nc = p['namecard']
     cd = p['minicd']
     film_count = len(p['photocard']['films'])
+    rb_tiers = p['roundbadge']['tiers']
     out = {
         'tattoo': ('Temporary Tattoo แทททูลอกลายน้ำ',
                    'กันน้ำ กันเหงื่อ ติดทน · ส่งลายให้ร้านประเมินราคาได้เลย'),
@@ -131,8 +132,11 @@ def previews(products):
                      f"มีให้เลือก {len(p['keychain']['options'])} ทรง · ดูขนาดและราคาในเว็บ"),
         'minicd': (f"Mini CD Keychain พวงกุญแจซีดีจิ๋ว · ชิ้นละ {baht(cd['price'])} บาท",
                    f"แบบ NFC {baht(cd['nfcPrice'])} บาท · {cd['note']}"),
-        'roundbadge': (f"Round Badge เข็มกลัดวงกลม · เริ่มต้นชิ้นละ {baht(lo['roundbadge'])} บาท",
-                       p['roundbadge']['note'] + ' · ดูราคาทุกแบบในเว็บ'),
+        'roundbadge': (f"Round Badge เข็มกลัดวงกลม · ชิ้นละ {baht(min(x['price'] for x in rb_tiers))}–{baht(max(x['price'] for x in rb_tiers))} บาท",
+                       ' · '.join(
+                           f"{a['min']}–{b['min'] - 1} ชิ้น {baht(a['price'])}฿" if b else f"{a['min']} ชิ้นขึ้นไป {baht(a['price'])}฿"
+                           for a, b in zip(rb_tiers, rb_tiers[1:] + [None]))
+                       + f" · เคลือบฟิล์ม +{baht(p['roundbadge']['filmAdd'])}฿"),
         'prices': ('ตารางราคาทั้งหมด · CCC 猫 Cat Craft Custom',
                    f"โฟโต้การ์ดเริ่ม {baht(lo['photocard'])} บาท · พิมพ์รูปเริ่ม {baht(lo['photoprint'])} บาท · "
                    f"พวงกุญแจ {baht(lo['keychain'])} บาท · ราคาทุกสินค้าในหน้าเดียว ไม่มีมัดจำ"),
