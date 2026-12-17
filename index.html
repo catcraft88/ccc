@@ -9476,7 +9476,7 @@ try {
       <div class="content-box pcx-glass pcx-order"></div>
     </div>
     <details class="pcx-glass pcx-acc pcx-prices">
-      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ปกติ / เคลือบฟิล์ม</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ยิ่งสั่งเยอะยิ่งถูก · เคลือบฟิล์ม +5฿</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <table class="pcx-table" data-price-table="roundbadge"></table>
       <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>ฟิล์มด้าน</li><li>โฮโลแกรมรุ้ง</li><li>คริสตัล</li><li>ดาว</li><li>ละอองดาว</li><li>หิมะ</li><li>หัวใจ</li><li>กลิตเตอร์</li></ul></div></div>
     </details>
@@ -10875,8 +10875,18 @@ cccWithData(function (D) {
             type: 'generic',
             title: P.roundbadge.title,
             unitLabel: P.roundbadge.unit,
-            note: P.roundbadge.note,
-            groups: [{ key: 'option', title: 'รูปแบบ', values: optionValues(P.roundbadge.options) }],
+            note: `${P.roundbadge.note} • ราคาตามจำนวนรวมทุกแบบในออเดอร์`,
+            groups: [
+                {
+                    key: 'option',
+                    title: 'รูปแบบ',
+                    values: P.roundbadge.options.map((o) => ({
+                        label: o.label,
+                        addon: o.film ? P.roundbadge.filmAdd : 0,
+                        special: 'roundbadge',
+                    })),
+                },
+            ],
         },
         photocard: {
             type: 'photocard',
@@ -10890,6 +10900,19 @@ cccWithData(function (D) {
         },
     };
     const postcardBulk = P.photoprint.postcardBulk;
+    // เข็มกลัด: ราคาต่อชิ้นตามจำนวนรวมทุกแบบในออเดอร์ + ค่าเคลือบฟิล์ม
+    function badgeTierPrice(totalQty) {
+        let price = P.roundbadge.tiers[0].price;
+        P.roundbadge.tiers.forEach((t) => {
+            if (totalQty >= t.min) price = t.price;
+        });
+        return price;
+    }
+    function badgeQtyInCart(cart) {
+        return (cart || getCart())
+            .filter((i) => i.special === 'roundbadge')
+            .reduce((n, i) => n + Math.max(1, Number(i.qty || 1)), 0);
+    }
     function normalizeCartItem(item) {
         const normalized = {
             ...(item || {}),
@@ -10905,6 +10928,11 @@ cccWithData(function (D) {
             }
         }
         const normalizedProductName = String(normalized.product || '');
+        // เข็มกลัดที่บันทึกไว้ตอนยังเป็นราคาคงที่: เปลี่ยนเป็นราคาตามจำนวน
+        if (normalizedProductName === P.roundbadge.title && normalized.special !== 'roundbadge') {
+            normalized.special = 'roundbadge';
+            normalized.addonPrice = /แบบปกติ/.test(String(normalized.detail || normalized.option || '')) ? 0 : P.roundbadge.filmAdd;
+        }
         if (
             normalizedProductName.includes('โฟโต้การ์ด') &&
             (normalized.unitLabel === 'ชุด' || Number(normalized.piecesPerUnit || 0) === 10)
@@ -10999,6 +11027,7 @@ cccWithData(function (D) {
                     : Number(item.rawBase !== undefined ? item.rawBase : postcardSize().price);
             return dynamicBase + Number(item.addonPrice || 0);
         }
+        if (item.special === 'roundbadge') return badgeTierPrice(badgeQtyInCart()) + Number(item.addonPrice || 0);
         return Number(item.basePrice || 0);
     }
     function calculateLineTotal(item) {
@@ -11096,6 +11125,23 @@ cccWithData(function (D) {
                 label: '',
                 price: 0,
             };
+        if (selectedOption.special === 'roundbadge') {
+            // ราคาตัวอย่าง: นับเข็มกลัดที่อยู่ในรายการแล้วรวมด้วย
+            const qty = getQty(formEl);
+            const unit = badgeTierPrice(qty + badgeQtyInCart()) + selectedOption.addon;
+            return {
+                product: config.title,
+                detail: labels.map((l) => shortLabel(l)).join(' '),
+                qty: qty,
+                unitLabel: config.unitLabel || 'ชิ้น',
+                unitPrice: unit,
+                basePrice: unit,
+                addonPrice: selectedOption.addon,
+                special: 'roundbadge',
+                requiresQuote: false,
+                note: config.note || '',
+            };
+        }
         return {
             product: config.title,
             detail: labels.map((l) => shortLabel(l)).join(' '),
@@ -13795,18 +13841,18 @@ cccWithData(function (D) {
             ['แบบ', `ราคา/${p.unit}`],
             [row('แบบธรรมดา ไม่มี NFC', baht(p.price, p.unit)), row('แบบเพิ่ม NFC', baht(p.nfcPrice, p.unit))],
         ],
-        roundbadge: (p) => {
-            const [first, ...films] = p.options;
-            const same = films.length && films.every((o) => o.price === films[0].price);
-            return [
-                ['แบบ', `ราคา/${p.unit}`],
-                [row(first.label, baht(first.price, p.unit))].concat(
-                    same
-                        ? [row('เคลือบฟิล์ม (ทุกชนิด)', baht(films[0].price, p.unit))]
-                        : films.map((o) => row(o.label, baht(o.price, p.unit))),
-                ),
-            ];
-        },
+        roundbadge: (p) => [
+            ['จำนวน', `ราคา/${p.unit}`],
+            [group('นับรวมทุกแบบในออเดอร์')]
+                .concat(
+                    p.tiers.map((t, i) => {
+                        const next = p.tiers[i + 1];
+                        const range = next ? `${t.min}–${next.min - 1} ${p.unit}` : `${t.min} ${p.unit}ขึ้นไป`;
+                        return row(range, baht(t.price, p.unit));
+                    }),
+                )
+                .concat([group('เพิ่มเติม'), row('เคลือบฟิล์ม (ทุกชนิด)', '+' + baht(p.filmAdd, p.unit))]),
+        ],
     };
     function baht(n, unit) {
         return Number(n).toLocaleString('th-TH') + '฿' + (unit ? '/' + unit : '');
@@ -15814,6 +15860,7 @@ cccWithData(function (D) {
         namecard: (p) => [p.printPrice['1'], p.printPrice['2']],
         sticker: (p) => pick(p.materials),
         minicd: (p) => [p.price, p.nfcPrice],
+        roundbadge: (p) => pick(p.tiers),
     };
     window.cccWithData(function (D) {
         page.querySelectorAll('[data-prl-from]').forEach(function (el) {
