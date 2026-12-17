@@ -7643,12 +7643,14 @@ html body .addr-paste-btn {
 html body .addr-paste-btn:active { transform: scale(0.96); }
 html body .addr-paste-btn:disabled { opacity: 0.7; }
 html body .addr-paste-msg {
-  margin: 0;
+  margin: 8px 2px 0;
   min-width: 0;
   font-size: var(--fs-sm, 0.875rem);
   line-height: 1.45;
   color: var(--text-muted);
 }
+html body .addr-paste-msg:empty { display: none; }
+html body .addr-acc { margin-top: 0; }
 html body .addr-paste-msg.ok { color: #3d9a6a; }
 html body .addr-paste-msg.warn { color: #c4708a; }
 html body.dark-theme .addr-paste-msg.ok { color: #7fd6a6; }
@@ -9684,16 +9686,16 @@ try {
     <div class="order-panel" id="orderPanel4" data-order-panel="4" tabindex="-1" role="group" aria-label="ขั้นที่ 4 ที่อยู่" hidden>
       <div class="order-builder-box delivery-info-box" style="margin-top: var(--gap-section);">
         <h2>ข้อมูลสำหรับจัดส่ง <small class="order-optional">(ไม่บังคับ)</small></h2>
-        <p class="ship-privacy-note">กรอกไว้ตอนนี้ หรือแจ้งร้านในแชทภายหลังก็ได้ ข้อมูลนี้ใช้เพื่อจัดส่งสินค้าเท่านั้น และบันทึกไว้ในเครื่องนี้เพื่อให้ไม่ต้องกรอกใหม่</p>
+        <p class="ship-privacy-note">กรอกตอนนี้ หรือแจ้งร้านในแชทภายหลังก็ได้ · ใช้เพื่อจัดส่งเท่านั้น และบันทึกไว้ในเครื่องนี้</p>
         <div class="addr-paste">
           <label class="addr-paste-title" for="addrPasteInput"><span class="addr-paste-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></svg></span>วางที่อยู่</label>
-          <p class="addr-paste-hint">วางชื่อ เบอร์โทร และที่อยู่ทั้งหมดในช่องนี้ ระบบจะแยกลงช่องด้านล่างให้</p>
+          <p class="addr-paste-hint">วางหรือพิมพ์ ชื่อ เบอร์โทร และที่อยู่ ในช่องเดียวได้เลย ระบบจะจัดให้เอง</p>
           <div class="order-field addr-paste-field"><textarea id="addrPasteInput" rows="3" placeholder="เช่น สมชาย ใจดี 081-234-5678&#10;99/9 ม.3 ต.ลาดยาว อ.จตุจักร กทม. 10900"></textarea></div>
-          <div class="addr-paste-row">
-            <button type="button" class="addr-paste-btn" id="addrPasteBtn">แยกลงช่อง</button>
-            <p class="addr-paste-msg" id="addrPasteMsg" aria-live="polite"></p>
-          </div>
+          <p class="addr-paste-msg" id="addrPasteMsg" aria-live="polite"></p>
         </div>
+        <details class="ord-acc addr-acc" id="addrFieldsAcc">
+          <summary><span class="ord-acc-head"><span class="ord-acc-title">ตรวจ / แก้ไขทีละช่อง</span><span class="ord-acc-peek">ชื่อ · เบอร์ · ที่อยู่ · วันใช้งาน · หมายเหตุ</span></span><svg class="ord-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="ord-acc-body">
         <div class="order-form-grid">
           <div class="order-field">
             <label for="receiverNameInput">ชื่อผู้รับ</label>
@@ -9734,10 +9736,11 @@ try {
             <input id="deliveryNoteInput" type="text" placeholder="">
           </div>
         </div>
-        <p class="order-small-note">ใช้สำหรับคัดลอกส่งแชทเท่านั้น</p>
         <div class="order-cart-actions">
           <button type="button" class="clear-cart-btn" id="clearDeliveryBtn">ลบข้อมูลจัดส่ง</button>
         </div>
+          </div>
+        </details>
       </div>
       <div class="order-step-error" role="alert" data-order-error="4"></div>
       <div class="order-step-nav"><button type="button" class="order-nav-btn order-nav-prev lg-glass" data-order-prev><svg class="onb-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg><span>ย้อนกลับ</span></button><button type="button" class="order-nav-btn order-nav-next lg-glass" data-order-next><span>ถัดไป</span><svg class="onb-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg></button></div>
@@ -12570,12 +12573,19 @@ cccWithData(function (D) {
                 value: shipLabel || '-',
                 step: 3,
             },
-            {
-                label: 'ผู้รับ',
-                value: [meta.receiverName, meta.receiverPhone].filter(Boolean).join(' · ') || '-',
-                sub: address,
-                step: 4,
-            },
+            meta.addressRaw && !meta.addressRawOk
+                ? {
+                      label: 'ผู้รับ',
+                      value: 'ตามที่พิมพ์ไว้',
+                      sub: meta.addressRaw.replace(/\s*\n\s*/g, ' '),
+                      step: 4,
+                  }
+                : {
+                      label: 'ผู้รับ',
+                      value: [meta.receiverName, meta.receiverPhone].filter(Boolean).join(' · ') || 'แจ้งในแชทภายหลัง',
+                      sub: address,
+                      step: 4,
+                  },
         ];
         box.textContent = '';
         rows.forEach(function (r) {
@@ -13147,9 +13157,11 @@ cccWithData(function (D) {
     }
     function initAddressPaste() {
         const box = document.getElementById('addrPasteInput');
-        const btn = document.getElementById('addrPasteBtn');
         const msg = document.getElementById('addrPasteMsg');
-        if (!box || !btn || !msg) return;
+        const acc = document.getElementById('addrFieldsAcc');
+        if (!box || !msg) return;
+        let lastText = box.value.trim();
+        let timer = 0;
         const fields = {
             name: ['receiverNameInput', 'ชื่อผู้รับ'],
             phone: ['receiverPhoneInput', 'เบอร์โทร'],
@@ -13163,17 +13175,21 @@ cccWithData(function (D) {
             msg.textContent = text;
             msg.className = 'addr-paste-msg' + (type ? ' ' + type : '');
         };
-        async function run() {
+        // จัดข้อความในช่องลงช่องย่อยเบื้องหลัง: quiet = ระหว่างพิมพ์ ไม่ย้ายเคอร์เซอร์ไปไหน
+        async function run(opts) {
+            opts = opts || {};
+            clearTimeout(timer);
             const text = box.value.trim();
-            if (!text) {
-                say('วางที่อยู่ลงในช่องก่อนนะ', 'warn');
-                box.focus();
-                return;
-            }
-            btn.disabled = true;
+            if (!text || text === lastText) return;
+            lastText = text;
             await tryUpgradeThaiAddressDataFromCDN();
-            btn.disabled = false;
+            if (box.value.trim() !== text) return;
             const r = cccParseThaiAddress(text, thaiAddressList);
+            const markRaw = (ok) => {
+                const meta = getMeta();
+                meta.addressRawOk = ok;
+                saveMeta(meta);
+            };
             // เจอข้อมูลพื้นที่: ช่องพื้นที่ที่หาไม่เจอให้ว่างไว้ ไม่ค้างค่าจากที่อยู่เดิม
             const placeKeys = ['subdistrict', 'district', 'province', 'postcode'];
             if (placeKeys.some((k) => r[k])) {
@@ -13195,12 +13211,16 @@ cccWithData(function (D) {
             });
             clearAddressSuggestions();
             saveMetaFromInputs();
+            const complete = !!(r.name && r.phone && r.address && (r.postcode || r.province)) && !r.ambiguous;
+            markRaw(complete);
             if (missing.length === Object.keys(fields).length) {
-                say('อ่านข้อมูลไม่ได้ ลองกรอกในช่องด้านล่างแทนนะ', 'warn');
+                say('รับข้อความแล้ว ร้านจะได้ที่อยู่นี้ตามที่พิมพ์ไว้', '');
                 return;
             }
             if (r.ambiguous) {
-                say('เติมให้แล้ว · เลือกตำบลจากรายการแนะนำอีกครั้งนะ', 'warn');
+                say('จัดให้แล้ว · ตำบลมีหลายที่ ช่วยเลือกให้ถูกใน "ตรวจ / แก้ไขทีละช่อง" นะ', 'warn');
+                if (opts.quiet) return;
+                if (acc) acc.open = true;
                 const target = ['subdistrict', 'postcode', 'district']
                     .filter((k) => r[k])
                     .map((k) => document.getElementById(fields[k][0]))[0];
@@ -13213,10 +13233,10 @@ cccWithData(function (D) {
                 return;
             }
             say(
-                missing.length
-                    ? 'เติมให้แล้ว ตรวจอีกครั้งนะ · ยังขาด: ' + missing.join(', ')
-                    : 'เติมให้ครบแล้ว ตรวจความถูกต้องอีกครั้งนะ',
-                missing.length ? 'warn' : 'ok',
+                complete
+                    ? '✓ จัดให้แล้ว: ' + [r.name, r.phone, r.district || r.province, r.postcode].filter(Boolean).join(' · ')
+                    : 'รับไว้แล้ว ร้านจะได้ที่อยู่ตามที่พิมพ์ไว้ครบ',
+                complete ? 'ok' : '',
             );
         }
         box.addEventListener('focus', function () {
@@ -13225,7 +13245,31 @@ cccWithData(function (D) {
         box.addEventListener('paste', function () {
             setTimeout(run, 0);
         });
-        btn.addEventListener('click', run);
+        box.addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                run({ quiet: true });
+            }, 900);
+        });
+        box.addEventListener('blur', function () {
+            run({ quiet: true });
+        });
+        // ลูกค้าแก้ทีละช่องเอง: ใช้ค่าในช่องย่อยแทนข้อความที่พิมพ์
+        Object.keys(fields).forEach(function (key) {
+            const el = document.getElementById(fields[key][0]);
+            if (el)
+                el.addEventListener('input', function () {
+                    const m = getMeta();
+                    if (m.addressRawOk) return;
+                    m.addressRawOk = true;
+                    saveMeta(m);
+                });
+        });
+        // ลูกค้าเก่า: มีที่อยู่บันทึกไว้แล้ว แต่ไม่มีข้อความในช่อง
+        const meta = getMeta();
+        if (!box.value.trim() && (meta.receiverName || meta.receiverAddress)) {
+            say('มีที่อยู่ที่บันทึกไว้แล้ว: ' + [meta.receiverName, meta.receiverDistrict || meta.receiverProvince].filter(Boolean).join(' · ') + ' · ดูได้ใน "ตรวจ / แก้ไขทีละช่อง"', 'ok');
+        }
     }
     function initThaiAddressAutocomplete() {
         const inputs = getAddressInputs();
@@ -13290,6 +13334,8 @@ cccWithData(function (D) {
         if (receiverPostcode) meta.receiverPostcode = receiverPostcode.value.trim();
         if (needDate) meta.needDate = needDate.value.trim();
         if (deliveryNote) meta.deliveryNote = deliveryNote.value.trim();
+        const addrRaw = document.getElementById('addrPasteInput');
+        if (addrRaw) meta.addressRaw = addrRaw.value.trim();
         meta.shipping = currentShippingKey();
         saveMeta(meta);
         updateOrderProgress();
@@ -13323,9 +13369,14 @@ cccWithData(function (D) {
         lines.push('จัดส่ง');
         lines.push(`${ship.label} ${shippingSummaryText}`);
         const deliveryLines = [];
-        if (meta.receiverName) deliveryLines.push(`ชื่อ: ${meta.receiverName}`);
-        if (meta.receiverPhone) deliveryLines.push(`โทร: ${meta.receiverPhone}`);
-        if (deliveryAddress) deliveryLines.push(`ที่อยู่: ${deliveryAddress}`);
+        if (meta.addressRaw && !meta.addressRawOk) {
+            // ระบบแยกที่อยู่ได้ไม่ครบ: ส่งข้อความที่ลูกค้าพิมพ์ไปตามจริง ร้านจะได้ไม่ขาดข้อมูล
+            deliveryLines.push(`ที่อยู่: ${meta.addressRaw.replace(/\s*\n\s*/g, ' ')}`);
+        } else {
+            if (meta.receiverName) deliveryLines.push(`ชื่อ: ${meta.receiverName}`);
+            if (meta.receiverPhone) deliveryLines.push(`โทร: ${meta.receiverPhone}`);
+            if (deliveryAddress) deliveryLines.push(`ที่อยู่: ${deliveryAddress}`);
+        }
         if (meta.needDate) deliveryLines.push(`วันใช้งาน: ${meta.needDate}`);
         if (meta.deliveryNote) deliveryLines.push(`หมายเหตุจัดส่ง: ${meta.deliveryNote}`);
         if (deliveryLines.length) {
@@ -13508,6 +13559,8 @@ cccWithData(function (D) {
         if (receiverPostcode && meta.receiverPostcode) receiverPostcode.value = meta.receiverPostcode;
         if (needDate && meta.needDate) needDate.value = meta.needDate;
         if (deliveryNote && meta.deliveryNote) deliveryNote.value = meta.deliveryNote;
+        const addrRaw = document.getElementById('addrPasteInput');
+        if (addrRaw && meta.addressRaw) addrRaw.value = meta.addressRaw;
         if (meta.shipping) {
             const radio = document.querySelector(`input[name="shipping"][value="${meta.shipping}"]`);
             if (radio) radio.checked = true;
@@ -13624,6 +13677,12 @@ cccWithData(function (D) {
                     }
                     delete meta[fields[id]];
                 });
+                delete meta.addressRaw;
+                delete meta.addressRawOk;
+                const addrRaw = document.getElementById('addrPasteInput');
+                if (addrRaw) addrRaw.value = '';
+                const addrMsg = document.getElementById('addrPasteMsg');
+                if (addrMsg) addrMsg.textContent = '';
                 saveMeta(meta);
                 setOrderStepError(4, '');
                 showCartToast('ลบข้อมูลจัดส่งแล้ว');
