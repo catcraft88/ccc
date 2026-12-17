@@ -1800,6 +1800,11 @@ body.dark-theme .order-current-summary {
   color: var(--accent);
 }
 .file-steps,
+.order-optional {
+  font-size: 0.7em;
+  font-weight: 500;
+  color: var(--text-muted);
+}
 .order-small-note {
   margin: 8px 0 0;
   font-size: var(--fs-sm);
@@ -9129,7 +9134,7 @@ try {
         <div class="pcx-glass pcx-card">
           <h2 class="pcx-card-title">ส่งลายให้ร้านประเมินราคา</h2>
           <p class="pcx-text">มีรูปตัวอย่างหรือลายที่อยากทำ ส่งให้ร้านช่วยดูขนาด สี และประเภทแทททูก่อนได้ค่ะ</p>
-          <div class="pcx-actions cg-row"><a href="https://line.me/R/ti/p/@496czvao" target="_blank" rel="noopener noreferrer" class="cg-btn cg-ln"><span class="cg-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#06C755"></rect><path fill="#fff" transform="translate(3.6 3.6) scale(.7)" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg></span><span>LINE OA<small>@496czvao</small></span></a><a href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer" class="cg-btn cg-fb"><span class="cg-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#0866FF"></rect><path fill="#fff" transform="translate(1.4 2)" d="M13.67 22v-8.22h2.76l.41-3.2h-3.17V8.53c0-.93.26-1.56 1.59-1.56h1.7V4.11c-.29-.04-1.31-.11-2.49-.11-2.47 0-4.16 1.51-4.16 4.28v2.3H7.5v3.2h2.81V22h3.36z"></path></svg></span><span>Facebook<small>ไปที่เพจร้าน</small></span></a></div>
+          <div class="pcx-actions cg-row"><a href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer" class="cg-btn cg-fb"><span class="cg-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#0866FF"></rect><path fill="#fff" transform="translate(1.4 2)" d="M13.67 22v-8.22h2.76l.41-3.2h-3.17V8.53c0-.93.26-1.56 1.59-1.56h1.7V4.11c-.29-.04-1.31-.11-2.49-.11-2.47 0-4.16 1.51-4.16 4.28v2.3H7.5v3.2h2.81V22h3.36z"></path></svg></span><span>Facebook<small>ไปที่เพจร้าน</small></span></a><a href="https://line.me/R/ti/p/@496czvao" target="_blank" rel="noopener noreferrer" class="cg-btn cg-ln"><span class="cg-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#06C755"></rect><path fill="#fff" transform="translate(3.6 3.6) scale(.7)" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg></span><span>LINE OA<small>@496czvao</small></span></a></div>
           <p class="pcx-text pcx-small">งานแกะลายใหม่ ร้านจะส่งแบบให้คอนเฟิร์มก่อนปริ้นจริง</p>
         </div>
       </div>
@@ -9593,7 +9598,7 @@ try {
     <div class="order-panel" id="orderPanel1" data-order-panel="1" tabindex="-1" role="group" aria-label="ขั้นที่ 1 เลือกสินค้า">
       <div class="order-builder-box">
         <h2>รายการสั่งซื้อของฉัน</h2>
-        <p style="color:var(--text-muted); margin-top:0;">เลือกสินค้าจากหน้าสินค้าที่ต้องการ แล้วรายการจะมารวมที่หน้านี้ ลูกค้าสามารถคัดลอกข้อความไปส่งในแชทได้เลย</p>
+        <p style="color:var(--text-muted); margin-top:0;">ใช้คิดราคาได้เลย เลือกสินค้าจากหน้าสินค้า ระบบจะรวมราคาไว้ที่หน้านี้ จะสั่งต่อหรือคัดลอกไปถามในแชทก็ได้ค่ะ</p>
         <div id="cartItems" class="cart-items"></div>
         <div class="order-cart-actions">
           <button type="button" class="clear-cart-btn" id="clearCartBtn">ล้างรายการสินค้า</button>
@@ -9606,9 +9611,10 @@ try {
     <div class="order-panel" id="orderPanel2" data-order-panel="2" tabindex="-1" role="group" aria-label="ขั้นที่ 2 แนบไฟล์" hidden>
       <div class="order-builder-box" style="margin-top: var(--gap-section);">
         <h2>ส่งไฟล์งาน</h2>
+        <p class="order-small-note">ส่งรูปให้ร้านในแชทได้เลย ไม่ต้องจัดอะไร หรือถ้ามีลิงก์ Google Drive วางไว้ด้านล่างก็ได้</p>
         <div class="order-form-grid" style="margin-top:12px;">
           <div class="order-field">
-            <label for="fileLinkInput">ลิงก์ไฟล์งาน</label>
+            <label for="fileLinkInput">ลิงก์ไฟล์งาน (ไม่บังคับ)</label>
             <input id="fileLinkInput" type="url" placeholder="วางลิงก์ไฟล์งาน">
             <p class="order-small-note">ลิงก์นี้จะถูกคัดลอกไปพร้อมรายการสั่งซื้อ</p>
           </div>
@@ -9618,7 +9624,7 @@ try {
           </div>
         </div>
         <details class="ord-acc">
-          <summary><span class="ord-acc-head"><span class="ord-acc-title">วิธีส่งไฟล์ และตัวอย่าง</span><span class="ord-acc-peek">Google Drive · 1 สินค้า = 1 โฟลเดอร์</span></span><svg class="ord-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="ord-acc-head"><span class="ord-acc-title">ไฟล์เยอะ? วิธีจัดโฟลเดอร์ใน Google Drive</span><span class="ord-acc-peek">ไม่บังคับ · ช่วยให้ร้านนับไฟล์ได้เร็วขึ้น</span></span><svg class="ord-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="ord-acc-body">
             <ol class="file-steps">
               <li>อัปโหลดไฟล์ผ่าน Google Drive หรือช่องทางที่สะดวก</li>
@@ -9677,8 +9683,8 @@ try {
     </div>
     <div class="order-panel" id="orderPanel4" data-order-panel="4" tabindex="-1" role="group" aria-label="ขั้นที่ 4 ที่อยู่" hidden>
       <div class="order-builder-box delivery-info-box" style="margin-top: var(--gap-section);">
-        <h2>ข้อมูลสำหรับจัดส่ง</h2>
-        <p class="ship-privacy-note">ข้อมูลนี้ใช้เพื่อจัดส่งสินค้าเท่านั้น และบันทึกไว้ในเครื่องนี้เพื่อให้ไม่ต้องกรอกใหม่</p>
+        <h2>ข้อมูลสำหรับจัดส่ง <small class="order-optional">(ไม่บังคับ)</small></h2>
+        <p class="ship-privacy-note">กรอกไว้ตอนนี้ หรือแจ้งร้านในแชทภายหลังก็ได้ ข้อมูลนี้ใช้เพื่อจัดส่งสินค้าเท่านั้น และบันทึกไว้ในเครื่องนี้เพื่อให้ไม่ต้องกรอกใหม่</p>
         <div class="addr-paste">
           <label class="addr-paste-title" for="addrPasteInput"><span class="addr-paste-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></svg></span>วางที่อยู่</label>
           <p class="addr-paste-hint">วางชื่อ เบอร์โทร และที่อยู่ทั้งหมดในช่องนี้ ระบบจะแยกลงช่องด้านล่างให้</p>
@@ -9766,8 +9772,8 @@ try {
         <h2>ขั้นตอนการสั่งซื้อและชำระเงิน</h2>
         <p class="send-order-lead">คัดลอกรายการแล้ว กดปุ่มด้านล่างเพื่อส่งให้ร้านทางแชท</p>
         <div class="send-order-actions cg-row">
-          <button type="button" class="cg-btn cg-ln" id="sendLineBtn"><span class="cg-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#06C755"></rect><path fill="#fff" transform="translate(3.6 3.6) scale(.7)" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg></span><span>LINE OA<small>ส่งรายการทางนี้</small></span></button>
           <button type="button" class="cg-btn cg-fb" id="sendFbBtn"><span class="cg-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#0866FF"></rect><path fill="#fff" transform="translate(1.4 2)" d="M13.67 22v-8.22h2.76l.41-3.2h-3.17V8.53c0-.93.26-1.56 1.59-1.56h1.7V4.11c-.29-.04-1.31-.11-2.49-.11-2.47 0-4.16 1.51-4.16 4.28v2.3H7.5v3.2h2.81V22h3.36z"></path></svg></span><span>Facebook<small>ส่งรายการทางนี้</small></span></button>
+          <button type="button" class="cg-btn cg-ln" id="sendLineBtn"><span class="cg-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#06C755"></rect><path fill="#fff" transform="translate(3.6 3.6) scale(.7)" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path></svg></span><span>LINE OA<small>ส่งรายการทางนี้</small></span></button>
         </div>
         <details class="ord-acc">
           <summary><span class="ord-acc-head"><span class="ord-acc-title">ดูขั้นตอนทั้งหมด</span><span class="ord-acc-peek">ส่งรายการ → ร้านตรวจยอด → ชำระเงิน</span></span><svg class="ord-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -9777,10 +9783,10 @@ try {
                 <h3 id="customerOrderFlowTitle">1. ลูกค้าเตรียมและส่งรายการ</h3>
                 <ol class="order-flow-list">
                   <li>เลือกสินค้าและเพิ่มลงรายการ</li>
-                  <li>แนบลิงก์ไฟล์งาน</li>
-                  <li>กรอกข้อมูลจัดส่ง</li>
+                  <li>ส่งไฟล์ในแชท หรือแนบลิงก์ Google Drive</li>
+                  <li>กรอกข้อมูลจัดส่ง (หรือแจ้งในแชทภายหลัง)</li>
                   <li>คัดลอกรายการสั่งซื้อ</li>
-                  <li>ส่งรายการให้ร้านทาง LINE OA หรือ Facebook</li>
+                  <li>ส่งรายการให้ร้านทาง Facebook หรือ LINE OA</li>
                 </ol>
               </section>
               <section class="order-flow-group" aria-labelledby="shopPaymentFlowTitle">
@@ -9822,6 +9828,7 @@ try {
     <div class="lg-qa" data-c="file" style="--col:#4f97cc"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a0"><i class="lg-dot"></i><span>สีที่ปริ้นจะตรงกับที่เห็นในหน้าจอ 100% ไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a0"><div><p>อาจมีความคลาดเคลื่อนประมาณ 5–10% ค่ะ เนื่องจากแสงหน้าจอมือถือและคอมพิวเตอร์ของแต่ละคนตั้งค่ามาไม่เหมือนกัน (หน้าจอเป็นแสง RGB แต่งานพิมพ์เป็นหมึก CMYK) แต่ทางร้านจะพยายามปรับค่าให้ใกล้เคียงและสวยที่สุดค่ะ</p></div></div></div>
     <div class="lg-qa" data-c="order" style="--col:#8f78e0"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a1"><i class="lg-dot"></i><span>รับวาดลายแทททูขึ้นมาใหม่เลยไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a1"><div><p>ทางร้าน "รับแกะลายตามรูปตัวอย่าง" ที่ลูกค้าส่งมาให้เท่านั้นค่ะ ยังไม่ได้รับวาดลายขึ้นมาใหม่จากศูนย์นะคะ ลูกค้าสามารถหารูปแบบลายที่ชอบส่งมาให้ทางร้านประเมินและแกะแบบให้ได้เลยค่ะ</p></div></div></div>
     <div class="lg-qa" data-c="file" style="--col:#4f97cc"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a2"><i class="lg-dot"></i><span>ส่งรูปทางไหนภาพถึงจะไม่แตก?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a2"><div><p>แนะนำให้ลูกค้าอัปโหลดรูปภาพความละเอียดสูงลงใน <strong>Google Drive</strong> เปิดสิทธิ์การเข้าถึงเป็น "ทุกคนที่มีลิงก์" แล้วก๊อปปี้ลิงก์ส่งมาให้แม่ค้าทางแชทค่ะ วิธีนี้จะรักษาความคมชัดของภาพได้ดีที่สุดเลยค่ะ</p></div></div></div>
+    <div class="lg-qa" data-c="file" style="--col:#4f97cc"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a9"><i class="lg-dot"></i><span>ต้องจัดโฟลเดอร์ใน Google Drive ไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a9"><div><p>ไม่บังคับค่ะ ส่งรูปในแชทได้เลย ถ้ามีไฟล์เยอะ แนะนำให้แยก <strong>1 สินค้า = 1 โฟลเดอร์</strong> และเติม <strong>_x2</strong>, <strong>_x3</strong> ท้ายชื่อไฟล์ถ้าต้องการหลายใบ ร้านจะนับไฟล์ได้เร็วขึ้นค่ะ</p></div></div></div>
     <div class="lg-qa" data-c="time" style="--col:#e06f8a"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a3"><i class="lg-dot"></i><span>งานด่วนรับทำภายในกี่วัน?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a3"><div><p>งานด่วน (ค่าเร่งงานเริ่มต้น <span data-p="shipping.lalamove.rushFee">50</span> บาท) ทางร้านจะลัดคิวผลิตให้เสร็จภายใน <strong>1 วัน</strong> ค่ะ และสามารถเรียก Lalamove หรือ Grab มารับได้เลย (ลูกค้าเป็นผู้ชำระค่าส่งตามระยะทาง) รับเฉพาะพื้นที่กรุงเทพฯ และปริมณฑลนะคะ</p></div></div></div>
     <div class="lg-qa" data-c="time" style="--col:#e06f8a"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a4"><i class="lg-dot"></i><span>ควรสั่งล่วงหน้าก่อนวันใช้งานกี่วัน?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a4"><div><p>แนะนำให้สั่งล่วงหน้าอย่างน้อย <strong>5–7 วันก่อนวันใช้งาน</strong> เพื่อเผื่อเวลาเช็กไฟล์ ผลิต แพ็กสินค้า และจัดส่งค่ะ งานปกติใช้เวลาเตรียมประมาณ <strong>2–4 วันทำการ</strong> ไม่รวมระยะเวลาจัดส่ง</p></div></div></div>
     <div class="lg-qa" data-c="time" style="--col:#e06f8a"><button type="button" class="lg-q" aria-expanded="false" aria-controls="lg-a5"><i class="lg-dot"></i><span>ถ้ามีวันใช้งานใกล้มาก ยังสั่งได้ไหม?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><div class="lg-a" id="lg-a5"><div><p>สามารถทักสอบถามคิวก่อนได้ค่ะ ร้านจะช่วยประเมินตามประเภทงาน จำนวนชิ้น ไฟล์ที่ส่งมา และรอบจัดส่ง หากเป็นงานเร่งใช้เวลาเตรียมประมาณ <strong>1–2 วันทำการ</strong> และอาจมีค่าเร่งงานเพิ่มเติมค่ะ</p></div></div></div>
@@ -12495,27 +12502,8 @@ cccWithData(function (D) {
             };
         }
         if (step === 4) {
+            // ที่อยู่ไม่บังคับ (แจ้งในแชทภายหลังได้) ตรวจแค่รูปแบบถ้ากรอกมา
             saveMetaFromInputs();
-            const required = [
-                ['receiverNameInput', 'กรุณากรอกชื่อผู้รับ'],
-                ['receiverPhoneInput', 'กรุณากรอกเบอร์โทรศัพท์'],
-                ['receiverAddressInput', 'กรุณากรอกบ้านเลขที่ / ซอย / ถนน'],
-            ];
-            required.forEach(function (r) {
-                const el = document.getElementById(r[0]);
-                if (el) el.classList.remove('input-error');
-            });
-            for (let i = 0; i < required.length; i++) {
-                const el = document.getElementById(required[i][0]);
-                if (el && !String(el.value || '').trim()) {
-                    el.classList.add('input-error');
-                    return {
-                        ok: false,
-                        message: required[i][1],
-                        badField: el,
-                    };
-                }
-            }
             const fmt = validateOrderInputs();
             if (!fmt.ok) return fmt;
         }
