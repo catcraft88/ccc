@@ -10125,6 +10125,7 @@ function showPage(pageId, options) {
     if (!nextPage) return;
     const opts = options || {};
     currentPageId = pageId;
+    loadMediaFor(pageId);
     document.querySelectorAll('.page-section').forEach(function (el) {
         el.classList.remove('active');
     });
@@ -10220,8 +10221,26 @@ window.cccImgSkel = function (img, box) {
     img.addEventListener('error', function () { done(false); }, { once: true });
 };
 
+// โหลดรูปเฉพาะหน้าที่เปิดอยู่ หน้าอื่นค่อยโหลดตอนกดเข้าไป (ไม่เปลืองเน็ตลูกค้า)
+var mediaBySection = {}; // var: showPage อาจถูกเรียกก่อนบรรทัดนี้
+function loadMediaFor(pageId) {
+    const nodes = mediaBySection && mediaBySection[pageId];
+    if (!nodes) return;
+    delete mediaBySection[pageId];
+    loadMediaNodes(nodes);
+}
 function initMediaPreviews() {
-    const mediaNodes = document.querySelectorAll('[data-image]');
+    const first = (location.hash || '').replace(/^#/, '').split(/[?&]/)[0];
+    const startPage = first && document.getElementById(first) && document.getElementById(first).classList.contains('page-section') ? first : 'index';
+    const now = [];
+    document.querySelectorAll('[data-image]').forEach(function (node) {
+        const section = node.closest('.page-section');
+        if (!section || !section.id || section.id === startPage) now.push(node);
+        else (mediaBySection[section.id] = mediaBySection[section.id] || []).push(node);
+    });
+    loadMediaNodes(now);
+}
+function loadMediaNodes(mediaNodes) {
     mediaNodes.forEach(function (node) {
         const imageSrc = node.dataset ? node.dataset.image : '';
         if (!imageSrc) return;
