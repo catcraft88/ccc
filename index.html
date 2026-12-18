@@ -8500,7 +8500,7 @@ html body .ccc-img-wait { opacity: 0; }
   html body .ccc-skel { animation: none; }
   html body .ccc-img-in { animation: none; }
 }
-/* หน้าแรก: ลดช่องว่างระหว่างรีวิว Shopee กับท้ายเว็บ */
+/* หน้าแรก: ลดช่องว่างระหว่างแถบสุดท้าย (ร้านแนะนำ) กับท้ายเว็บ */
 html body:has(#index.active) .footer { margin-top: 10px !important; }
 /* ===== หน้าแรก (จอคอม): หมวดหมู่สินค้าเต็มความกว้าง ไม่ชิดซ้าย =====
    แถวบน: Tattoo กับ Private Print คนละครึ่ง / Print Service 5 ช่องเต็มแถว / Goods ขนาดเท่ากัน ชิดซ้ายเหมือนแถวอื่น */
@@ -9898,12 +9898,15 @@ try {
     <p class="ccc-fan-note">ขออนุญาตลูกค้าทุกท่านใช้รูปภาพรีวิว • ท่านใดไม่สะดวกติดต่อร้านมาได้เลยนะคะ</p>
   </section>
 
-  <section class="ccc-tr ccc-shop" id="homeShops" aria-labelledby="homeShopsTitle" hidden>
+  <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeShopsTitle">ร้านแนะนำ</h2>
+      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span style="white-space:nowrap"><span class="ccc-tr-score" aria-label="คะแนนร้าน 5.0 เต็ม 5">5.0</span><span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></span></h2>
+      <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
-      <div class="ccc-tr-rail ccc-shop-rail" tabindex="0" role="region" aria-label="ร้านแนะนำ ปัดซ้ายขวาเพื่อดูร้านถัดไป"></div>
+      <div class="ccc-tr-rail" tabindex="0" role="region" aria-label="รีวิวจากลูกค้า ปัดซ้ายขวาเพื่ออ่านรีวิวถัดไป"></div>
+      <button type="button" class="ccc-tr-nav ccc-tr-prev" aria-label="รีวิวก่อนหน้า"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ccc-tr-nav ccc-tr-next" aria-label="รีวิวถัดไป"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
 
@@ -9919,15 +9922,12 @@ try {
     <p class="ccc-ev-credit"><span>ข้อมูลจาก <a href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">Props&amp;Ops</a><span class="ccc-ev-updated"></span></span><span>วันงานอาจเปลี่ยน โปรดเช็กกับผู้จัดอีกครั้ง</span></p>
   </section>
 
-  <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
+  <section class="ccc-tr ccc-shop" id="homeShops" aria-labelledby="homeShopsTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeTextReviewsTitle">รีวิวจาก Shopee <span style="white-space:nowrap"><span class="ccc-tr-score" aria-label="คะแนนร้าน 5.0 เต็ม 5">5.0</span><span class="ccc-tr-stars-mini" aria-hidden="true">★★★★★</span></span></h2>
-      <a class="ccc-tr-all" href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer">ดูร้านบน Shopee<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <h2 class="ccc-tr-title" id="homeShopsTitle">ร้านแนะนำ</h2>
     </div>
     <div class="ccc-tr-wrap">
-      <div class="ccc-tr-rail" tabindex="0" role="region" aria-label="รีวิวจากลูกค้า ปัดซ้ายขวาเพื่ออ่านรีวิวถัดไป"></div>
-      <button type="button" class="ccc-tr-nav ccc-tr-prev" aria-label="รีวิวก่อนหน้า"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="ccc-tr-nav ccc-tr-next" aria-label="รีวิวถัดไป"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ccc-tr-rail ccc-shop-rail" tabindex="0" role="region" aria-label="ร้านแนะนำ ปัดซ้ายขวาเพื่อดูร้านถัดไป"></div>
     </div>
   </section>
 
