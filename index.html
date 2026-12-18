@@ -9466,6 +9466,34 @@ html body .footer-social a:hover { background: rgba(167, 148, 230, 0.14); color:
 html body .footer-social a:active { transform: scale(0.92); }
 html body .footer-social a:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 1px; }
 html body .footer-social svg { width: 22px; height: 22px; display: block; }
+
+/* ===== v90: จอคอมลื่นขึ้น — การ์ดในแถบเลื่อน + ป้ายเล็ก ไม่ใช้เบลอจริง (backdrop-filter) =====
+   บนจอกว้างเห็นการ์ด/ป้ายพร้อมกันหลายสิบชิ้น แต่ละชิ้นต้องวาดเบลอแยกทุกเฟรมตอนเลื่อน = กระตุก
+   ใช้พื้นขาวใส + ขอบสะท้อนแสงเดิมแทน หน้าตาใกล้เดิม · มือถือ (<768px) ยังเป็นกระจกเบลอเหมือนเดิม
+   header / แถบเมนูล่าง / popup ยังเบลอจริง */
+@media (min-width: 768px) {
+  html body .ccc-tr[data-tr-cat] .ccc-tr-card,
+  html body .ccc-ev-date,
+  html body .ccc-fan-cat {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* การ์ดรีวิว Shopee: ทึบขึ้นนิดชดเชยความขาวที่เบลอ+brightness เคยให้ */
+  html body .ccc-tr[data-tr-cat] .ccc-tr-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.26));
+  }
+  html body.dark-theme .ccc-tr[data-tr-cat] .ccc-tr-card {
+    background: linear-gradient(160deg, rgba(48, 40, 82, 0.7), rgba(26, 21, 46, 0.58));
+  }
+  /* ป้ายวันที่อยู่บนการ์ดอยู่แล้ว พื้นเดิมขาวพอ ไม่ต้องปรับ
+     ป้ายหมวดบนรูป: ไม่มีเบลอช่วยแล้ว เพิ่มโทนม่วงอีกนิดให้ตัวขาวยังอ่านง่ายบนรูปลายเยอะ */
+  html body .ccc-fan-cat {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)), rgba(40, 28, 84, 0.4);
+  }
+  html body.dark-theme .ccc-fan-cat {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)), rgba(30, 24, 56, 0.46);
+  }
+}
 </style>
 <!-- Cloudflare Web Analytics (นับคนเข้าเว็บ ไม่ใช้คุกกี้) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47b6070b39a145528157026d834ab3ba"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
