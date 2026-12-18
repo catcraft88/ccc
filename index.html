@@ -9336,8 +9336,7 @@ html body .ccc-shop-cover .ccc-fan-cat { z-index: 1; }
 html body .ccc-shop-body {
   display: grid;
   grid-template-columns: 62px minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  align-content: start;
+  grid-template-rows: auto auto 1fr auto; /* แถว 1fr ดันปุ่มลงล่างสุด: ปุ่มทุกการ์ดอยู่ระดับเดียวกันแม้คำอธิบายยาวไม่เท่ากัน */
   column-gap: 10px;
   row-gap: 1px;
   padding: 6px 12px 12px;
@@ -9378,6 +9377,7 @@ html body .ccc-shop-go {
   justify-content: center;
   gap: 6px;
   grid-column: 1 / -1;
+  grid-row: 4;
   margin-top: 8px;
   min-height: 32px;
   padding: 0 12px;
@@ -16552,7 +16552,18 @@ cccWithData(function (D) {
         const body = el('div', 'ccc-shop-body');
         if (f.logo) body.appendChild(img(f.logo, 'ccc-shop-logo', 'โลโก้ร้าน ' + f.name));
         body.appendChild(el('h3', 'ccc-shop-name', f.name));
-        if (f.tagline) body.appendChild(el('p', 'ccc-shop-tag', f.tagline));
+        if (f.tagline) {
+            /* ภาษาไทยไม่ตัดกลางคำ (เช่น โลลิต้|า): ขึ้นบรรทัดใหม่ได้เฉพาะตรงเว้นวรรค · ก้อนยาวเกิน 20 ตัวปล่อยให้ตัดตามปกติ */
+            const tag = el('p', 'ccc-shop-tag');
+            String(f.tagline).split(/(\s+)/).forEach(function (w) {
+                if (!w) return;
+                if (/^\s+$/.test(w) || w.length > 20) { tag.appendChild(document.createTextNode(w)); return; }
+                const sp = el('span', '', w);
+                sp.style.whiteSpace = 'nowrap';
+                tag.appendChild(sp);
+            });
+            body.appendChild(tag);
+        }
         if (f.note) body.appendChild(el('p', 'ccc-shop-note', f.note));
         const link = el('a', 'ccc-shop-go');
         const ig = /instagram\.com/.test(f.link);
