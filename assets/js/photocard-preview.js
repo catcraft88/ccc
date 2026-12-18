@@ -28,16 +28,44 @@
         draw(c.getContext('2d'), n);
         return `url(${c.toDataURL()})`;
     };
-    let glitter = '';
+    /* กลิตเตอร์ (ตามฟิล์มจริง): เกล็ดโฮโลแกรมจิ๋วหนาแน่นมาก แต่ละเกล็ดคนละสี (ทอง เขียว ชมพู ฟ้า ขาว)
+       ปกติแทบไม่เห็น (เกล็ดจางๆ บนส่วนมืด) พอเอียงเข้ามุมแสง เกล็ดทั้งย่านสว่างวาบพร้อมกันเป็นพรมประกาย
+       แล้วดับเร็ว → แถบแสงกว้างที่กวาดผ่านการ์ดถี่ๆ ตามมุมเอียง (วูบวาบ) · 4 กลุ่มเกล็ด แถบเหลื่อมกันเล็กน้อย
+       ขอบแถบจึงระยิบไม่เรียบ · ชั้นที่ 5 = เกล็ดทั้งหมดสีเทาเงิน ทับจางๆ ให้เห็นบนพื้นสว่าง */
+    let glitter = null;
     const GLITTER = () =>
         glitter ||
-        (glitter = canvasUrl(180, (x, n) => {
-            for (let i = 0; i < 2600; i++) {
-                x.fillStyle = R() < 0.75 ? `rgba(255,255,255,${R() * 0.7 + 0.3})` : `hsla(${R() * 360},100%,85%,${R() * 0.6 + 0.4})`;
-                const s = R() < 0.85 ? 1 : 2;
-                x.fillRect(R() * n, R() * n, s, s);
-            }
-        }));
+        (glitter = holoMask(
+            (x0, mm, rnd, place, xs) => {
+                const W = x0.canvas.width,
+                    H = x0.canvas.height,
+                    all = xs[4];
+                all.fillStyle = '#eeeef2';
+                for (let i = 0; i < 64000; i++) {
+                    const x = xs[i % 4],
+                        px = rnd() * W,
+                        py = rnd() * H,
+                        h = rnd();
+                    // สีเกล็ด: ขาว 30% · ที่เหลือสีโฮโลแกรม เน้นทอง/เขียว/ชมพู/ฟ้า
+                    x.fillStyle = h < 0.4 ? '#ffffff' : `hsl(${Math.floor(rnd() * 360)},${88 + Math.floor(rnd() * 12)}%,${58 + Math.floor(rnd() * 14)}%)`;
+                    x.globalAlpha = 0.7 + rnd() * 0.3;
+                    const d = rnd() < 0.55 ? 2 : rnd() < 0.75 ? 3 : 1;
+                    x.fillRect(px, py, d, d);
+                    all.globalAlpha = rnd() < 0.25 ? 0.5 + rnd() * 0.5 : 0.08;
+                    all.fillRect(px, py, d, d);
+                }
+            },
+            5,
+        ));
+    /* แถบแสงของกลิตเตอร์: เส้นทแยงซ้ำทุก 120% (สว่างกว้าง ~35%) เลื่อนตามมุมเอียงเร็ว ~7% ต่อหน่วย --px
+       นอกแถบเกล็ดยังเห็นจางๆ (.1) */
+    const GLIT_BAND = (k) => {
+        const o = `calc((var(--px,50) * 7 + var(--py,50) * 3 + ${k * 7}) * 1%)`;
+        return (
+            `repeating-linear-gradient(${106 + k * 9}deg,rgba(0,0,0,.06) ${o},rgba(0,0,0,.06) calc(${o} + 6%),#000 calc(${o} + 20%),#000 calc(${o} + 30%),` +
+            `rgba(0,0,0,.06) calc(${o} + 46%),rgba(0,0,0,.06) calc(${o} + 120%))`
+        );
+    };
     /* ลายฟิล์มโฮโลแกรม (ดาว/หัวใจ): วาดบน canvas ขนาดเทียบการ์ดกว้าง 55 มม.
        สุ่มแบบมีเมล็ด (ทุกครั้งได้ลายเดิม) วางไม่ให้ทับกัน → ใช้เป็น mask ของชั้นสี */
     const holoMask = (draw, layers = 1) => {
@@ -219,6 +247,14 @@
             2,
         ));
     /* ความสว่างของหัวใจแต่ละวงตามมุมเอียง: ไล่ เล็ก→ใหญ่→เล็ก (ค่า --h0..--h3 บนหน้าการ์ด) */
+    /* กลิตเตอร์: 4 กลุ่มเกล็ดวาบสลับกันถี่ๆ ตามมุมเอียง (ค่า --s0..--s3) */
+    function sparkVars(el, px, py) {
+        const v = (px + (py - 50) * 0.7) / 9;
+        for (let k = 0; k < 4; k++) {
+            const f = v + k / 4 - Math.floor(v + k / 4);
+            el.style.setProperty('--s' + k, Math.max(0, 1 - Math.abs(f - 0.5) * 4.4).toFixed(3));
+        }
+    }
     function ringVars(el, px, py) {
         const v = (px + (py - 50) * 0.5) / 56,
             u = 1 - Math.abs(2 * (v - Math.floor(v)) - 1),
@@ -284,7 +320,7 @@
             shine: 0.8,
             rainbow: true,
         },
-        glitter: { name: 'กลิตเตอร์', label: 'ฟิล์มกลิตเตอร์', group: 'film', shine: 0.6, tex: () => [GLITTER(), 110, 0.6, 0.4] },
+        glitter: { name: 'กลิตเตอร์', label: 'ฟิล์มกลิตเตอร์', group: 'film', shine: 0, glitter: true },
         crystal: { name: 'คริสตัล', label: 'ฟิล์มคริสตัล', group: 'film' },
         star: { name: 'ดาว', label: 'ฟิล์มดาว', group: 'film', shine: 0.8, stars: true },
         dust: { name: 'ละอองดาว', label: 'ฟิล์มละอองดาว', group: 'film', shine: 0.8, dust: true },
@@ -319,7 +355,7 @@
         face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
-        const extra = c.hearts ? 4 : c.dust ? 2 : c.stars ? 1 : 0;
+        const extra = c.hearts || c.glitter ? 4 : c.dust ? 2 : c.stars ? 1 : 0;
         if (extra && !rings.length) {
             rings = RINGS.map(() => {
                 const r = document.createElement('span');
@@ -401,6 +437,40 @@
                 el.style.webkitMaskComposite = 'source-over';
             }
             sh.style.opacity = `calc(${0.3 * c.shine} + var(--g,0)*${0.8 * c.shine})`;
+            base.style.filter = '';
+            return;
+        }
+        if (c.glitter) {
+            const g = GLITTER();
+            // ตัวฟิล์ม: ม่านเทาอุ่นบางๆ (ส่วนดำยกเป็นเทาเข้ม) + แสงฝ้าเฉพาะมุมรับแสงแบบฟิล์มด้าน
+            t.style.display = '';
+            t.style.background = `${HAZE(0.07)},linear-gradient(rgba(150,138,130,.06),rgba(150,138,130,.06))`;
+            t.style.backgroundSize = '100% 100%';
+            t.style.backgroundPosition = '0 0';
+            t.style.mixBlendMode = 'normal';
+            t.style.opacity = '1';
+            t.style.filter = '';
+            setMask(t, 'none', 'auto', 'repeat');
+            // เกล็ดทั้งหมดจางๆ (เห็นบนส่วนสว่างของรูป)
+            p.style.display = '';
+            p.style.background = g[4];
+            p.style.backgroundSize = '100% 100%';
+            p.style.backgroundPosition = '0 0';
+            p.style.mixBlendMode = 'normal';
+            p.style.opacity = '.12';
+            p.style.filter = '';
+            // 4 กลุ่มเกล็ด: ระยิบตามมุม (screen = สว่างวาบบนส่วนมืด)
+            rings.slice(0, 4).forEach((r, k) => {
+                r.style.background = g[k];
+                r.style.backgroundSize = '100% 100%';
+                r.style.backgroundPosition = '0 0';
+                r.style.backgroundBlendMode = '';
+                r.style.mixBlendMode = 'screen';
+                r.style.opacity = `calc(.7 + var(--s${k},0)*.3)`;
+                r.style.filter = 'brightness(1.8) saturate(1.2)';
+                setMask(r, GLIT_BAND(k), '100% 100%', 'no-repeat');
+            });
+            sh.style.opacity = '0';
             base.style.filter = '';
             return;
         }
@@ -716,6 +786,7 @@
             const q = Math.min(1, (Math.abs(ang) + Math.abs(rx) * 0.8) / 50);
             el.style.setProperty('--g', (q * q * (3 - 2 * q)).toFixed(3));
             ringVars(el, Math.max(0, Math.min(100, 50 - ang * 1.8)), Math.max(0, Math.min(100, 50 + rx * 2.4)));
+            sparkVars(el, Math.max(0, Math.min(100, 50 - ang * 1.8)), Math.max(0, Math.min(100, 50 + rx * 2.4)));
         };
         set(front, a);
         set(back, b);
@@ -1064,6 +1135,7 @@
         f.style.setProperty('--py', 40);
         f.style.setProperty('--g', 0.85);
         ringVars(f, 30, 40);
+        sparkVars(f, 30, 40);
     });
     $('pvThumbs').addEventListener('click', (e) => {
         const b = e.target.closest('.pv-thumb');
