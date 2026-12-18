@@ -7721,8 +7721,16 @@ html body .ccc-ev-date {
   border-radius: 999px;
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--lg-accent-text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 0.5px rgba(255, 255, 255, 0.7), inset 0 -3px 6px -4px rgba(167, 148, 230, 0.35), 0 2px 6px rgba(70, 50, 140, 0.12);
+}
+body.dark-theme .ccc-ev-date {
+  color: #e6ddff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 html body .ccc-ev-in { font-size: var(--fs-xs); font-weight: 600; color: var(--lg-accent-text); }
 html body .ccc-ev-in.is-soon { color: #e0567a; }
@@ -7969,8 +7977,11 @@ html body .ccc-last-badge {
   font-size: var(--fs-xs);
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  box-shadow: 0 3px 10px rgba(70, 50, 140, 0.3);
+  text-shadow: 0 1px 2px rgba(20, 12, 48, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06)), rgba(40, 28, 84, 0.26);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 0.5px rgba(255, 255, 255, 0.55), inset 0 -3px 6px -4px rgba(167, 148, 230, 0.35), 0 2px 6px rgba(20, 12, 48, 0.14); /* กระจกใสแบบป้ายใน ลูกค้าใช้จริง */
 }
 html body .ccc-last-body { display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px; }
 html body .ccc-last-quote {
@@ -9264,54 +9275,34 @@ html body .ccc-news-img {
 }
 html body .ccc-news-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 html body .ccc-news-card.no-img { grid-template-columns: minmax(0, 1fr); }
-html body .ccc-news-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 1px; min-width: 0; }
-html body .ccc-news-body > :not(.ccc-news-go) { grid-column: 1; }
-html body .ccc-news-go { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
-html body .ccc-news-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-html body .ccc-news-type {
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-}
-html body .ccc-news-type.t-new { background: linear-gradient(135deg, #f07a9b, #e0567a); }
-html body .ccc-news-type.t-restock { background: linear-gradient(135deg, #5cc497, #3d9a6a); }
-html body .ccc-news-type.t-promo { background: linear-gradient(135deg, #f5b84a, #e08a1e); }
-html body .ccc-news-date { font-size: var(--fs-xs); color: var(--text-muted); }
+html body a.ccc-news-card { color: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease; }
+html body a.ccc-news-card:active { transform: scale(0.985); }
+html body a.ccc-news-card:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
+html body .ccc-news-card.has-go .ccc-news-body > :last-child { padding-right: 24px; } /* เว้นที่ให้ลูกศรเฉพาะบรรทัดล่าง */
+html body .ccc-news-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+html body .ccc-news-body .nw { white-space: nowrap; } /* ตัดบรรทัดเฉพาะตรงเว้นวรรค คำไม่ขาดกลางคำ */
 html body .ccc-news-title {
-  margin: 2px 0 0;
+  margin: 0;
   font-family: "Mitr", sans-serif;
-  font-size: var(--fs-sm);
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.3;
   color: var(--text-main);
 }
-html body .ccc-news-text { margin: 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html body .ccc-news-text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* ลูกศรมุมขวาล่าง: ตัวลูกศรสีขาวกระจกฝ้า ปลายมน ไม่มีวงกลม/กรอบ */
 html body .ccc-news-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  margin-top: 0;
-  min-height: 32px;
-  padding: 0 14px;
-  white-space: nowrap;
-  border: 0;
-  border-radius: 999px;
-  font: inherit;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 10px rgba(128, 98, 214, 0.25);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s ease;
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  color: rgba(255, 255, 255, 0.96);
+  filter: drop-shadow(0 1px 1.5px rgba(80, 60, 160, 0.45)) drop-shadow(0 2px 6px rgba(110, 90, 190, 0.3));
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-html body .ccc-news-go:active { transform: scale(0.96); }
-html body .ccc-news-go:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
+html body .ccc-news-go svg { width: 24px; height: 24px; display: block; }
+html body.dark-theme .ccc-news-go { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)); }
+@media (hover: hover) { html body a.ccc-news-card:hover .ccc-news-go { transform: translateX(2px); } }
 /* ป้าย NEW บนการ์ดสินค้า (จาก news.json ที่ mark: true) */
 html body #homeProductGroups .card.has-new { position: relative; }
 html body .home-new {
@@ -9412,9 +9403,9 @@ html body .ccc-news-card.is-skel { min-height: 98px; }
 html body .ccc-news-card.is-skel .ccc-news-img { transform: rotate(-6deg); }
 html body .ccc-news-skel { display: flex; flex-direction: column; gap: 8px; }
 html body .ccc-news-skel i { display: block; height: 11px; border-radius: 6px; background: rgba(167, 148, 230, 0.18); }
-html body .ccc-news-skel i:nth-child(1) { width: 34%; }
-html body .ccc-news-skel i:nth-child(2) { width: 82%; height: 14px; }
-html body .ccc-news-skel i:nth-child(3) { width: 64%; }
+html body .ccc-news-skel i:nth-child(1) { width: 82%; height: 14px; }
+html body .ccc-news-skel i:nth-child(2) { width: 92%; }
+html body .ccc-news-skel i:nth-child(3) { width: 58%; }
 html body .ccc-news-card.is-skel::after {
   content: "";
   position: absolute;
@@ -9753,7 +9744,7 @@ try {
 
   <section class="ccc-tr ccc-news is-single" id="homeNews" aria-labelledby="homeNewsTitle">
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeNewsTitle">มีอะไรใหม่</h2>
+      <h2 class="ccc-tr-title" id="homeNewsTitle">อัปเดต</h2>
     </div>
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail ccc-news-rail" tabindex="0" role="region" aria-label="ประกาศล่าสุดจากร้าน ปัดซ้ายขวาเพื่อดูรายการถัดไป"><div class="ccc-tr-card ccc-news-card is-skel" aria-hidden="true"><span class="ccc-news-img"></span><span class="ccc-news-skel"><i></i><i></i><i></i></span></div></div>
@@ -16378,8 +16369,7 @@ cccWithData(function (D) {
     if (!window.fetch) { sec.hidden = true; return; }
     const MAX_NEWS = 6;
     const KEEP_DAYS = 30;
-    const TYPE = { web: 'อัปเดตเว็บ', new: 'สินค้าใหม่', restock: 'ของเข้าแล้ว', promo: 'โปรโมชัน' };
-    const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h14.5M13 6l6 6-6 6"></path></svg>';
     const DAY = 86400000;
     function el(tag, cls, text) {
         const e = document.createElement(tag);
@@ -16395,16 +16385,32 @@ cccWithData(function (D) {
         const p = String(iso).split('-');
         return Date.UTC(+p[0], +p[1] - 1, +p[2]);
     }
-    function ago(t, today) {
-        const n = Math.round((today - t) / DAY);
-        if (n <= 0) return 'วันนี้';
-        if (n === 1) return 'เมื่อวาน';
-        if (n < 7) return n + ' วันก่อน';
-        const d = new Date(t);
-        return d.getUTCDate() + ' ' + MON[d.getUTCMonth()];
+    // ภาษาไทยไม่มีเว้นวรรคระหว่างคำ เบราว์เซอร์เลยตัดกลางคำได้ (เช่น กลิต/เตอร์)
+    // ห่อแต่ละช่วงที่คั่นด้วยเว้นวรรคไว้ไม่ให้ตัด ช่วงที่ยาวเกิน 26 ตัวปล่อยตัดปกติกันล้นกล่อง
+    function words(node, text) {
+        String(text).split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w) || w.length > 26) node.appendChild(document.createTextNode(w));
+            else node.appendChild(el('span', 'nw', w));
+        });
+        return node;
     }
-    function card(n, today) {
-        const a = el('article', 'ccc-tr-card ccc-news-card');
+    function card(n) {
+        const ext = !n.page && /^https:\/\//.test(n.link || '');
+        const go = !!n.page || ext;
+        const a = el(go ? 'a' : 'article', 'ccc-tr-card ccc-news-card');
+        if (n.page) {
+            a.href = '#' + n.page;
+            a.addEventListener('click', function (e) {
+                if (typeof window.showPage !== 'function') return;
+                e.preventDefault();
+                window.showPage(n.page);
+            });
+        } else if (ext) {
+            a.href = n.link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+        }
         if (n.image) {
             const box = el('div', 'ccc-news-img');
             const img = el('img');
@@ -16419,29 +16425,15 @@ cccWithData(function (D) {
             a.classList.add('no-img');
         }
         const body = el('div', 'ccc-news-body');
-        const top = el('div', 'ccc-news-top');
-        top.appendChild(el('span', 'ccc-news-type t-' + (TYPE[n.type] ? n.type : 'web'), TYPE[n.type] || TYPE.web));
-        top.appendChild(el('span', 'ccc-news-date', ago(parseDay(n.date), today)));
-        body.appendChild(top);
-        body.appendChild(el('h3', 'ccc-news-title', n.title));
-        if (n.text) body.appendChild(el('p', 'ccc-news-text', n.text));
-        const label = (n.cta || 'ดูรายละเอียด') + ' →';
-        if (n.page) {
-            const b = el('button', 'ccc-news-go', label);
-            b.type = 'button';
-            b.addEventListener('click', function () {
-                if (typeof window.showPage === 'function') window.showPage(n.page);
-                else location.hash = n.page;
-            });
-            body.appendChild(b);
-        } else if (/^https:\/\//.test(n.link || '')) {
-            const l = el('a', 'ccc-news-go', label);
-            l.href = n.link;
-            l.target = '_blank';
-            l.rel = 'noopener noreferrer';
-            body.appendChild(l);
-        }
+        body.appendChild(words(el('h3', 'ccc-news-title'), n.title));
+        if (n.text) body.appendChild(words(el('p', 'ccc-news-text'), n.text));
         a.appendChild(body);
+        if (go) {
+            a.classList.add('has-go');
+            const g = el('span', 'ccc-news-go');
+            g.innerHTML = ARROW;
+            a.appendChild(g);
+        }
         return a;
     }
     function markCard(page) {
@@ -16466,7 +16458,7 @@ cccWithData(function (D) {
         const rail = sec.querySelector('.ccc-news-rail');
         rail.textContent = ''; // เอากล่องโครงออก แทนด้วยประกาศจริง (ความสูงใกล้เคียงกัน หน้าไม่กระโดด)
         list.forEach(function (n) {
-            rail.appendChild(card(n, today));
+            rail.appendChild(card(n));
             if (n.mark && n.page) markCard(n.page);
         });
         sec.classList.toggle('is-single', list.length === 1);
