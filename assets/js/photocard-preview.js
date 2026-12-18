@@ -28,9 +28,6 @@
         draw(c.getContext('2d'), n);
         return `url(${c.toDataURL()})`;
     };
-    const NOISE = svgUrl(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0"/></filter><rect width="200" height="200" filter="url(#n)"/></svg>',
-    );
     let glitter = '';
     const GLITTER = () =>
         glitter ||
@@ -257,6 +254,10 @@
         'radial-gradient(ellipse 64% 46% at clamp(10%, calc(66% + (var(--px,50) - 50) * 1.6%), 90%) clamp(10%, calc(32% + (var(--py,50) - 50) * -1.6%), 90%),#000 0%,#000 22%,rgba(0,0,0,.4) 62%,transparent 100%)',
         'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))',
     ].join(',');
+    /* ด้าน (ตามฟิล์มจริง): มองตรงสีเข้ม คมเกือบเท่าปกติ ไม่มีแสงสะท้อนเป็นจุด ไม่มีลาย
+       พอเอียงเข้ามุมแสง ทั้งใบขึ้นฝ้าขาวนวลกว้างๆ สม่ำเสมอ → ส่วนมืดกลายเป็นเทาอมฟ้า คอนทราสต์ลด */
+    const MATTE_HAZE =
+        'radial-gradient(ellipse 150% 110% at calc(50% + (var(--px,50) - 50) * -1.4%) calc(40% + (var(--py,50) - 50) * 1.4%),rgba(214,220,234,1) 0%,rgba(214,220,234,.9) 50%,rgba(214,220,234,.6) 100%)';
     /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
     const HEART_HUE =
         'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
@@ -270,7 +271,7 @@
         /* การ์ดทุกใบเคลือบร้อนผิวมันวาวอยู่แล้ว ฟิล์มอื่นเคลือบเย็นทับอีกชั้น → มันวาว = ผิวเริ่มต้น */
         none: { label: 'มันวาว', shine: 1 },
         glossy: { short: 'มันวาว', label: 'มันวาว', shine: 1 },
-        matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, tint: () => [NOISE, 'auto', 'overlay', '.55'], filter: MATTE_FILTER },
+        matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, haze: true },
         rainbow: {
             name: 'รุ้ง',
             label: 'ฟิล์มรุ้ง',
@@ -358,6 +359,21 @@
             setMask(p, m, '100% 100%', 'no-repeat');
             sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
             base.style.filter = '';
+            return;
+        }
+        if (c.haze) {
+            t.style.display = '';
+            t.style.background = MATTE_HAZE;
+            t.style.backgroundBlendMode = '';
+            t.style.backgroundSize = '100% 100%';
+            t.style.backgroundPosition = '0 0';
+            t.style.mixBlendMode = 'normal';
+            t.style.opacity = 'calc(.02 + var(--g,0)*.19)';
+            t.style.filter = '';
+            setMask(t, 'none', 'auto', 'repeat');
+            p.style.display = 'none';
+            sh.style.opacity = '0';
+            base.style.filter = 'contrast(calc(.97 - var(--g,0)*.08)) saturate(calc(.95 - var(--g,0)*.32))';
             return;
         }
         if (c.rainbow) {
