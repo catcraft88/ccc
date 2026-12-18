@@ -104,7 +104,7 @@
       "surfaces": ["ผิวมัน", "ผิวด้าน"]
     },
     "sticker": {
-      "title": "สติ๊กเกอร์",
+      "title": "สติกเกอร์",
       "unit": "แผ่น A4",
       "materials": [
         { "label": "มันวาว (Glossy)", "price": 45 },

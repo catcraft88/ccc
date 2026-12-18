@@ -8492,7 +8492,7 @@ html body .ccc-img-wait { opacity: 0; }
 /* หน้าแรก: ลดช่องว่างระหว่างรีวิว Shopee กับท้ายเว็บ */
 html body:has(#index.active) .footer { margin-top: 10px !important; }
 /* ===== หน้าแรก (จอคอม): หมวดหมู่สินค้าเต็มความกว้าง ไม่ชิดซ้าย =====
-   แถวบน: Tattoo กับ Private Print คนละครึ่ง / Print Service 5 ช่องเต็มแถว / Goods ขนาดเท่ากันอยู่กลาง */
+   แถวบน: Tattoo กับ Private Print คนละครึ่ง / Print Service 5 ช่องเต็มแถว / Goods ขนาดเท่ากัน ชิดซ้ายเหมือนแถวอื่น */
 @media (min-width: 1000px) {
   html body #homeProductGroups {
     display: grid;
@@ -8518,7 +8518,7 @@ html body:has(#index.active) .footer { margin-top: 10px !important; }
   html body #homeProductGroups .home-rail > .card { flex: none; width: auto; }
   html body #homeProductGroups > .home-group:has(#hgGoods) .home-rail {
     grid-template-columns: repeat(4, calc((100% - 4 * var(--gap)) / 5));
-    justify-content: center;
+    justify-content: start;
   }
   html body #homeProductGroups .home-rail--single { grid-template-columns: minmax(0, 1fr); }
   html body #homeProductGroups .home-rail--single > .card { aspect-ratio: 2.6 / 1; }
@@ -9246,7 +9246,6 @@ html body .pcx-page .pv-thumb.soon .pcx-thumb-label { opacity: 0.7; }
 /* ===== v89: มีอะไรใหม่ (news.json) + ร้านแนะนำ (friends.json) — หน้าแรก ===== */
 html body .ccc-news { --tr-card: min(88%, 440px); }
 html body .ccc-news.is-single { --tr-card: 100%; }
-@media (min-width: 768px) { html body .ccc-news.is-single { --tr-card: min(100%, 640px); } }
 html body .ccc-news-card {
   display: grid;
   grid-template-columns: 50px minmax(0, 1fr);
@@ -9331,11 +9330,14 @@ html body .home-new {
 }
 
 html body .ccc-shop { --tr-card: min(62%, 220px); }
-@media (min-width: 768px) { html body .ccc-shop { --tr-card: 230px; } }
+@media (min-width: 768px) {
+  html body .ccc-shop { --tr-card: 230px; }
+  html body .ccc-shop-rail { justify-content: safe center; } /* ร้านน้อย: การ์ดอยู่กลาง ตรงกับบรรทัดใต้แถบ · ร้านเยอะจนล้น: เลื่อนได้ปกติ */
+}
 html body .ccc-tr-card.ccc-shop-card { padding: 0; gap: 0; overflow: hidden; }
 html body .ccc-shop-cover {
   position: relative;
-  aspect-ratio: 5 / 2;
+  aspect-ratio: 3 / 1;
   background: linear-gradient(135deg, rgba(167, 148, 230, 0.25), rgba(144, 194, 231, 0.25));
 }
 html body .ccc-shop-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -9343,18 +9345,19 @@ html body .ccc-shop-cover .ccc-fan-cat { z-index: 1; }
 html body .ccc-shop-body {
   display: grid;
   grid-template-columns: 62px minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto auto;
+  align-content: start;
   column-gap: 10px;
   row-gap: 1px;
-  padding: 7px 12px 12px;
+  padding: 6px 12px 12px;
   flex: 1;
 }
 html body .ccc-shop-body > :not(.ccc-shop-logo):not(.ccc-shop-go) { grid-column: 2; }
 html body .ccc-shop-logo {
   grid-column: 1;
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 2;
   align-self: start;
-  margin-top: -32px;
+  margin-top: -38px;
   position: relative;
   width: 62px;
   height: 62px;
@@ -9384,8 +9387,7 @@ html body .ccc-shop-go {
   justify-content: center;
   gap: 6px;
   grid-column: 1 / -1;
-  grid-row: 4;
-  margin-top: 10px;
+  margin-top: 8px;
   min-height: 32px;
   padding: 0 12px;
   border-radius: 999px;
@@ -9436,14 +9438,43 @@ html body .ccc-shop.is-in .ccc-tr-card:nth-child(3) { animation-delay: 0.12s; }
 }
 /* ระยะห่าง: มีอะไรใหม่ชิดส่วนบนและหัวข้อหมวดหมู่สินค้ามากขึ้น */
 html body #homeNews { margin-top: 4px; }
-html body .ccc-shop .ccc-fan-note { margin-top: -8px; }
 html body #homeNews .ccc-tr-rail { margin-bottom: -34px; }
-html body #homeNews + #homeProductCategories { margin-top: 10px; }
+/* หัวข้อ "หมวดหมู่สินค้า" แบบเดียวกับหัวข้อส่วนอื่นของหน้าแรก (ชนะกฎเก่า #index > h2 ที่ใช้ !important) */
+html body #homeProductCategories.home-cat-title {
+  margin: 18px 4px 8px !important;
+  font-size: var(--fs-md) !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  text-align: left;
+  color: var(--v27-heading-soft) !important;
+}
+html body.dark-theme #homeProductCategories.home-cat-title { color: var(--primary) !important; }
+html body #homeNews + #homeProductCategories.home-cat-title { margin-top: 10px !important; }
+/* หัวกลุ่มย่อยเล็กกว่าหัวข้อส่วน ให้ลำดับชั้นชัด */
+html body .home-group-title { font-size: var(--fs-sm); color: var(--text-muted); }
+body.dark-theme .home-group-title { color: var(--text-muted); }
 
 /* เงากล่องในแถบเลื่อนไม่ถูกตัดเป็นขอบเหลี่ยม: ขยายพื้นที่บน/ล่างของแถบให้พอกับเงา (ฟุ้ง ~40px) แล้วดึงระยะคืนด้วย margin ติดลบ
    ระยะห่างของหน้าเท่าเดิม · หัวข้อ/ข้อความใต้แถบยกขึ้นเหนือแถบ จะได้กดลิงก์ได้ */
 html body .ccc-tr-rail { padding-top: 26px; padding-bottom: 42px; margin-top: -20px; margin-bottom: -24px; }
 html body .ccc-tr-head, html body .ccc-ev-sub, html body .ccc-ev-credit, html body .ccc-fan-note { position: relative; z-index: 1; }
+/* ท้ายเว็บ: โลโก้ช่องทางติดต่อ 5 อัน สีเดียว อยู่กลาง */
+html body .footer-social { display: flex; justify-content: center; gap: 6px; margin: 4px 0 2px; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; position: static !important; width: auto !important; }
+html body .footer-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--primary);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+html body .footer-social a:hover { background: rgba(167, 148, 230, 0.14); color: var(--lg-accent-text); }
+html body .footer-social a:active { transform: scale(0.92); }
+html body .footer-social a:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 1px; }
+html body .footer-social svg { width: 22px; height: 22px; display: block; }
 </style>
 <!-- Cloudflare Web Analytics (นับคนเข้าเว็บ ไม่ใช้คุกกี้) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47b6070b39a145528157026d834ab3ba"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -9569,7 +9600,7 @@ try {
         </div>
         <div class="product-menu-section">
           <div class="product-menu-title">Goods</div>
-          <button type="button" onclick="showPage('sticker')" data-target-page="sticker">Sticker | สติ๊กเกอร์</button>
+          <button type="button" onclick="showPage('sticker')" data-target-page="sticker">Sticker | สติกเกอร์</button>
           <button type="button" onclick="showPage('keychain')" data-target-page="keychain">Acrylic Keychain | พวงกุญแจอะคริลิค</button>
           <button type="button" onclick="showPage('minicd')" data-target-page="minicd">Mini CD Keychain | พวงกุญแจซีดีจิ๋ว</button>
           <button type="button" onclick="showPage('roundbadge')" data-target-page="roundbadge">Round Badge | เข็มกลัดวงกลม</button>
@@ -9702,7 +9733,7 @@ try {
         <span class="ccc-review-meta"><strong>PVC Card</strong></span>
       </button>
       <button type="button" class="ccc-review-card" data-review-category="sticker" aria-label="ดูรูปรีวิว Sticker">
-        <span class="ccc-review-cover"><img alt="Sticker" loading="lazy"><span class="ccc-review-cover-placeholder">[ รีวิวสติ๊กเกอร์ ]</span><span class="ccc-review-stack" data-review-badge="sticker" aria-hidden="true"></span></span>
+        <span class="ccc-review-cover"><img alt="Sticker" loading="lazy"><span class="ccc-review-cover-placeholder">[ รีวิวสติกเกอร์ ]</span><span class="ccc-review-stack" data-review-badge="sticker" aria-hidden="true"></span></span>
         <span class="ccc-review-meta"><strong>Sticker</strong></span>
       </button>
       <button type="button" class="ccc-review-card" data-review-category="keychain" aria-label="ดูรูปรีวิว Acrylic Keychain">
@@ -9729,7 +9760,7 @@ try {
     </div>
   </section>
 
-  <h2 id="homeProductCategories" style="text-align:center; color: var(--v27-heading-soft); margin-bottom: 20px; font-family: 'Mitr', sans-serif;">หมวดหมู่สินค้า</h2>
+  <h2 id="homeProductCategories" class="ccc-tr-title home-cat-title">หมวดหมู่สินค้า</h2>
   <div class="home-groups" id="homeProductGroups">
     <section class="home-group" aria-labelledby="hgCosplay">
       <h3 class="home-group-title" id="hgCosplay">Cosplay &amp; Tattoo</h3>
@@ -9775,9 +9806,9 @@ try {
       <h3 class="home-group-title" id="hgGoods">Goods</h3>
       <div class="home-rail">
         <a onclick="showPage('sticker')" class="card">
-          <div class="img-placeholder" data-image="assets/images/home-sticker.webp"><br>[ รูปสติ๊กเกอร์ ]</div>
+          <div class="img-placeholder" data-image="assets/images/home-sticker.webp"><br>[ รูปสติกเกอร์ ]</div>
           <h3>Sticker</h3>
-          <p>สติ๊กเกอร์</p>
+          <p>สติกเกอร์</p>
         </a>
         <a onclick="showPage('keychain')" class="card">
           <div class="img-placeholder" data-image="assets/images/home-keychain.webp"><br>[ รูปพวงกุญแจอะคริลิค ]</div>
@@ -9810,13 +9841,13 @@ try {
 
   <section class="ccc-tr ccc-fan" data-fan-cat="" aria-labelledby="homeFanTitle" hidden>
     <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeFanTitle">Customer Review</h2>
+      <h2 class="ccc-tr-title" id="homeFanTitle">ลูกค้าใช้จริง</h2>
       <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปรีวิวจากลูกค้า ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
     </div>
-    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
+    <p class="ccc-fan-note">ขออนุญาตลูกค้าทุกท่านใช้รูปภาพรีวิว • ท่านใดไม่สะดวกติดต่อร้านมาได้เลยนะคะ</p>
   </section>
 
   <section class="ccc-tr ccc-shop" id="homeShops" aria-labelledby="homeShopsTitle" hidden>
@@ -9826,7 +9857,6 @@ try {
     <div class="ccc-tr-wrap">
       <div class="ccc-tr-rail ccc-shop-rail" tabindex="0" role="region" aria-label="ร้านแนะนำ ปัดซ้ายขวาเพื่อดูร้านถัดไป"></div>
     </div>
-    <p class="ccc-fan-note">สอบถามรายละเอียดกับร้านได้โดยตรง</p>
   </section>
 
   <section class="ccc-tr ccc-ev" id="homeEvents" aria-labelledby="homeEventsTitle" hidden>
@@ -9912,7 +9942,7 @@ try {
         <p class="ccc-last-tip"><b>อยากลอกออก?</b> เช็ดด้วยสำลีชุบเบบี้ออยล์ ออกง่ายที่สุด</p>
       </div>
     </div>
-    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
+    <p class="ccc-fan-note">ขออนุญาตลูกค้าทุกท่านใช้รูปภาพรีวิว • ท่านใดไม่สะดวกติดต่อร้านมาได้เลยนะคะ</p>
   </section>
 
     <section class="ccc-tr ccc-tr--page" data-tr-cat="tattoo" aria-labelledby="tattooTextReviewsTitle" hidden>
@@ -10095,24 +10125,24 @@ try {
 </div>
 
 <div id="sticker" class="page-section pcx-page has-bar">
-  <h1 class="page-title bilingual-title"><span class="title-en">Sticker</span><span class="title-th">สติ๊กเกอร์</span></h1>
+  <h1 class="page-title bilingual-title"><span class="title-en">Sticker</span><span class="title-th">สติกเกอร์</span></h1>
   <div class="pcx">
     <details class="pcx-glass pcx-acc pcx-detail">
-      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">รายละเอียดสินค้า</span><span class="pcx-acc-peek">สติ๊กเกอร์ PP · แผ่น A4</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <dl class="pcx-dl"><div><dt>ประเภท</dt><dd>สติ๊กเกอร์ PP</dd></div><div><dt>ขนาด</dt><dd>แผ่น A4</dd></div><div><dt>ผิว</dt><dd>มันวาว หรือ ด้าน ราคาเดียวกัน</dd></div><div><dt>ไดคัท</dt><dd>ไม่ไดคัท · Kiss Cut · ไดคัท 100%</dd></div><div><dt>เพิ่มเติม</dt><dd>เคลือบฟิล์มเพิ่มได้<br>สั่งจำนวนมากสอบถามราคาพิเศษได้</dd></div></dl>
+      <summary><span class="pcx-acc-head"><span class="pcx-acc-title">รายละเอียดสินค้า</span><span class="pcx-acc-peek">สติกเกอร์ PP · แผ่น A4</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <dl class="pcx-dl"><div><dt>ประเภท</dt><dd>สติกเกอร์ PP</dd></div><div><dt>ขนาด</dt><dd>แผ่น A4</dd></div><div><dt>ผิว</dt><dd>มันวาว หรือ ด้าน ราคาเดียวกัน</dd></div><div><dt>ไดคัท</dt><dd>ไม่ไดคัท · Kiss Cut · ไดคัท 100%</dd></div><div><dt>เพิ่มเติม</dt><dd>เคลือบฟิล์มเพิ่มได้<br>สั่งจำนวนมากสอบถามราคาพิเศษได้</dd></div></dl>
     </details>
     <div class="pcx-grid">
       <div class="pcx-glass pcx-gallery">
         <div class="pcx-stage-wrap">
-          <div class="pcx-stage" aria-label="ตัวอย่างสติ๊กเกอร์">
-            <div class="pcx-slide" data-image="assets/images/sticker-glossy.webp" data-cap="สติ๊กเกอร์มันวาว" data-match="มันวาว (Glossy)" role="button" tabindex="0" aria-label="ขยายรูป สติ๊กเกอร์มันวาว" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปสติ๊กเกอร์มันวาว ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/sticker-matte.webp" data-cap="สติ๊กเกอร์ด้าน" data-match="ด้าน (Matte)" role="button" tabindex="0" aria-label="ขยายรูป สติ๊กเกอร์ด้าน" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปสติ๊กเกอร์ด้าน ]</span></div>
+          <div class="pcx-stage" aria-label="ตัวอย่างสติกเกอร์">
+            <div class="pcx-slide" data-image="assets/images/sticker-glossy.webp" data-cap="สติกเกอร์มันวาว" data-match="มันวาว (Glossy)" role="button" tabindex="0" aria-label="ขยายรูป สติกเกอร์มันวาว" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปสติกเกอร์มันวาว ]</span></div>
+            <div class="pcx-slide" data-image="assets/images/sticker-matte.webp" data-cap="สติกเกอร์ด้าน" data-match="ด้าน (Matte)" role="button" tabindex="0" aria-label="ขยายรูป สติกเกอร์ด้าน" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปสติกเกอร์ด้าน ]</span></div>
           </div>
-          <span class="pcx-count" aria-hidden="true">1/2</span><span class="pcx-cap" aria-hidden="true">สติ๊กเกอร์มันวาว</span>
+          <span class="pcx-count" aria-hidden="true">1/2</span><span class="pcx-cap" aria-hidden="true">สติกเกอร์มันวาว</span>
         </div>
         <div class="pcx-thumbs">
-          <button type="button" class="pcx-thumb on" data-pcx-i="0" aria-label="ดูรูป สติ๊กเกอร์มันวาว"><span class="pcx-thumb-img" data-image="assets/images/sticker-glossy.webp"></span><span class="pcx-thumb-label">มันวาว</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="1" aria-label="ดูรูป สติ๊กเกอร์ด้าน"><span class="pcx-thumb-img" data-image="assets/images/sticker-matte.webp"></span><span class="pcx-thumb-label">ด้าน</span></button>
+          <button type="button" class="pcx-thumb on" data-pcx-i="0" aria-label="ดูรูป สติกเกอร์มันวาว"><span class="pcx-thumb-img" data-image="assets/images/sticker-glossy.webp"></span><span class="pcx-thumb-label">มันวาว</span></button>
+          <button type="button" class="pcx-thumb" data-pcx-i="1" aria-label="ดูรูป สติกเกอร์ด้าน"><span class="pcx-thumb-img" data-image="assets/images/sticker-matte.webp"></span><span class="pcx-thumb-label">ด้าน</span></button>
         </div>
       </div>
       <div class="content-box pcx-glass pcx-order"></div>
@@ -10268,7 +10298,7 @@ try {
     </details>
     <h2 class="prl-cat">Goods</h2>
     <details class="lg-glass pcx-acc pcx-prices prl-item">
-      <summary><span class="prl-ic" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><path d="M128,24a104,104,0,1,0,30.57,203.43,7.9,7.9,0,0,0,3.3-2l63.57-63.57a8,8,0,0,0,2-3.31A104.09,104.09,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm82.92,60c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8ZM164,120a12,12,0,1,1,12-12A12,12,0,0,1,164,120Z"/></svg></span><span class="pcx-acc-head"><span class="pcx-acc-title">สติ๊กเกอร์</span><span class="pcx-acc-peek">Sticker</span></span><span class="prl-from" data-prl-from="sticker"></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <summary><span class="prl-ic" aria-hidden="true"><svg viewBox="0 0 256 256" focusable="false"><path d="M128,24a104,104,0,1,0,30.57,203.43,7.9,7.9,0,0,0,3.3-2l63.57-63.57a8,8,0,0,0,2-3.31A104.09,104.09,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm82.92,60c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8ZM164,120a12,12,0,1,1,12-12A12,12,0,0,1,164,120Z"/></svg></span><span class="pcx-acc-head"><span class="pcx-acc-title">สติกเกอร์</span><span class="pcx-acc-peek">Sticker</span></span><span class="prl-from" data-prl-from="sticker"></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <table class="pcx-table" data-price-table="sticker"></table>
       <div class="prl-go"><button type="button" class="prl-link" onclick="showPage('sticker')">ดูรายละเอียด / สั่งซื้อ ›</button></div>
     </details>
@@ -10633,7 +10663,7 @@ try {
 <footer class="footer">
 <div class="footer-card lg-glass">
   <div class="footer-brand">CCC<i class="neko">猫</i> Cat Craft Custom</div>
-  <div class="footer-desc">รับผลิต<span style="white-space:nowrap">แทททู</span><span style="white-space:nowrap">ชั่วคราว</span> <span style="white-space:nowrap">บริการ</span><span style="white-space:nowrap">พิมพ์</span><span style="white-space:nowrap">รูปภาพ</span> <span style="white-space:nowrap">โพลารอยด์</span> และ<span style="white-space:nowrap">อื่นๆ</span> อีก<span style="white-space:nowrap">มากมาย</span></div>
+  <nav class="footer-social" aria-label="ช่องทางติดต่อร้าน"><a href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer" aria-label="Facebook (เปิดแท็บใหม่)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://line.me/R/ti/p/@496czvao" target="_blank" rel="noopener noreferrer" aria-label="LINE (เปิดแท็บใหม่)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://shopee.co.th/shop/66062662" target="_blank" rel="noopener noreferrer" aria-label="Shopee (เปิดแท็บใหม่)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"/></svg></a><a href="https://www.instagram.com/ccc.craft" target="_blank" rel="noopener noreferrer" aria-label="Instagram (เปิดแท็บใหม่)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@ccc.craft" target="_blank" rel="noopener noreferrer" aria-label="TikTok (เปิดแท็บใหม่)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></nav>
   <div class="footer-copy">© <span id="ccYear">2022–2026</span> <span style="white-space:nowrap">CCC 猫 Cat Craft Custom.</span> <span style="white-space:nowrap">All rights reserved.</span><br>Do not copy or reuse without permission.</div>
 </div>
 </footer>
@@ -12283,7 +12313,7 @@ cccWithData(function (D) {
         return `
             <h3>เพิ่มลงรายการสั่งซื้อ</h3>
             <div class="order-choice-section">
-                <div class="order-choice-title">ชนิดสติ๊กเกอร์</div>
+                <div class="order-choice-title">ชนิดสติกเกอร์</div>
                 ${choiceButtons(
                     'materialIndex',
                     stickerMaterialOptions.map((v) => ({
@@ -14803,7 +14833,7 @@ cccWithData(function (D) {
         {
             id: 'sticker',
             title: 'Sticker',
-            th: 'สติ๊กเกอร์',
+            th: 'สติกเกอร์',
             legacy: 'assets/images/review-sticker.webp',
         },
         {
@@ -15611,7 +15641,7 @@ cccWithData(function (D) {
                 empty.setAttribute('role', 'presentation');
                 // แมวเด้งแค่ครั้งแรกที่ค้นหาไม่เจอ ไม่เด้งซ้ำทุกตัวอักษรที่พิมพ์
                 empty.innerHTML = (window.cccConfusedCat ? window.cccConfusedCat('', render.wasEmpty) : '') +
-                    '<span><strong>ไม่พบสินค้าที่ตรงกัน</strong>ลองพิมพ์คำอื่น เช่น แทททู, โฟโต้การ์ด หรือสติ๊กเกอร์</span>';
+                    '<span><strong>ไม่พบสินค้าที่ตรงกัน</strong>ลองพิมพ์คำอื่น เช่น แทททู, โฟโต้การ์ด หรือสติกเกอร์</span>';
                 list.appendChild(empty);
                 render.wasEmpty = true;
                 return;
@@ -16783,7 +16813,8 @@ cccWithData(function (D) {
 /* ข้อความอ้างอิงเล็กๆ ใต้แถบ (เครดิตงานคอส / ขออนุญาตใช้รูปรีวิว):
    บรรทัดเดียว และปรับขนาดตัวอักษรให้เต็มความกว้างกล่องพอดี (สูงสุด 12px บนจอกว้าง) */
 (function () {
-    const MAX = 12, BASE = 10;
+    const BASE = 10;
+    function maxFs() { return window.innerWidth < 768 ? 14 : 12; } // มือถือ: ให้บรรทัดเต็มความกว้างจอ
     const els = Array.prototype.slice.call(document.querySelectorAll('.ccc-ev-credit, .ccc-fan-note'));
     if (!els.length) return;
     function fit(el) {
@@ -16794,7 +16825,7 @@ cccWithData(function (D) {
         const need = el.getBoundingClientRect().width;
         el.style.width = '';
         if (!need) return;
-        const fs = Math.min(MAX, Math.floor(BASE * avail / need * 10) / 10);
+        const fs = Math.min(maxFs(), Math.floor(BASE * avail / need * 10) / 10);
         el.style.fontSize = fs + 'px';
         el._fitKey = avail + '|' + el.textContent;
     }
