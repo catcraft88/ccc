@@ -227,9 +227,9 @@ window.cccWithData = function (fn) {
   --bg-color: #fbfaff;
   --glass-bg: rgba(255, 255, 255, 0.85);
   --glass-border: rgba(255, 255, 255, 0.5);
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 22px;
+  --r-sm: 13px;
+  --r-md: 18px;
+  --r-lg: 26px;
   --r-pill: 999px;
   --fs-xs: 11px;
   --fs-sm: 12px;
@@ -483,7 +483,7 @@ nav ul li a.active-nav {
 }
 .product-menu-section {
   border: 1px solid rgba(167, 148, 230, 0.13);
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -994,7 +994,7 @@ nav ul li a.active-nav {
   overflow: hidden !important;
   isolation: isolate;
   border: 1px solid transparent !important;
-  border-radius: var(--r-md) !important;
+  border-radius: var(--r-sm) !important;
   outline: 0 !important;
   background: rgba(255, 255, 255, 0.52) !important;
   color: #625a7a !important;
@@ -1136,7 +1136,7 @@ body.dark-theme .product-menu-section {
   .product-menu-section {
     padding: 10px !important;
     gap: 6px !important;
-    border-radius: var(--r-md) !important;
+    border-radius: var(--r-sm) !important;
   }
   .product-menu-title {
     font-size: var(--fs-base) !important;
@@ -2882,9 +2882,6 @@ body.dark-theme .ccc-review-stack {
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 :root {
-  --r-sm: 13px;
-  --r-md: 18px;
-  --r-lg: 26px;
   --text-muted: #675f7a;
   --lg-blur: blur(20px) saturate(1.55);
   --lg-blur-soft: blur(14px) saturate(1.3);
@@ -3387,7 +3384,7 @@ html body .pcx-page .pcx-thumbs::-webkit-scrollbar {
   min-width: 0;
   box-sizing: border-box;
   padding: 5px !important;
-  border-radius: 18px;
+  border-radius: var(--r-lg);
   text-align: center;
   border-color: rgba(167, 148, 230, 0.12) !important;
   box-shadow: var(--shadow-soft) !important;
@@ -3399,7 +3396,7 @@ html body .pcx-page .pcx-thumbs::-webkit-scrollbar {
   margin: 0 0 7px !important;
   padding: 0 !important;
   border-width: 1px !important;
-  border-radius: 14px !important;
+  border-radius: calc(var(--r-lg) - 5px) !important;
   background-size: cover;
   background-position: center;
   border-style: solid !important;
@@ -3475,13 +3472,13 @@ body.dark-theme .home-rail > .card p {
   min-width: 0;
   box-sizing: border-box;
   padding: 5px;
-  border-radius: 18px;
+  border-radius: var(--r-lg);
   text-align: center;
   overflow: hidden;
 }
 .ccc-review-rail > .ccc-review-card .ccc-review-cover {
   aspect-ratio: 1.6/1;
-  border-radius: 14px;
+  border-radius: calc(var(--r-lg) - 5px);
 }
 .ccc-review-rail > .ccc-review-card .ccc-review-meta {
   padding: 7px 6px 4px;
@@ -3897,7 +3894,7 @@ body.dark-theme .hsr-item[aria-selected="true"] {
   right: 0;
   top: calc(100% + 8px);
   box-sizing: border-box;
-  border-radius: 22px;
+  border-radius: var(--r-lg);
   padding: 6px 6px 8px;
   background: rgba(255, 255, 255, 0.985);
   border: 1px solid rgba(167, 148, 230, 0.2);
@@ -4155,7 +4152,7 @@ body.dark-theme .home-top-cat {
   aspect-ratio: 3/4;
   padding: 0;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   text-align: center;
   background: linear-gradient(160deg, rgba(224, 216, 250, 0.95), rgba(214, 235, 250, 0.9));
@@ -4530,7 +4527,7 @@ html body .pcx-page .pcx-stage {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
-  border-radius: calc(var(--r-lg) - 8px);
+  border-radius: calc(var(--r-lg) - 10px);
 }
 html body .pcx-page .pcx-slide {
   flex: 0 0 100%;
@@ -5992,7 +5989,7 @@ html body.dark-theme .lg-glass::after {
     max-width: none;
     margin: 0;
     max-height: calc(100dvh - 164px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-    border-radius: 30px;
+    border-radius: var(--r-lg);
     transform-origin: var(--ox, 50%) calc(100% + 40px);
     transform: translateY(24px) scale(0.2, 0.25);
     opacity: 0;
@@ -6166,7 +6163,7 @@ html body .lg-sub {
   margin: 24px 4px 12px;
 }
 html body .lg-hero {
-  border-radius: 28px;
+  border-radius: var(--r-lg);
   padding: 12px;
 }
 html body .lg-cta {
@@ -6230,7 +6227,7 @@ html body .lg-lg svg {
   height: 34px;
 }
 html body .lg-chan {
-  border-radius: 28px;
+  border-radius: var(--r-lg);
   padding: 16px 12px 10px;
 }
 html body .lg-apps {
@@ -6244,7 +6241,7 @@ html body .lg-app {
   align-items: center;
   gap: 7px;
   padding: 6px 4px 8px;
-  border-radius: 20px;
+  border-radius: calc(var(--r-lg) - 12px);
   text-decoration: none;
   color: inherit;
   text-align: center;
@@ -6318,7 +6315,7 @@ html body .lg-copy {
   min-height: 44px;
   padding: 0 14px;
   margin: 0;
-  border-radius: 16px;
+  border-radius: var(--r-sm);
   border: 0;
   cursor: pointer;
   font: 500 14px/1 "Mitr", sans-serif;
@@ -6416,7 +6413,7 @@ html body .lg-topic {
   gap: 8px;
   padding: 14px;
   margin: 0;
-  border-radius: 24px;
+  border-radius: var(--r-lg);
   border: 0;
   text-align: left;
   cursor: pointer;
@@ -6431,7 +6428,7 @@ html body .lg-topic:active {
 html body .lg-ti {
   width: 44px;
   height: 44px;
-  border-radius: 15px;
+  border-radius: calc(var(--r-lg) - 12px);
   display: grid;
   place-items: center;
   background: var(--tint);
@@ -6462,7 +6459,7 @@ html body .lg-q:focus-visible {
 html body .lg-guide {
   margin-top: 12px;
   padding: 16px 16px 6px;
-  border-radius: 24px;
+  border-radius: var(--r-lg);
 }
 html body .lg-guide[hidden] {
   display: none;
@@ -6513,7 +6510,7 @@ html body .lg-guide li::before {
 html body .lg-qa {
   background: var(--lg-fill-card);
   border: 1px solid var(--lg-edge);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   margin-bottom: 10px;
   box-shadow:
     var(--lg-spec-sm),
@@ -6535,7 +6532,7 @@ html body .lg-q {
   cursor: pointer;
   font: 500 16px/1.4 "Mitr", sans-serif;
   color: var(--text-main);
-  border-radius: 20px;
+  border-radius: inherit;
 }
 html body .lg-dot {
   flex: none;
@@ -6750,7 +6747,7 @@ html body .lg-contact .lg-cta a {
   overflow: hidden;
   min-height: 62px;
   padding: 0 12px;
-  border-radius: 22px;
+  border-radius: var(--r-sm);
   border: 1px solid rgba(255, 255, 255, 0.75);
   -webkit-backdrop-filter: blur(14px) saturate(170%);
   backdrop-filter: blur(14px) saturate(170%);
@@ -6868,7 +6865,7 @@ body.dark-theme .ccx { filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
 .ccx-pop .ccx-q { animation: ccxPop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both, ccxQ 2.8s ease-in-out 0.6s infinite; }
 @keyframes ccxQ { 0%, 100% { transform: translateY(0) rotate(-6deg); } 25% { transform: translateY(-6px) rotate(8deg); } 50% { transform: translateY(-2px) rotate(-4deg); } 75% { transform: translateY(-7px) rotate(6deg); } }
 @keyframes ccxPop { from { opacity: 0; transform: scale(0) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(-6deg); } }
-.cart-empty.ccx-empty { display: flex; flex-direction: column; align-items: center; padding: 14px 16px 18px; border-radius: 20px; }
+.cart-empty.ccx-empty { display: flex; flex-direction: column; align-items: center; padding: 14px 16px 18px; border-radius: var(--r-sm); }
 .ccx-empty .ccx-cart { width: 150px; }
 .ccx-empty p { margin: 6px 0 12px; line-height: 1.7; }
 .ccx-empty strong { display: block; color: var(--text-main); font: 600 16px/1.4 "Mitr", sans-serif; }
@@ -6888,7 +6885,7 @@ html body .lg-empty.ccx-row[hidden] { display: none; }
 /* คัดลอกแล้ว: แมวแพ็กกล่อง */
 .ccx-done {
   display: flex; align-items: center; justify-content: center; gap: 12px;
-  margin-top: 14px; padding: 12px 14px; border-radius: 20px;
+  margin-top: 14px; padding: 12px 14px; border-radius: var(--r-sm);
   background: linear-gradient(135deg, rgba(167, 148, 230, 0.14), rgba(255, 190, 210, 0.14));
 }
 .ccx-done[hidden] { display: none; }
@@ -7170,7 +7167,7 @@ html body .lg-allq {
   margin: 10px 0 0;
   padding: 12px 18px 12px 14px;
   border: 0;
-  border-radius: 24px;
+  border-radius: var(--r-lg);
   text-align: left;
   font: inherit;
   color: inherit;
@@ -7436,7 +7433,7 @@ html body .cg-btn {
   min-height: 58px;
   margin: 0;
   padding: 0 12px;
-  border-radius: 20px;
+  border-radius: var(--r-sm);
   border: 1px solid rgba(255, 255, 255, 0.75);
   font: 500 15px/1.2 "Mitr", sans-serif;
   text-align: left;
@@ -7565,16 +7562,16 @@ html body #orderPanel1.is-cart-empty .order-step-nav,
 html body #orderPanel1.is-cart-empty .order-cart-actions { display: none !important; }
 /* v78: แถบเพิ่มลงรายการ (หน้าสินค้า): ปิดอยู่ = แคปซูลโค้งมนเต็ม, เปิดรายละเอียด = มุมโค้งมน */
 html body .pcx-page .pcx-bar { border-radius: 999px !important; padding-left: 22px !important; }
-html body .pcx-page .pcx-bar.open { border-radius: 28px !important; padding-left: 18px !important; }
+html body .pcx-page .pcx-bar.open { border-radius: var(--r-lg) !important; padding-left: 18px !important; }
 @media (min-width: 768px) {
   html body .pcx-page .pcx-bar { padding: 10px 10px 10px 26px !important; }
-  html body .pcx-page .pcx-bar.open { padding-left: 22px !important; border-radius: 30px !important; }
+  html body .pcx-page .pcx-bar.open { padding-left: 22px !important; border-radius: var(--r-lg) !important; }
 }
 /* v79: ช่อง "วางที่อยู่" (ขั้นที่ 4) */
 html body .addr-paste {
   margin: 4px 0 18px;
   padding: 14px 14px 12px;
-  border-radius: 22px;
+  border-radius: var(--r-sm);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(240, 234, 255, 0.42));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(167, 148, 230, 0.28), 0 8px 22px rgba(80, 60, 160, 0.08);
 }
@@ -7764,7 +7761,7 @@ html body .ccc-ev-logo {
   height: 84px;
   margin: -2px -3px 2px;
   padding: 8px 12px;
-  border-radius: 12px;
+  border-radius: calc(var(--r-lg) - 9px);
   background: #fff; /* โลโก้งานออกแบบมาบนพื้นขาว ใช้พื้นขาวทั้งโหมดสว่างและมืด */
   box-shadow: inset 0 0 0 1px rgba(167, 148, 230, 0.14);
   overflow: hidden;
@@ -7943,7 +7940,7 @@ html body .ccc-last-card {
   display: grid;
   gap: 12px;
   padding: 12px;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   background: var(--tr-fill, rgba(255, 255, 255, 0.72));
   border: 1px solid var(--lg-edge);
   box-shadow: var(--lg-spec), 0 4px 12px rgba(70, 50, 140, 0.1);
@@ -7957,7 +7954,7 @@ html body .ccc-last-photo {
   display: block;
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   background: none;
   cursor: zoom-in;
@@ -8104,7 +8101,7 @@ html body .ccc-tr-card {
   min-width: 0;
   box-sizing: border-box;
   padding: 10px 13px;
-  border-radius: 18px;
+  border-radius: var(--r-lg);
   background: var(--tr-fill, rgba(255, 255, 255, 0.72));
   border: 1px solid var(--lg-edge);
   box-shadow: var(--lg-spec), 0 4px 12px rgba(70, 50, 140, 0.1);
@@ -8176,7 +8173,7 @@ html body .ccc-tr-pic {
   margin: -2px -2px -2px auto;
   padding: 0;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: calc(var(--r-lg) - 9px);
   border: 1px solid var(--lg-edge);
   background: rgba(167, 148, 230, 0.16);
   box-shadow: 0 2px 8px rgba(70, 50, 140, 0.14);
@@ -8531,7 +8528,7 @@ html body:has(#index.active) .footer { margin-top: 10px !important; }
 html body .footer-card.lg-glass,
 html body.dark-theme .footer-card.lg-glass {
   border: 0;
-  border-radius: 28px;
+  border-radius: var(--r-lg);
   background: linear-gradient(160deg, var(--lgx-tint), var(--lgx-tint2));
   box-shadow:
     var(--lgx-shadow),
@@ -8562,7 +8559,7 @@ html body #prices .prl-top {
   gap: 10px;
   min-height: 54px;
   padding: 7px 7px 7px 18px;
-  border-radius: 27px;
+  border-radius: var(--r-lg);
   margin-bottom: 4px;
   color: var(--lgx-icon);
 }
@@ -8662,14 +8659,14 @@ html body #prices .prl-go { display: flex; justify-content: flex-end; padding: 6
 html body #prices .prl-foot {
   margin: 8px 0 0;
   padding: 12px;
-  border-radius: 28px;
+  border-radius: var(--r-lg);
 }
 html body #prices .prl-ship { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 html body #prices .prl-ship > div {
   display: flex;
   flex-direction: column;
   padding: 10px 14px 12px;
-  border-radius: 20px;
+  border-radius: calc(var(--r-lg) - 12px);
   background: linear-gradient(140deg, rgba(226, 217, 255, 0.85), rgba(196, 180, 245, 0.55));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
@@ -8706,7 +8703,7 @@ html body #prices .prl-order {
   width: 100%;
   min-height: 52px;
   border: 0;
-  border-radius: 20px;
+  border-radius: calc(var(--r-lg) - 12px);
   background: linear-gradient(135deg, #a794e6, #7b66cf);
   color: #fff;
   font: 500 17px/1 "Mitr", sans-serif;
@@ -8717,6 +8714,464 @@ html body #prices .prl-order {
     0 10px 22px rgba(110, 80, 200, 0.28);
   transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
+
+/* ===== v86: กระจกแบบผสม — ใช้พื้นและความเบลอเดิม (อ่านง่าย) + ขอบสะท้อนแสงบาง สว่างมุมบนซ้าย/อ่อนมุมล่างขวา
+   + แสงเรืองด้านในขอบ (ให้รู้สึกว่ากระจกมีความหนา) + ปุ่มในแถบพองตอนกด =====
+   ชิ้นที่ลอย (หัวเว็บ แถบล่าง แถบราคา เมนู) ใช้สูตรเต็ม · กล่องเนื้อหาใช้แบบเบา */
+html body {
+  --lgm-rim: inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.95), inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+  --lgm-rim-soft: inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.9), inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.3);
+  --lgm-glow: inset 0 0 14px rgba(255, 255, 255, 0.4), inset 0 -12px 20px -14px rgba(110, 90, 190, 0.18);
+  --lgm-glow-soft: inset 0 0 20px rgba(255, 255, 255, 0.28);
+  --lgm-drop: 0 10px 30px rgba(70, 50, 140, 0.14), 0 2px 6px rgba(70, 50, 140, 0.07);
+  --lgm-drop-soft: 0 10px 30px rgba(60, 40, 110, 0.09);
+  --lgm-float: var(--lgm-rim), var(--lgm-glow), var(--lgm-drop);
+  --lgm-box: var(--lgm-rim-soft), var(--lgm-glow-soft), var(--lgm-drop-soft);
+}
+html body.dark-theme {
+  --lgm-rim: inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.3), inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.1),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --lgm-rim-soft: var(--lgm-rim);
+  --lgm-glow: inset 0 0 14px rgba(255, 255, 255, 0.05);
+  --lgm-glow-soft: inset 0 0 14px rgba(255, 255, 255, 0.05);
+  --lgm-drop: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --lgm-drop-soft: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+html body header,
+html body #bottomNav,
+html body .pcx-page .pcx-bar,
+html body .lg-sheet,
+html body .product-menu,
+html body .header-search-results {
+  border-color: transparent !important;
+  box-shadow: var(--lgm-float) !important;
+}
+html body .lg-glass,
+html body .pcx-page .pcx-glass,
+html body .content-box,
+html body .order-builder-box,
+html body .footer-card,
+html body .lg-qa,
+html body .ccc-tr-card {
+  border-color: transparent !important;
+  box-shadow: var(--lgm-box) !important;
+}
+/* ปุ่มในแถบเมนูล่าง: ตอนกด "พอง" และสว่างขึ้นแบบหยดน้ำ แทนการยุบ */
+html body #bottomNav .lg-nav-item:active {
+  transform: scale(1.08);
+  filter: brightness(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #bottomNav .lg-nav-item:active { transform: none; }
+}
+/* ===== v87: พรีวิวการ์ด (หน้าโฟโต้การ์ด) — การ์ดหมุน/พลิกได้ ลองใส่รูปของตัวเอง ดูฟิล์มแต่ละแบบ
+   สคริปต์อยู่ที่ assets/js/photocard-preview.js (โหลดเมื่อเปิดหน้าโฟโต้การ์ดเท่านั้น) ===== */
+html body .pcx-page .pv-stage {
+  position: relative;
+  aspect-ratio: 5/4;
+  display: grid;
+  place-items: center;
+  perspective: 1800px;
+  container-type: size;
+  overflow: visible;
+  border-radius: calc(var(--r-lg) - 10px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  outline: 0;
+}
+@media (max-width: 600px) {
+  html body .pcx-page .pv-stage { aspect-ratio: 1/1.08; }
+}
+html body .pcx-page .pv-stage:focus-visible { box-shadow: 0 0 0 3px var(--lg-focus); }
+html body .pcx-page .pv-stage.edit { cursor: move; }
+html body .pcx-page .pv-stage.drop { box-shadow: inset 0 0 0 3px var(--primary); }
+/* เงาใต้การ์ด */
+html body .pcx-page .pv-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4cqh;
+  width: 42cqh;
+  height: 4cqh;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(60, 40, 110, 0.25), transparent);
+  pointer-events: none;
+}
+/* การ์ด 5.5 × 8.5 cm มุมมน 0.5 cm หนา 300 แกรม (ขยายความหนาให้เห็นชัดขึ้นราว 2 เท่า) */
+.pv-card {
+  --rad: 9.09% / 5.88%;
+  --t: 0.9cqh;
+  position: relative;
+  height: 86cqh;
+  aspect-ratio: 55/85;
+  transform-style: preserve-3d;
+}
+.pv-card.snap { transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pv-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--rad);
+  background: #fff;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 16px 34px rgba(60, 40, 110, 0.22), 0 2px 6px rgba(60, 40, 110, 0.12);
+}
+.pv-front { transform: translateZ(calc(var(--t) / 2)); }
+.pv-back { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
+.pv-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rad);
+  background: #e9e5ef;
+  transform: translateZ(calc(var(--t) * (var(--k) / 7 - 0.5)));
+  pointer-events: none;
+}
+.pv-edge.out { background: #d9d3e3; }
+.pv-base { position: absolute; inset: 0; overflow: hidden; }
+.pv-base > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.pv-base > img.fill { width: 100%; height: 100%; object-fit: cover; transform: none; }
+.pv-tint,
+.pv-pat,
+.pv-shine,
+.pv-wm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pv-tint,
+.pv-pat { background-position: calc(var(--px, 50) * 1%) calc(var(--py, 50) * 1%); }
+/* แสงสะท้อนบนฟิล์ม: ค่อยๆ เลื่อนตามมุมที่เอียง */
+.pv-shine {
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 42%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.28) 58%, transparent 70%);
+  background-size: 260% 260%;
+  background-position: calc(var(--px, 50) * 1%) calc(var(--py, 50) * 1%);
+  mix-blend-mode: soft-light;
+}
+.pv-face.coat-none .pv-tint,
+.pv-face.coat-none .pv-pat { display: none; }
+/* ลายน้ำ: ขึ้นเฉพาะด้านที่เป็นรูปของลูกค้า */
+.pv-wm { inset: -10%; display: none; }
+.pv-face.wm .pv-wm { display: block; }
+/* ระยะปลอดภัย (ตอนจัดรูป) */
+.pv-guide {
+  position: absolute;
+  inset: 3.53% 5.45%;
+  border: 1.5px dashed var(--accent);
+  border-radius: 4.08% / 2.53%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.pv-guide span {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--accent);
+}
+.pv-stage.edit .pv-guide { opacity: 1; }
+.pv-blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  line-height: 1.5;
+  font-size: 12px;
+  color: #b3abc4;
+}
+.pv-blank small { display: block; margin-top: 70px; font-size: 10px; color: #c3bcd2; }
+/* ไอคอนใส่รูปกลางการ์ด: ขาวเรือง (ไม่มีกรอบ) */
+html body .pcx-page .pv-up {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  animation: pvGlow 1.8s ease-in-out infinite;
+}
+html body .pcx-page .pv-up:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--lg-focus); }
+.pv-up svg {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 1px 2px rgba(40, 20, 80, 0.55)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+}
+html body .pcx-page .pv-up.corner {
+  left: auto;
+  top: auto;
+  right: 3%;
+  bottom: 2%;
+  width: 44px;
+  height: 44px;
+  transform: none;
+  animation: none;
+  opacity: 0.85;
+}
+.pv-up.corner svg { width: 22px; height: 22px; }
+html body .pcx-page .pv-back .pv-up { color: #a794e6; }
+.pv-back .pv-up svg { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
+@keyframes pvGlow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+/* ข้อความชวน "ลองใส่รูปของคุณ": ขึ้นทุกครั้งจนกว่าลูกค้าจะเคยใส่รูป */
+.pv-try {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 32px);
+  z-index: 4;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(40, 20, 80, 0.55), 0 0 10px rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  animation: pvGlow 1.8s ease-in-out infinite;
+  transition: opacity 0.4s;
+}
+.pv-try.hide { opacity: 0 !important; animation: none; }
+/* เตือนเฉพาะตอนรูปเล็กจนพิมพ์ไม่คม */
+.pv-low {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 12px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+  color: #9b2c2c;
+  background: rgba(255, 240, 240, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.pv-low[hidden] { display: none !important; }
+/* ชื่อฟิล์มใต้การ์ด */
+html body .pcx-page .pv-cap {
+  display: block;
+  margin: 6px auto 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+/* แถบเครื่องมือใต้การ์ด: แคปซูลกระจกแบบแถบเมนูล่าง ปุ่มที่ควรกดต่อจะยืดพร้อมคำ */
+.pv-dock { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+html body .pcx-page .pv-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.26));
+  -webkit-backdrop-filter: blur(14px) saturate(1.9) brightness(1.04);
+  backdrop-filter: blur(14px) saturate(1.9) brightness(1.04);
+  box-shadow: var(--lgm-float);
+}
+html body.dark-theme .pcx-page .pv-bar { background: linear-gradient(160deg, rgba(60, 52, 96, 0.62), rgba(34, 30, 56, 0.5)); }
+html body .pcx-page .pv-tb {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  min-width: 46px;
+  max-width: 240px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lgx-icon);
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    max-width 0.5s cubic-bezier(0.34, 1.3, 0.5, 1),
+    min-width 0.5s cubic-bezier(0.34, 1.3, 0.5, 1),
+    padding 0.5s cubic-bezier(0.34, 1.3, 0.5, 1),
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s,
+    opacity 0.25s,
+    transform 0.2s;
+}
+.pv-tb-ic { display: grid; place-items: center; flex: none; width: 22px; height: 22px; }
+.pv-tb-ic svg { display: block; }
+.pv-tb-lb {
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  padding-block: 2px;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: max-width 0.5s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.3s, margin 0.5s;
+}
+html body .pcx-page .pv-tb.x {
+  padding: 0 18px 0 14px;
+  color: var(--lgx-icon-on);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 1px 1px 0 -0.5px #fff, inset 0 0 8px rgba(255, 255, 255, 0.6), 0 3px 10px rgba(70, 50, 140, 0.12);
+}
+html body.dark-theme .pcx-page .pv-tb.x { background: rgba(255, 255, 255, 0.16); box-shadow: inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.3); }
+.pv-tb.x .pv-tb-lb { max-width: 150px; margin-left: 8px; opacity: 1; }
+html body .pcx-page .pv-tb.on {
+  color: #fff;
+  background: var(--primary);
+  box-shadow: inset 1px 1px 0 -0.5px rgba(255, 255, 255, 0.7), inset 0 0 8px rgba(255, 255, 255, 0.25), 0 4px 14px rgba(120, 90, 220, 0.35);
+}
+html body .pcx-page .pv-tb.gone {
+  max-width: 0;
+  min-width: 0;
+  padding: 0;
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+/* ตอนกด "พอง" และสว่างขึ้นแบบหยดน้ำ */
+html body .pcx-page .pv-tb:active { transform: scale(1.08); filter: brightness(1.08); }
+@media (hover: hover) {
+  html body .pcx-page .pv-tb:not(.x):not(.on):hover { background: rgba(255, 255, 255, 0.55); }
+}
+html body .pcx-page .pv-tb:focus-visible { outline: 2px solid var(--lg-focus); outline-offset: 2px; }
+/* แถบซูม: อยู่ในแถบเดียวกัน ยืดออกตอนจัดรูป (ปุ่มรีเซ็ต/พลิกหดหายแทน ความสูงไม่เปลี่ยน) */
+.pv-zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 190px;
+  min-width: 0;
+  max-width: 200px;
+  height: 46px;
+  padding: 0 10px 0 12px;
+  overflow: hidden;
+  transition: max-width 0.5s cubic-bezier(0.34, 1.3, 0.5, 1), padding 0.5s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.3s;
+}
+.pv-zoom.gone { max-width: 0; padding: 0; opacity: 0; pointer-events: none; }
+.pv-zl { font-size: 18px; font-weight: 600; line-height: 1; color: var(--lgx-icon-on); user-select: none; }
+html body .pcx-page .pv-zoom input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 6px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--lg-edge);
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--primary-light), var(--secondary-light));
+  box-shadow: none;
+  touch-action: none;
+}
+html body .pcx-page .pv-zoom input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(60, 40, 110, 0.2);
+}
+html body .pcx-page .pv-zoom input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-card.snap { transition: none; }
+  html body .pcx-page .pv-up,
+  .pv-try { animation: none; }
+  html body .pcx-page .pv-up { opacity: 0.9; }
+}
+.pv-help { margin: 8px 6px 0; text-align: center; line-height: 1.5; font-size: var(--fs-xs); color: var(--text-muted); }
+.pv-help[hidden] { display: none; }
+/* รูปย่อฟิล์ม: การ์ดจิ๋วที่มีเอฟเฟกต์จริง บนพื้นเข้มกลางๆ ให้เห็นความต่างชัด */
+.pv-thead { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 4px 0; }
+html body .pcx-page .pv-thead .pcx-label { margin: 0; }
+.pv-thead small { font-size: var(--fs-xs); color: var(--text-muted); }
+.pv-thumb .pcx-thumb-img { position: relative; overflow: hidden; }
+.pv-sw { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.pv-sw .pv-base { background: linear-gradient(160deg, #4a4560, #211e2e); }
+.pv-thumb[data-coat="glossy"] .pv-shine {
+  opacity: 1 !important;
+  mix-blend-mode: normal;
+  background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.65) 46%, rgba(255, 255, 255, 0.15) 54%, transparent 66%);
+}
+.pv-thumb[data-coat="matte"] .pv-base { background: linear-gradient(160deg, #77728a, #56516a); }
+/* ฟิล์ม/ฟอยล์ที่พรีวิวยังไม่พร้อม: ขึ้น "รออัปเดต" (ยังสั่งได้ตามปกติในกล่องสั่งซื้อ) */
+html body .pcx-page .pv-thumb.soon { cursor: default; }
+.pv-thumb.soon .pv-sw .pv-base { background: linear-gradient(160deg, #d9d3e6, #bfb6d4); }
+html body.dark-theme .pv-thumb.soon .pv-sw .pv-base { background: linear-gradient(160deg, #4a4560, #3a3550); }
+.pv-soon-tag {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(40, 20, 80, 0.45);
+}
+html body .pcx-page .pv-thumb.soon .pcx-thumb-label { opacity: 0.7; }
+.pv-tsep { flex: none; align-self: stretch; width: 1px; margin: 6px 2px 22px; background: rgba(120, 100, 170, 0.25); }
+/* คอม: ไม่ต้องปัด แสดงครบเป็นตาราง */
+@media (min-width: 700px) {
+  html body .pcx-page #pvThumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 10px;
+    overflow: visible;
+  }
+  .pv-tsep,
+  .pv-swipe { display: none; }
+}
+.pv-sub { margin: 8px 4px 0; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
 </style>
 <!-- Cloudflare Web Analytics (นับคนเข้าเว็บ ไม่ใช้คุกกี้) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47b6070b39a145528157026d834ab3ba"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -9251,38 +9706,34 @@ try {
       <dl class="pcx-dl"><div><dt>ประเภท</dt><dd>กระดาษ 300 แกรม</dd></div><div><dt>ขนาด</dt><dd>5.5 × 8.5 cm</dd></div><div><dt>เพิ่มเติม</dt><dd>รับผลิตเป็นจำนวนคู่<br>ขนาดอื่นๆ สอบถามได้</dd></div></dl>
     </details>
     <div class="pcx-grid">
-      <div class="pcx-glass pcx-gallery">
+      <div class="pcx-glass pcx-gallery pv-gallery">
         <div class="pcx-stage-wrap">
-          <div class="pcx-stage" aria-label="รูปแบบการเคลือบ ปัดซ้ายขวาเพื่อดูรูปถัดไป">
-            <div class="pcx-slide" data-image="assets/images/photocard-film-glossy.webp" data-cap="ฟิล์มมันวาว" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มมันวาว" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มมันวาว ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-film-matte.webp" data-cap="ฟิล์มด้าน" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มด้าน" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มด้าน ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-holo-rainbow.webp" data-cap="ฟิล์มรุ้ง" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มรุ้ง" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มรุ้ง ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-crystal.webp" data-cap="ฟิล์มคริสตัล" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มคริสตัล" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มคริสตัล ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-star.webp" data-cap="ฟิล์มดาว" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มดาว" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มดาว ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-stardust.webp" data-cap="ฟิล์มละอองดาว" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มละอองดาว" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มละอองดาว ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-snow.webp" data-cap="ฟิล์มหิมะ" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มหิมะ" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มหิมะ ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-heart.webp" data-cap="ฟิล์มหัวใจ" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มหัวใจ" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มหัวใจ ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-glitter.webp" data-cap="ฟิล์มกลิตเตอร์" role="button" tabindex="0" aria-label="ขยายรูป ฟิล์มกลิตเตอร์" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟิล์มกลิตเตอร์ ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-foil-gold.webp" data-cap="ฟอยล์ทอง" role="button" tabindex="0" aria-label="ขยายรูป ฟอยล์ทอง" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟอยล์ทอง ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-foil-silver.webp" data-cap="ฟอยล์เงิน" role="button" tabindex="0" aria-label="ขยายรูป ฟอยล์เงิน" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟอยล์เงิน ]</span></div>
-            <div class="pcx-slide" data-image="assets/images/photocard-foil-holo.webp" data-cap="ฟอยล์โฮโลแกรม" role="button" tabindex="0" aria-label="ขยายรูป ฟอยล์โฮโลแกรม" onclick="openLightbox(this, event)"><span class="pcx-ph">[ รูปฟอยล์โฮโลแกรม ]</span></div>
+          <div class="pv-stage" id="pvScene" tabindex="0" aria-label="การ์ดตัวอย่าง ลากเพื่อหมุน หรือใช้ปุ่มลูกศรซ้ายขวาเพื่อพลิก">
+            <div class="pv-card" id="pvCard">
+              <i class="pv-edge out" style="--k:0"></i><i class="pv-edge" style="--k:1"></i><i class="pv-edge" style="--k:2"></i><i class="pv-edge" style="--k:3"></i><i class="pv-edge" style="--k:4"></i><i class="pv-edge" style="--k:5"></i><i class="pv-edge" style="--k:6"></i><i class="pv-edge out" style="--k:7"></i>
+              <div class="pv-face pv-front" id="pvFront"><div class="pv-base"><img id="pvImg" alt="รูปด้านหน้า"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpFront" aria-label="ใส่รูปของคุณ" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pv-guide"><span>ระยะปลอดภัย (ตัวอย่าง 3 มม.)</span></div></div>
+              <div class="pv-face pv-back" id="pvBack"><div class="pv-base"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpBack" aria-label="ใส่รูปของคุณด้านหลัง" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            </div>
+            <span class="pv-try" id="pvTry" aria-hidden="true">ลองใส่รูปของคุณ</span>
+            <p class="pv-low" id="pvLow" role="status" hidden>รูปเล็กไป พิมพ์ออกมาอาจไม่คมชัด</p>
           </div>
-          <span class="pcx-count" aria-hidden="true">1/12</span><span class="pcx-cap" aria-hidden="true">ฟิล์มมันวาว</span>
+          <span class="pv-cap" id="pvCap" aria-live="polite"></span>
+          <div class="pv-dock">
+            <div class="pv-bar" role="toolbar" aria-label="เครื่องมือการ์ด">
+              <div class="pv-zoom gone" id="pvZoomBox" inert aria-hidden="true"><span class="pv-zl" aria-hidden="true">−</span><input type="range" id="pvZoom" min="1" max="3" step="0.01" value="1" aria-label="ซูมรูป"><span class="pv-zl" aria-hidden="true">+</span></div>
+              <button type="button" class="pv-tb x" id="pvUpBtn" aria-label="ใส่รูป"><span class="pv-tb-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V4.5M7.5 9 12 4.5 16.5 9M4.5 14.5v3.75A1.75 1.75 0 0 0 6.25 20h11.5a1.75 1.75 0 0 0 1.75-1.75V14.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pv-tb-lb">ใส่รูป</span></button>
+              <button type="button" class="pv-tb gone" id="pvAdjust" aria-label="จัดรูป" inert><span class="pv-tb-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 2.5v13a2 2 0 0 0 2 2h13M2.5 6.5h13a2 2 0 0 1 2 2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pv-tb-lb">จัดรูป</span></button>
+              <button type="button" class="pv-tb gone" id="pvFoilBtn" aria-label="ใส่ไฟล์ฟอยล์" inert><span class="pv-tb-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10.3l1.05 2.65 2.65 1.05-2.65 1.05L12 17.7l-1.05-2.65L8.3 14l2.65-1.05z" fill="currentColor"/></svg></span><span class="pv-tb-lb">ใส่ไฟล์ฟอยล์</span></button>
+              <button type="button" class="pv-tb gone" id="pvReset" aria-label="รีเซ็ต" inert><span class="pv-tb-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3M3.5 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pv-tb-lb">รีเซ็ต</span></button>
+              <button type="button" class="pv-tb" id="pvFlip" aria-label="พลิกการ์ด"><span class="pv-tb-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12c0-2.3 4-4.2 9-4.2s9 1.9 9 4.2-4 4.2-9 4.2M12 16.2l2.6-2.6M12 16.2l2.6 2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pv-tb-lb">พลิกการ์ด</span></button>
+            </div>
+          </div>
         </div>
-        <div class="pcx-thumbs">
-          <button type="button" class="pcx-thumb on" data-pcx-i="0" aria-label="ดูรูป ฟิล์มมันวาว"><span class="pcx-thumb-img" data-image="assets/images/photocard-film-glossy.webp"></span><span class="pcx-thumb-label">มันวาว</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="1" aria-label="ดูรูป ฟิล์มด้าน"><span class="pcx-thumb-img" data-image="assets/images/photocard-film-matte.webp"></span><span class="pcx-thumb-label">ด้าน</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="2" aria-label="ดูรูป ฟิล์มรุ้ง"><span class="pcx-thumb-img" data-image="assets/images/photocard-holo-rainbow.webp"></span><span class="pcx-thumb-label">รุ้ง</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="3" aria-label="ดูรูป ฟิล์มคริสตัล"><span class="pcx-thumb-img" data-image="assets/images/photocard-crystal.webp"></span><span class="pcx-thumb-label">คริสตัล</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="4" aria-label="ดูรูป ฟิล์มดาว"><span class="pcx-thumb-img" data-image="assets/images/photocard-star.webp"></span><span class="pcx-thumb-label">ดาว</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="5" aria-label="ดูรูป ฟิล์มละอองดาว"><span class="pcx-thumb-img" data-image="assets/images/photocard-stardust.webp"></span><span class="pcx-thumb-label">ละอองดาว</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="6" aria-label="ดูรูป ฟิล์มหิมะ"><span class="pcx-thumb-img" data-image="assets/images/photocard-snow.webp"></span><span class="pcx-thumb-label">หิมะ</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="7" aria-label="ดูรูป ฟิล์มหัวใจ"><span class="pcx-thumb-img" data-image="assets/images/photocard-heart.webp"></span><span class="pcx-thumb-label">หัวใจ</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="8" aria-label="ดูรูป ฟิล์มกลิตเตอร์"><span class="pcx-thumb-img" data-image="assets/images/photocard-glitter.webp"></span><span class="pcx-thumb-label">กลิตเตอร์</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="9" aria-label="ดูรูป ฟอยล์ทอง"><span class="pcx-thumb-img" data-image="assets/images/photocard-foil-gold.webp"></span><span class="pcx-thumb-label">ฟอยล์ทอง</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="10" aria-label="ดูรูป ฟอยล์เงิน"><span class="pcx-thumb-img" data-image="assets/images/photocard-foil-silver.webp"></span><span class="pcx-thumb-label">ฟอยล์เงิน</span></button>
-          <button type="button" class="pcx-thumb" data-pcx-i="11" aria-label="ดูรูป ฟอยล์โฮโลแกรม"><span class="pcx-thumb-img" data-image="assets/images/photocard-foil-holo.webp"></span><span class="pcx-thumb-label">ฟอยล์โฮโล</span></button>
-        </div>
+        <p class="pv-help" id="pvFoilHelp" hidden>ไฟล์ฟอยล์ = PNG พื้นโปร่งใส ระบายสีดำตรงที่ต้องการฟอยล์ ขนาดเท่ากับรูป · การ์ดที่ทำฟอยล์จะเคลือบด้านทั้งใบ</p>
+        <input type="file" id="pvFileFront" accept="image/*" hidden><input type="file" id="pvFileBack" accept="image/*" hidden><input type="file" id="pvFileFoil" accept="image/png" hidden>
+        <div class="pv-thead"><span class="pcx-label">เลือกดูฟิล์ม / ฟอยล์</span><small class="pv-swipe">ปัดดูเพิ่ม</small></div>
+        <div class="pcx-thumbs" id="pvThumbs"></div>
+        <p class="pv-sub">เป็นการจำลองตัวอย่างสินค้า · รูปภาพของคุณอยู่ในเครื่องเท่านั้น</p>
       </div>
       <div class="content-box pcx-glass pcx-order"></div>
     </div>
@@ -10120,12 +10571,26 @@ document.addEventListener('DOMContentLoaded', function () {
     updateProductNavState(currentPageId);
 });
 
+// พรีวิวการ์ดหน้าโฟโต้การ์ด: โหลดสคริปต์ครั้งแรกที่เปิดหน้านั้น (หน้าอื่นไม่ต้องโหลด)
+function loadPhotocardPreview() {
+    if (window.cccPhotocardPreview) {
+        document.dispatchEvent(new CustomEvent('ccc:photocard-shown'));
+        return;
+    }
+    if (document.getElementById('pvScript')) return;
+    const script = document.createElement('script');
+    script.id = 'pvScript';
+    script.src = 'assets/js/photocard-preview.js?v=1';
+    script.defer = true;
+    document.head.appendChild(script);
+}
 function showPage(pageId, options) {
     const nextPage = document.getElementById(pageId);
     if (!nextPage) return;
     const opts = options || {};
     currentPageId = pageId;
     loadMediaFor(pageId);
+    if (pageId === 'photocard') loadPhotocardPreview();
     document.querySelectorAll('.page-section').forEach(function (el) {
         el.classList.remove('active');
     });
@@ -11766,7 +12231,10 @@ cccWithData(function (D) {
             evenQtyHint.textContent = summary.validationMessage || '';
             evenQtyHint.hidden = !summary.validationMessage;
         }
-        if (pageId === 'photocard') renderPhotocardDynamicChoices(formEl, summary);
+        if (pageId === 'photocard') {
+            renderPhotocardDynamicChoices(formEl, summary);
+            document.dispatchEvent(new CustomEvent('ccc:photocard-change'));
+        }
         else pcxRenderBar(formEl, summary);
         if (pageId === 'namecard') renderNamecardDynamicChoices(formEl);
         if (pageId === 'photoprint') renderPhotoprintDynamicChoices(formEl);
@@ -12135,6 +12603,21 @@ cccWithData(function (D) {
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && box.dataset.pcxOpen) setOpen('');
         });
+        // พรีวิวการ์ด (assets/js/photocard-preview.js) อ่านและเปลี่ยนตัวเลือกการเคลือบผ่านตัวนี้
+        window.cccPhotocard = {
+            state: function () {
+                return photocardState(box);
+            },
+            kind: pcxKind,
+            apply: function (fn) {
+                const state = photocardState(box);
+                fn(state, photocardApplyChoice, photocardApplyPick);
+                box.dataset.orderState = JSON.stringify(state);
+                box.dataset.pcxOpen = '';
+                updateAddForm(box, 'photocard');
+            },
+        };
+        document.dispatchEvent(new CustomEvent('ccc:photocard-ready'));
     }
     window.pcxGalleries = window.pcxGalleries || {};
     window.pcxGoTo = function (i) {
