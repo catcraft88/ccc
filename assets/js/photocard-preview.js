@@ -177,6 +177,50 @@
             },
             6,
         ));
+    /* ละอองดาว (ตามฟิล์มจริง): ละอองละเอียดมาก (~0.3 มม. หลายพันเม็ด ความสว่างต่างกัน) + ดาว 5 แฉกเล็ก (~1.5 มม.)
+       ชั้น 0 = ละออง · 1 = ดาว */
+    let dustMask = null;
+    const DUST = () =>
+        dustMask ||
+        (dustMask = holoMask(
+            (x0, mm, rnd, place, xs) => {
+                const W = x0.canvas.width,
+                    H = x0.canvas.height,
+                    xd = xs[0];
+                for (let i = 0; i < 17000; i++) {
+                    xd.globalAlpha = 0.45 + rnd() * 0.55;
+                    const r = (0.09 + rnd() * 0.08) * mm;
+                    xd.beginPath();
+                    xd.arc(rnd() * W, rnd() * H, r, 0, Math.PI * 2);
+                    xd.fill();
+                }
+                xd.globalAlpha = 1;
+                // ดาววาดลงชั้น 1 และเจาะละอองตรงที่เป็นดาวออก (บนฟิล์มจริงในดาวไม่มีละออง)
+                const xs1 = xs[1];
+                for (let i = 0; i < 130; i++) {
+                    const r = (0.68 + rnd() * 0.22) * mm,
+                        q = place(r * 2.2);
+                    if (!q) continue;
+                    const rot = rnd() * Math.PI * 2;
+                    for (const [x, k0] of [
+                        [xs1, 1],
+                        [xd, 1.25],
+                    ]) {
+                        x.globalCompositeOperation = x === xd ? 'destination-out' : 'source-over';
+                        x.beginPath();
+                        for (let k = 0; k < 10; k++) {
+                            const a = rot + (k * Math.PI) / 5,
+                                rr = (k % 2 ? r * 0.46 : r) * k0;
+                            x.lineTo(q[0] + Math.cos(a) * rr, q[1] + Math.sin(a) * rr);
+                        }
+                        x.closePath();
+                        x.fill();
+                    }
+                }
+                xd.globalCompositeOperation = 'source-over';
+            },
+            2,
+        ));
     /* ความสว่างของหัวใจแต่ละวงตามมุมเอียง: ไล่ เล็ก→ใหญ่→เล็ก (ค่า --h0..--h3 บนหน้าการ์ด) */
     function ringVars(el, px, py) {
         const v = (px + (py - 50) * 0.5) / 56,
@@ -191,6 +235,14 @@
     const STAR_SPOT = 'calc(50% + (var(--px,50) - 50) * -1.15%) calc(50% + (var(--py,50) - 50) * 1.15%)';
     const STAR_LIGHT = `radial-gradient(ellipse 95% 68% at ${STAR_SPOT},#fff 0%,#fff 48%,#000 92%)`;
     const STAR_FLASH = `radial-gradient(ellipse 30% 20% at ${STAR_SPOT},rgba(255,255,255,.95),rgba(255,255,255,0) 100%)`;
+    /* ละอองดาว: ละอองสว่างเป็นแถบรุ้งโค้ง (วงกลมใหญ่ที่จุดศูนย์กลางอยู่นอกการ์ด) แถบกวาดผ่านตามมุมเอียง
+       ดาวสว่างอีกจังหวะ (วงแสงเลื่อนสวนทางกับแถบละออง) สีไล่ช้าๆ ทั้งใบเหมือนฟิล์มดาว */
+    /* --dk = แถบเลื่อนเข้า/ออกจากจุดศูนย์กลาง (โค้งคงทิศเดิม) ตามมุมเอียง */
+    const DUST_ARC =
+        'radial-gradient(circle at -38% calc(98% + (var(--py,50) - 50) * .8%),' +
+        'transparent 0%,transparent calc(30% + var(--dk)),#ff3b3b calc(36% + var(--dk)),#ff9a2e calc(41% + var(--dk)),#ffe03a calc(46% + var(--dk)),#4cf27a calc(52% + var(--dk)),#2fd6ff calc(58% + var(--dk)),#3d5bff calc(64% + var(--dk)),#8a45ff calc(70% + var(--dk)),rgba(100,70,255,.55) calc(82% + var(--dk)),transparent calc(96% + var(--dk))' + ',transparent 100%)';
+    const DUST_STAR_LIGHT =
+        'radial-gradient(ellipse 90% 65% at calc(50% + (var(--px,50) - 50) * 1.4%) calc(50% + (var(--py,50) - 50) * -1.4%),#fff 0%,#fff 40%,#000 85%)';
     /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
     const HEART_HUE =
         'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
@@ -215,7 +267,7 @@
         glitter: { name: 'กลิตเตอร์', label: 'ฟิล์มกลิตเตอร์', group: 'film', shine: 0.6, tex: () => [GLITTER(), 110, 0.6, 0.4] },
         crystal: { name: 'คริสตัล', label: 'ฟิล์มคริสตัล', group: 'film' },
         star: { name: 'ดาว', label: 'ฟิล์มดาว', group: 'film', shine: 0.8, stars: true },
-        dust: { name: 'ละอองดาว', label: 'ฟิล์มละอองดาว', group: 'film' },
+        dust: { name: 'ละอองดาว', label: 'ฟิล์มละอองดาว', group: 'film', shine: 0.8, dust: true },
         snow: { name: 'หิมะ', label: 'ฟิล์มหิมะ', group: 'film' },
         heart: { name: 'หัวใจ', label: 'ฟิล์มหัวใจ', group: 'film', shine: 0.8, hearts: true },
         gold: { name: 'ฟอยล์ทอง', label: 'ฟอยล์ทอง', short: 'ทอง', group: 'foil', foil: GOLD },
@@ -223,7 +275,7 @@
         holo: { name: 'ฟอยล์โฮโลแกรม', label: 'ฟอยล์โฮโลแกรม', short: 'โฮโลแกรม', group: 'foil', foil: HOLO },
     };
     /* พรีวิวที่ร้านตรวจแล้ว — เพิ่มชื่อที่นี่เมื่อพรีวิวฟิล์ม/ฟอยล์แบบอื่นพร้อม */
-    const READY = ['none', 'glossy', 'matte', 'rainbow', 'glitter', 'star', 'heart'];
+    const READY = ['none', 'glossy', 'matte', 'rainbow', 'glitter', 'star', 'heart', 'dust'];
     const ready = (k) => READY.includes(k);
     const keyOf = (name) => Object.keys(COATS).find((k) => COATS[k].name === name) || 'none';
     /* ถ้ายังไม่พร้อม การ์ดแสดงแบบไม่มีเอฟเฟกต์ */
@@ -246,7 +298,8 @@
         face.classList.toggle('coat-none', id === 'none');
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
-        if ((c.hearts || c.stars) && !rings.length) {
+        const extra = c.hearts ? 4 : c.dust ? 2 : c.stars ? 1 : 0;
+        if (extra && !rings.length) {
             rings = RINGS.map(() => {
                 const r = document.createElement('span');
                 r.className = 'pv-ring';
@@ -255,7 +308,7 @@
                 return r;
             }).reverse();
         }
-        rings.forEach((r, k) => (r.style.display = c.hearts || (c.stars && !k) ? '' : 'none'));
+        rings.forEach((r, k) => (r.style.display = k < extra ? '' : 'none'));
         t.style.filter = '';
         t.style.backgroundBlendMode = '';
         setMask(p, 'none', 'auto', 'repeat');
@@ -288,6 +341,51 @@
             p.style.opacity = '.24';
             p.style.filter = '';
             setMask(p, m, '100% 100%', 'no-repeat');
+            sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
+            base.style.filter = '';
+            return;
+        }
+        if (c.dust) {
+            const [dm, sm] = DUST();
+            // ละออง: แถบรุ้งโค้ง (screen = เด่นบนส่วนมืด)
+            t.style.display = '';
+            t.style.background = DUST_ARC;
+            t.style.setProperty('--dk', 'calc((var(--px,50) - 50) * -.6%)');
+            t.style.backgroundSize = '100% 100%';
+            t.style.backgroundPosition = '0 0';
+            t.style.mixBlendMode = 'screen';
+            t.style.opacity = '1';
+            t.style.filter = 'saturate(1.4) brightness(calc(1.1 + var(--g,0)*.25))';
+            setMask(t, dm, '100% 100%', 'no-repeat');
+            // ละอองบนส่วนสว่างของรูป: ทับสีแบบปกติจางๆ ให้เห็นเม็ดสีบนพื้นขาวเหมือนการ์ดจริง
+            p.style.display = '';
+            p.style.background = DUST_ARC;
+            p.style.setProperty('--dk', 'calc((var(--px,50) - 50) * -.6%)');
+            p.style.backgroundSize = '100% 100%';
+            p.style.backgroundPosition = '0 0';
+            p.style.mixBlendMode = 'normal';
+            p.style.opacity = '.42';
+            p.style.filter = 'saturate(1.3)';
+            setMask(p, dm, '100% 100%', 'no-repeat');
+            // ดาว 5 แฉก: สีไล่ช้าๆ × วงแสงของดาวเอง
+            const [sg, st] = rings; // เงาอยู่ใต้ดาวสี
+            st.style.background = `${DUST_STAR_LIGHT},${STAR_HUE}`;
+            st.style.backgroundBlendMode = 'multiply';
+            st.style.backgroundSize = '100% 100%,100% 240%';
+            st.style.backgroundPosition = '0 0,0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
+            st.style.mixBlendMode = 'screen';
+            st.style.opacity = '1';
+            st.style.filter = 'saturate(1.4) brightness(calc(1.05 + var(--g,0)*.2))';
+            setMask(st, sm, '100% 100%', 'no-repeat');
+            // ชั้นล่างของดาว: สีเดียวกันแบบปกติ (เห็นบนพื้นสว่าง · ดาวที่ไม่โดนแสงเป็นจุดเข้ม)
+            sg.style.background = `${DUST_STAR_LIGHT},${STAR_HUE}`;
+            sg.style.backgroundBlendMode = 'multiply';
+            sg.style.backgroundSize = '100% 100%,100% 240%';
+            sg.style.backgroundPosition = '0 0,0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
+            sg.style.mixBlendMode = 'normal';
+            sg.style.opacity = '.4';
+            sg.style.filter = 'saturate(1.4)';
+            setMask(sg, sm, '100% 100%', 'no-repeat');
             sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
             base.style.filter = '';
             return;
@@ -884,7 +982,7 @@
     });
 
     /* ===== รูปย่อฟิล์ม: กดแล้วเลือกการเคลือบในกล่องสั่งซื้อให้ด้วย ===== */
-    const THUMBS = ['glossy', 'matte', 'rainbow', 'glitter', 'star', 'heart', 'crystal', 'dust', 'snow', 'gold', 'silver', 'holo'];
+    const THUMBS = ['glossy', 'matte', 'rainbow', 'glitter', 'star', 'heart', 'dust', 'crystal', 'snow', 'gold', 'silver', 'holo'];
     const SW = '<span class="pv-sw pv-face"><span class="pv-base"></span><span class="pv-tint"></span><span class="pv-pat"></span><span class="pv-shine"></span></span>';
     $('pvThumbs').innerHTML = THUMBS.map((k, i) => {
         const c = COATS[k],
