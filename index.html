@@ -9320,9 +9320,11 @@ html body .home-new {
   box-shadow: 0 2px 6px rgba(224, 86, 122, 0.35);
 }
 
-html body .ccc-shop { --tr-card: min(62%, 220px); }
+html body .ccc-shop { --tr-card: min(56%, 200px); }
+html body .ccc-shop-rail { --gap: 14px; } /* ระยะห่างระหว่างการ์ดร้าน: กว้างกว่าแถบอื่นนิดหน่อย ให้สมดุลกับขอบในการ์ด */
 @media (min-width: 768px) {
-  html body .ccc-shop { --tr-card: 230px; }
+  html body .ccc-shop { --tr-card: 210px; }
+  html body .ccc-shop-rail { --gap: 16px; }
   html body .ccc-shop-rail { justify-content: safe center; } /* ร้านน้อย: การ์ดอยู่กลาง ตรงกับบรรทัดใต้แถบ · ร้านเยอะจนล้น: เลื่อนได้ปกติ */
 }
 html body .ccc-tr-card.ccc-shop-card { padding: 0; gap: 0; overflow: hidden; }
@@ -9335,11 +9337,11 @@ html body .ccc-shop-cover img { position: absolute; inset: 0; width: 100%; heigh
 html body .ccc-shop-cover .ccc-fan-cat { z-index: 1; }
 html body .ccc-shop-body {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   grid-template-rows: auto auto 1fr auto; /* แถว 1fr ดันปุ่มลงล่างสุด: ปุ่มทุกการ์ดอยู่ระดับเดียวกันแม้คำอธิบายยาวไม่เท่ากัน */
   column-gap: 10px;
-  row-gap: 1px;
-  padding: 6px 12px 12px;
+  row-gap: 0;
+  padding: 6px 10px 10px;
   flex: 1;
 }
 html body .ccc-shop-body > :not(.ccc-shop-logo):not(.ccc-shop-go) { grid-column: 2; }
@@ -9347,10 +9349,10 @@ html body .ccc-shop-logo {
   grid-column: 1;
   grid-row: 1 / span 2;
   align-self: start;
-  margin-top: -38px;
+  margin-top: -34px;
   position: relative;
-  width: 62px;
-  height: 62px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   object-fit: cover;
   background: #fff;
@@ -9369,7 +9371,35 @@ html body .ccc-shop-name {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html body .ccc-shop-tag { margin: 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--text-muted); }
+html body .ccc-shop-tag {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--text-muted);
+  white-space: nowrap; /* คำอธิบาย 1 บรรทัด · ยาวกว่านั้นตัดด้วย … แล้วมีปุ่มดูเพิ่มเติม */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body .ccc-shop-card.is-open .ccc-shop-tag { white-space: normal; overflow: visible; }
+html body .ccc-shop-rail.has-open { align-items: flex-start; } /* กางคำอธิบาย: ยืดเฉพาะการ์ดนั้น การ์ดอื่นไม่โล่งตาม */
+html body .ccc-shop-more {
+  grid-column: 2;
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--lg-accent-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+html body .ccc-shop-more[hidden] { display: none; }
+html body .ccc-shop-more:focus-visible { outline: 2px solid rgba(167, 148, 230, 0.6); outline-offset: 2px; border-radius: 4px; }
+body.dark-theme .ccc-shop-more { color: var(--primary); }
 html body .ccc-shop-note { margin: 0; font-size: var(--fs-xs); color: var(--text-muted); }
 html body .ccc-shop-go {
   display: flex;
@@ -9378,8 +9408,8 @@ html body .ccc-shop-go {
   gap: 6px;
   grid-column: 1 / -1;
   grid-row: 4;
-  margin-top: 8px;
-  min-height: 32px;
+  margin-top: 10px;
+  min-height: 30px;
   padding: 0 12px;
   border-radius: 999px;
   font-size: var(--fs-xs);
@@ -9394,7 +9424,7 @@ html body .ccc-shop-go {
 html body .ccc-shop-go:hover { background: rgba(167, 148, 230, 0.26); }
 html body .ccc-shop-go:active { transform: scale(0.97); }
 html body .ccc-shop-go:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
-html body .ccc-shop-go svg { width: 16px; height: 16px; flex: none; }
+html body .ccc-shop-go svg { width: 15px; height: 15px; flex: none; }
 body.dark-theme .ccc-shop-go { color: var(--primary); background: rgba(185, 167, 255, 0.16); }
 
 /* โหลดแบบนุ่ม: แถบมีอะไรใหม่จองที่ไว้ก่อนด้วยกล่องโครง (ไม่ดันเนื้อหาข้างล่าง) แล้วค่อยจางเข้า */
@@ -16543,6 +16573,14 @@ cccWithData(function (D) {
         i.src = src;
         return i;
     }
+    let uid = 0;
+    function fitTags() {
+        sec.querySelectorAll('.ccc-shop-card').forEach(function (c) {
+            const tag = c.querySelector('.ccc-shop-tag'), more = c.querySelector('.ccc-shop-more');
+            if (!tag || !more || c.classList.contains('is-open')) return;
+            more.hidden = tag.scrollWidth <= tag.clientWidth + 1;
+        });
+    }
     function card(f) {
         const a = el('article', 'ccc-tr-card ccc-shop-card');
         const cover = el('div', 'ccc-shop-cover');
@@ -16553,8 +16591,10 @@ cccWithData(function (D) {
         if (f.logo) body.appendChild(img(f.logo, 'ccc-shop-logo', 'โลโก้ร้าน ' + f.name));
         body.appendChild(el('h3', 'ccc-shop-name', f.name));
         if (f.tagline) {
-            /* ภาษาไทยไม่ตัดกลางคำ (เช่น โลลิต้|า): ขึ้นบรรทัดใหม่ได้เฉพาะตรงเว้นวรรค · ก้อนยาวเกิน 20 ตัวปล่อยให้ตัดตามปกติ */
+            /* คำอธิบายแสดง 1 บรรทัด ถ้ายาวกว่านั้นมีปุ่ม "ดูเพิ่มเติม" (ตรวจใน fitTags หลังวางการ์ด)
+               ตอนกางออก ขึ้นบรรทัดใหม่ได้เฉพาะตรงเว้นวรรค ไม่ตัดคำไทยกลางคำ · ก้อนยาวเกิน 20 ตัวปล่อยตัดตามปกติ */
             const tag = el('p', 'ccc-shop-tag');
+            tag.id = 'shopTag' + (++uid);
             String(f.tagline).split(/(\s+)/).forEach(function (w) {
                 if (!w) return;
                 if (/^\s+$/.test(w) || w.length > 20) { tag.appendChild(document.createTextNode(w)); return; }
@@ -16563,6 +16603,19 @@ cccWithData(function (D) {
                 tag.appendChild(sp);
             });
             body.appendChild(tag);
+            const more = el('button', 'ccc-shop-more', 'ดูเพิ่มเติม');
+            more.type = 'button';
+            more.hidden = true;
+            more.setAttribute('aria-expanded', 'false');
+            more.setAttribute('aria-controls', tag.id);
+            more.addEventListener('click', function () {
+                const open = a.classList.toggle('is-open');
+                const rail = a.parentNode;
+                if (rail) rail.classList.toggle('has-open', !!rail.querySelector('.ccc-shop-card.is-open'));
+                more.textContent = open ? 'ย่อ' : 'ดูเพิ่มเติม';
+                more.setAttribute('aria-expanded', String(open));
+            });
+            body.appendChild(more);
         }
         if (f.note) body.appendChild(el('p', 'ccc-shop-note', f.note));
         const link = el('a', 'ccc-shop-go');
@@ -16585,6 +16638,10 @@ cccWithData(function (D) {
         shuffle(list).forEach(function (f) { rail.appendChild(card(f)); });
         sec.hidden = false;
         sec.classList.add('is-in');
+        fitTags();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTags);
+        let t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fitTags, 150); });
     }
     function load() {
         fetch('friends.json', { cache: 'no-cache' })
