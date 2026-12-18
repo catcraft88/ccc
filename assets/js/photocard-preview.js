@@ -276,7 +276,7 @@
         /* มันวาว: แสงเงาสะท้อนกวาดผ่านการ์ดชัดๆ เฉพาะช่วงมุมรับแสง (ลักษณะเดียวกับด้าน แต่แรงกว่า) */
         none: { label: 'มันวาว', shine: 0, haze: 0.84 },
         glossy: { short: 'มันวาว', label: 'มันวาว', shine: 0, haze: 0.84 },
-        matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, haze: 0.28 },
+        matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, haze: 0.1 },
         rainbow: {
             name: 'รุ้ง',
             label: 'ฟิล์มรุ้ง',
