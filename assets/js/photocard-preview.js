@@ -41,33 +41,43 @@
                 x.fillRect(R() * n, R() * n, s, s);
             }
         }));
-    /* ลายฟิล์มดาว: ดาว 4 แฉกใหญ่ไม่กี่ดวง · ดาว 8 แฉกเล็ก · ดาว 4 แฉกจิ๋ว · จุด (มากสุด)
-       วางตายตัวบนการ์ด (สุ่มแบบมีเมล็ด ทุกครั้งได้ลายเดิม) ขนาดเทียบการ์ดกว้าง 55 มม. */
-    let starMask = '';
-    const STARS = () =>
-        starMask ||
-        (starMask = (() => {
-            const W = 600,
-                H = Math.round((600 * 85) / 55),
-                mm = W / 55,
-                c = document.createElement('canvas');
+    /* ลายฟิล์มโฮโลแกรม (ดาว/หัวใจ): วาดบน canvas ขนาดเทียบการ์ดกว้าง 55 มม.
+       สุ่มแบบมีเมล็ด (ทุกครั้งได้ลายเดิม) วางไม่ให้ทับกัน → ใช้เป็น mask ของชั้นสี */
+    const holoMask = (draw, layers = 1) => {
+        const W = 600,
+            H = Math.round((600 * 85) / 55),
+            mm = W / 55;
+        const xs = Array.from({ length: layers }, () => {
+            const c = document.createElement('canvas');
             c.width = W;
             c.height = H;
             const x = c.getContext('2d');
-            let seed = 7;
-            const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-            const pts = [];
-            const place = (r) => {
-                for (let k = 0; k < 40; k++) {
-                    const px = rnd() * W,
-                        py = rnd() * H;
-                    if (pts.every(([qx, qy, qr]) => Math.hypot(px - qx, py - qy) > (r + qr) * 1.15)) {
-                        pts.push([px, py, r]);
-                        return [px, py];
-                    }
+            x.fillStyle = x.strokeStyle = '#000';
+            return x;
+        });
+        let seed = 7;
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const pts = [];
+        const place = (r) => {
+            for (let k = 0; k < 40; k++) {
+                const px = rnd() * W,
+                    py = rnd() * H;
+                if (pts.every(([qx, qy, qr]) => Math.hypot(px - qx, py - qy) > (r + qr) * 1.15)) {
+                    pts.push([px, py, r]);
+                    return [px, py];
                 }
-                return null;
-            };
+            }
+            return null;
+        };
+        draw(xs[0], mm, rnd, place, xs);
+        const urls = xs.map((x) => `url(${x.canvas.toDataURL()})`);
+        return layers === 1 ? urls[0] : urls;
+    };
+    /* ดาว: 4 แฉกใหญ่ไม่กี่ดวง · 8 แฉก (มากสุด) · 4 แฉกจิ๋ว · จุด */
+    let starMask = '';
+    const STARS = () =>
+        starMask ||
+        (starMask = holoMask((x, mm, rnd, place) => {
             const spark = (cx, cy, r, rot, waist) => {
                 x.save();
                 x.translate(cx, cy);
@@ -87,7 +97,6 @@
                 }
                 x.restore();
             };
-            x.fillStyle = '#000';
             for (let i = 0; i < 12; i++) {
                 const r = (2 + rnd() * 1) * mm,
                     q = place(r * 0.55);
@@ -115,13 +124,83 @@
                     x.fill();
                 }
             }
-            return `url(${c.toDataURL()})`;
-        })());
+        }));
+    /* หัวใจ: หัวใจเส้นขอบ 3 ขนาด + สี่เหลี่ยมจิ๋วเส้นประ (ตามฟิล์มจริง)
+       หัวใจแต่ละดวงมีเส้นซ้อนกัน 4 วง (เล็ก→ใหญ่) แต่ละวงสว่างคนละมุม → เอียงแล้วหัวใจดูหุบ/ขยาย
+       ชั้น 0–3 = วงแต่ละขนาด · 4 = สี่เหลี่ยม · 5 = ทุกอย่างรวมกัน (ใช้ทำเงาจาง) */
+    const RINGS = [0.4, 0.6, 0.8, 1];
+    let heartMask = null;
+    const HEARTS = () =>
+        heartMask ||
+        (heartMask = holoMask(
+            (x0, mm, rnd, place, xs) => {
+                const heart = (x, cx, cy, w, rot) => {
+                    x.save();
+                    x.translate(cx, cy);
+                    x.rotate(rot);
+                    x.scale(w / 2, w / 2);
+                    x.beginPath();
+                    x.moveTo(0, 0.78);
+                    x.bezierCurveTo(-0.55, 0.38, -1, 0.05, -0.97, -0.38);
+                    x.bezierCurveTo(-0.93, -0.78, -0.42, -0.95, 0, -0.5);
+                    x.bezierCurveTo(0.42, -0.95, 0.93, -0.78, 0.97, -0.38);
+                    x.bezierCurveTo(1, 0.05, 0.55, 0.38, 0, 0.78);
+                    x.closePath();
+                    x.lineWidth = Math.min(0.17, (1.1 * mm) / w); // เส้นหนา ~0.55 มม.
+                    x.lineJoin = 'round';
+                    x.stroke();
+                    x.restore();
+                };
+                const box = (x, cx, cy, sz) => {
+                    x.save();
+                    x.translate(cx, cy);
+                    x.lineWidth = sz * 0.2;
+                    x.setLineDash([sz * 0.42, sz * 0.16]);
+                    x.strokeRect(-sz / 2, -sz / 2, sz, sz);
+                    x.restore();
+                };
+                for (const [n, w0, dw] of [
+                    [8, 7.6, 1.4],
+                    [11, 5.8, 1],
+                    [12, 4.2, 0.7],
+                ])
+                    for (let i = 0; i < n; i++) {
+                        const w = (w0 + rnd() * dw) * mm,
+                            q = place(w * 0.6),
+                            rot = (rnd() - 0.5) * 0.25;
+                        if (q)
+                            RINGS.forEach((k, j) => {
+                                heart(xs[j], q[0], q[1], w * k, rot);
+                                heart(xs[5], q[0], q[1], w * k, rot);
+                            });
+                    }
+                for (let i = 0; i < 75; i++) {
+                    const sz = (1.25 + rnd() * 0.5) * mm,
+                        q = place(sz * 0.8);
+                    if (q) {
+                        box(xs[4], q[0], q[1], sz);
+                        box(xs[5], q[0], q[1], sz);
+                    }
+                }
+            },
+            6,
+        ));
+    /* ความสว่างของหัวใจแต่ละวงตามมุมเอียง: ไล่ เล็ก→ใหญ่→เล็ก (ค่า --h0..--h3 บนหน้าการ์ด) */
+    function ringVars(el, px, py) {
+        const v = (px + (py - 50) * 0.5) / 56,
+            u = 1 - Math.abs(2 * (v - Math.floor(v)) - 1),
+            L = u * (RINGS.length - 1);
+        RINGS.forEach((_, k) => el.style.setProperty('--h' + k, Math.max(0, 1 - Math.abs(L - k) / 0.85).toFixed(3)));
+    }
     /* สีรุ้งของดาว: ไล่สีตามตำแหน่งบนการ์ด (ดาวใกล้กันสีใกล้กัน) สีเลื่อนตามมุมที่เอียง */
     const STAR_HUE =
         'repeating-linear-gradient(140deg,#ff4f8b 0%,#ff9a3d 4%,#ffe45a 8%,#5cf29a 12%,#3fd6ff 16%,#5470ff 20%,#b25cff 24%,#ff4f8b 28%)';
     /* ประกายเงินขาวที่วิ่งผ่านดาวตอนเอียง */
     const STAR_GLINT = 'linear-gradient(160deg,transparent 0%,transparent 38%,rgba(255,255,255,.95) 48%,transparent 58%,transparent 100%)';
+    /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
+    const HEART_HUE =
+        'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
+    const HEART_LIGHT = 'linear-gradient(150deg,#000 0%,#000 22%,#fff 38%,#fff 52%,#000 68%,#000 100%)';
     const GOLD = 'linear-gradient(115deg,#5c3d06,#f7d77a 22%,#8a5e0c 40%,#fff1b8 52%,#9a6b12 66%,#f5d06a 84%,#5c3d06)';
     const SILVER = 'linear-gradient(115deg,#4b5160,#eef1f6 22%,#7b8292 40%,#ffffff 52%,#7b8292 66%,#e6e9f0 84%,#4b5160)';
     const HOLO = 'linear-gradient(115deg,#5a4bd6,#5ce1ff 14%,#7dff9c 26%,#fff36b 38%,#ff9f5a 50%,#ff5fb8 62%,#8a5cff 76%,#5ce1ff 90%)';
@@ -144,13 +223,13 @@
         star: { name: 'ดาว', label: 'ฟิล์มดาว', group: 'film', shine: 0.8, stars: true },
         dust: { name: 'ละอองดาว', label: 'ฟิล์มละอองดาว', group: 'film' },
         snow: { name: 'หิมะ', label: 'ฟิล์มหิมะ', group: 'film' },
-        heart: { name: 'หัวใจ', label: 'ฟิล์มหัวใจ', group: 'film' },
+        heart: { name: 'หัวใจ', label: 'ฟิล์มหัวใจ', group: 'film', shine: 0.8, hearts: true },
         gold: { name: 'ฟอยล์ทอง', label: 'ฟอยล์ทอง', short: 'ทอง', group: 'foil', foil: GOLD },
         silver: { name: 'ฟอยล์เงิน', label: 'ฟอยล์เงิน', short: 'เงิน', group: 'foil', foil: SILVER },
         holo: { name: 'ฟอยล์โฮโลแกรม', label: 'ฟอยล์โฮโลแกรม', short: 'โฮโลแกรม', group: 'foil', foil: HOLO },
     };
     /* พรีวิวที่ร้านตรวจแล้ว — เพิ่มชื่อที่นี่เมื่อพรีวิวฟิล์ม/ฟอยล์แบบอื่นพร้อม */
-    const READY = ['none', 'glossy', 'matte', 'rainbow', 'glitter', 'star'];
+    const READY = ['none', 'glossy', 'matte', 'rainbow', 'glitter', 'star', 'heart'];
     const ready = (k) => READY.includes(k);
     const keyOf = (name) => Object.keys(COATS).find((k) => COATS[k].name === name) || 'none';
     /* ถ้ายังไม่พร้อม การ์ดแสดงแบบไม่มีเอฟเฟกต์ */
@@ -171,7 +250,20 @@
             sh = Q('.pv-shine', face),
             base = Q('.pv-base', face);
         face.classList.toggle('coat-none', id === 'none');
+        // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
+        let rings = QA('.pv-ring', face);
+        if (c.hearts && !rings.length) {
+            rings = RINGS.map(() => {
+                const r = document.createElement('span');
+                r.className = 'pv-ring';
+                r.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+                t.after(r);
+                return r;
+            }).reverse();
+        }
+        rings.forEach((r) => (r.style.display = c.hearts ? '' : 'none'));
         t.style.filter = '';
+        t.style.backgroundBlendMode = '';
         setMask(p, 'none', 'auto', 'repeat');
         if (c.stars) {
             // ดาวโฮโลแกรม: สีรุ้งที่เห็นเฉพาะรูปดาว (screen = เด่นบนส่วนมืด จางบนส่วนสว่างเหมือนของจริง)
@@ -193,6 +285,37 @@
             p.style.opacity = 'calc(.35 + var(--g,0)*.65)';
             p.style.filter = '';
             setMask(p, m, '100% 100%', 'no-repeat');
+            sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
+            base.style.filter = '';
+            return;
+        }
+        if (c.hearts) {
+            // หัวใจโฮโลแกรม: แต่ละวงเป็นชั้นสีรุ้งของตัวเอง ความสว่างตามมุม (--hN) · screen = เด่นบนส่วนมืด
+            const [r0, r1, r2, r3, boxes, all] = HEARTS();
+            const hue = (el, mask, op) => {
+                el.style.display = '';
+                el.style.background = HEART_HUE;
+                el.style.backgroundSize = '160% 160%';
+                el.style.backgroundPosition = 'calc(var(--px,50)*1%) calc(var(--py,50)*.6%)';
+                el.style.mixBlendMode = 'screen';
+                el.style.opacity = op;
+                el.style.filter = 'saturate(1.25) brightness(calc(1 + var(--g,0)*.25))';
+                setMask(el, mask, '100% 100%', 'no-repeat');
+            };
+            [r0, r1, r2, r3].forEach((m, k) => hue(rings[k], m, `var(--h${k},.5)`));
+            // สี่เหลี่ยมจิ๋ว: สว่างเป็นช่วงกว้างที่เลื่อนตามมุม
+            hue(t, boxes, '1');
+            t.style.background = `${HEART_LIGHT},${HEART_HUE}`;
+            t.style.backgroundBlendMode = 'multiply';
+            t.style.backgroundSize = '100% 300%,160% 160%';
+            t.style.backgroundPosition = '0 calc(100% - var(--px,50)*1%),calc(var(--px,50)*1%) calc(var(--py,50)*.6%)';
+            // วงที่ไม่โดนแสง: เงาใสจางๆ
+            p.style.display = '';
+            p.style.background = '#dcdbe6';
+            p.style.mixBlendMode = 'normal';
+            p.style.opacity = '.1';
+            p.style.filter = '';
+            setMask(p, all, '100% 100%', 'no-repeat');
             sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
             base.style.filter = '';
             return;
@@ -430,6 +553,7 @@
             el.style.setProperty('--py', Math.max(0, Math.min(100, 50 + rx * 2.4)));
             const q = Math.min(1, (Math.abs(ang) + Math.abs(rx) * 0.8) / 50);
             el.style.setProperty('--g', (q * q * (3 - 2 * q)).toFixed(3));
+            ringVars(el, Math.max(0, Math.min(100, 50 - ang * 1.8)), Math.max(0, Math.min(100, 50 + rx * 2.4)));
         };
         set(front, a);
         set(back, b);
@@ -757,7 +881,7 @@
     });
 
     /* ===== รูปย่อฟิล์ม: กดแล้วเลือกการเคลือบในกล่องสั่งซื้อให้ด้วย ===== */
-    const THUMBS = ['glossy', 'matte', 'rainbow', 'glitter', 'star', 'crystal', 'dust', 'snow', 'heart', 'gold', 'silver', 'holo'];
+    const THUMBS = ['glossy', 'matte', 'rainbow', 'glitter', 'star', 'heart', 'crystal', 'dust', 'snow', 'gold', 'silver', 'holo'];
     const SW = '<span class="pv-sw pv-face"><span class="pv-base"></span><span class="pv-tint"></span><span class="pv-pat"></span><span class="pv-shine"></span></span>';
     $('pvThumbs').innerHTML = THUMBS.map((k, i) => {
         const c = COATS[k],
@@ -777,6 +901,7 @@
         f.style.setProperty('--px', 30);
         f.style.setProperty('--py', 40);
         f.style.setProperty('--g', 0.85);
+        ringVars(f, 30, 40);
     });
     $('pvThumbs').addEventListener('click', (e) => {
         const b = e.target.closest('.pv-thumb');
