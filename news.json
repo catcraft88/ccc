@@ -13,8 +13,7 @@
    "title": "เห็นการ์ดจริงก่อนสั่ง ลองได้เลย",
    "text": "Photo Card: อัปโหลดรูป ลองฟิล์มด้าน รุ้ง กลิตเตอร์ พลิกดูหน้า–หลังได้",
    "page": "photocard",
-   "image": "assets/images/photocard-sample.webp",
-   "mark": true
+   "image": "assets/images/photocard-sample.webp"
   }
  ]
 }
