@@ -254,10 +254,14 @@
         'radial-gradient(ellipse 64% 46% at clamp(10%, calc(66% + (var(--px,50) - 50) * 1.6%), 90%) clamp(10%, calc(32% + (var(--py,50) - 50) * -1.6%), 90%),#000 0%,#000 22%,rgba(0,0,0,.4) 62%,transparent 100%)',
         'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))',
     ].join(',');
-    /* ด้าน (ตามฟิล์มจริง): มองตรงสีเข้ม คมเกือบเท่าปกติ ไม่มีแสงสะท้อนเป็นจุด ไม่มีลาย
-       พอเอียงเข้ามุมแสง ทั้งใบขึ้นฝ้าขาวนวลกว้างๆ สม่ำเสมอ → ส่วนมืดกลายเป็นเทาอมฟ้า คอนทราสต์ลด */
-    const MATTE_HAZE =
-        'radial-gradient(ellipse 150% 110% at calc(50% + (var(--px,50) - 50) * -1.4%) calc(40% + (var(--py,50) - 50) * 1.4%),rgba(214,220,234,1) 0%,rgba(214,220,234,.9) 50%,rgba(214,220,234,.6) 100%)';
+    /* ด้าน (ตามฟิล์มจริง): มองตรงและเอียงผ่านมุมแสงไปแล้ว สีเข้มคมชัดเต็มที่ ไม่มีลาย
+       เฉพาะช่วงมุมที่รับแสงพอดี ฝ้าเงินขาวนวลจะกวาดเข้ามาคลุมเกือบทั้งใบ (ส่วนดำกลายเป็นเทาอ่อนอมฟ้า)
+       แล้วหายไปเร็ว สีกลับมาชัดเหมือนเดิม → แสงฝ้า 2 ก้อน (เอียงซ้าย/ขวา) ที่เคลื่อนผ่านการ์ดตามมุม
+       ตรงกลาง (--px 50) อยู่นอกการ์ดทั้งคู่ ผ่านกลางการ์ดที่ --px 25 / 75 แล้วออกไปอีกข้าง */
+    const HAZE_LOBE = (at, a) =>
+        `radial-gradient(ellipse 130% 130% at calc(50% + (var(--px,50) - ${at}) * 7%) calc(50% + (var(--px,50) - ${at}) * ${at < 50 ? '-2.5' : '2.5'}% + (var(--py,50) - 50) * -3%),` +
+        `rgba(210,218,232,${a}) 0%,rgba(210,218,232,${(a * 0.93).toFixed(2)}) 50%,rgba(210,218,232,${(a * 0.43).toFixed(2)}) 78%,rgba(210,218,232,0) 100%)`;
+    const HAZE = (a) => `${HAZE_LOBE(25, a)},${HAZE_LOBE(75, a)}`;
     /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
     const HEART_HUE =
         'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
@@ -269,9 +273,10 @@
     /* name = ชื่อเดียวกับใน assets/data/products.json */
     const COATS = {
         /* การ์ดทุกใบเคลือบร้อนผิวมันวาวอยู่แล้ว ฟิล์มอื่นเคลือบเย็นทับอีกชั้น → มันวาว = ผิวเริ่มต้น */
-        none: { label: 'มันวาว', shine: 1 },
-        glossy: { short: 'มันวาว', label: 'มันวาว', shine: 1 },
-        matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, haze: true },
+        /* มันวาว: แสงเงาสะท้อนกวาดผ่านการ์ดชัดๆ เฉพาะช่วงมุมรับแสง (ลักษณะเดียวกับด้าน แต่แรงกว่า) */
+        none: { label: 'มันวาว', shine: 0, haze: 0.84 },
+        glossy: { short: 'มันวาว', label: 'มันวาว', shine: 0, haze: 0.84 },
+        matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, haze: 0.28 },
         rainbow: {
             name: 'รุ้ง',
             label: 'ฟิล์มรุ้ง',
@@ -311,7 +316,7 @@
             p = Q('.pv-pat', face),
             sh = Q('.pv-shine', face),
             base = Q('.pv-base', face);
-        face.classList.toggle('coat-none', id === 'none');
+        face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
         const extra = c.hearts ? 4 : c.dust ? 2 : c.stars ? 1 : 0;
@@ -363,17 +368,17 @@
         }
         if (c.haze) {
             t.style.display = '';
-            t.style.background = MATTE_HAZE;
+            t.style.background = HAZE(c.haze);
             t.style.backgroundBlendMode = '';
             t.style.backgroundSize = '100% 100%';
             t.style.backgroundPosition = '0 0';
             t.style.mixBlendMode = 'normal';
-            t.style.opacity = 'calc(.02 + var(--g,0)*.19)';
+            t.style.opacity = '1';
             t.style.filter = '';
             setMask(t, 'none', 'auto', 'repeat');
             p.style.display = 'none';
             sh.style.opacity = '0';
-            base.style.filter = 'contrast(calc(.97 - var(--g,0)*.08)) saturate(calc(.95 - var(--g,0)*.32))';
+            base.style.filter = '';
             return;
         }
         if (c.rainbow) {
