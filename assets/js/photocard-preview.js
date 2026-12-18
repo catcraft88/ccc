@@ -243,6 +243,19 @@
         'transparent 0%,transparent calc(30% + var(--dk)),#ff3b3b calc(36% + var(--dk)),#ff9a2e calc(41% + var(--dk)),#ffe03a calc(46% + var(--dk)),#4cf27a calc(52% + var(--dk)),#2fd6ff calc(58% + var(--dk)),#3d5bff calc(64% + var(--dk)),#8a45ff calc(70% + var(--dk)),rgba(100,70,255,.55) calc(82% + var(--dk)),transparent calc(96% + var(--dk))' + ',transparent 100%)';
     const DUST_STAR_LIGHT =
         'radial-gradient(ellipse 90% 65% at calc(50% + (var(--px,50) - 50) * 1.4%) calc(50% + (var(--py,50) - 50) * -1.4%),#fff 0%,#fff 40%,#000 85%)';
+    /* รุ้ง (ตามฟิล์มจริง คลิปการ์ดใบเดียว): ฟิล์มใส ผิวเรียบ (ริ้วในคลิปมาจากกระดาษตัวอย่าง ไม่ใช่ฟิล์ม)
+       แสงไฟสะท้อนเป็นสีรุ้งก้อนใหญ่ทาบทั้งส่วนของการ์ด ในใบเดียวเห็นสีไล่กัน 2–3 สี (เช่น ม่วง→ฟ้า→เขียว)
+       เอียงแล้วสีกวาดผ่านไปทั้งสเปกตรัม บางมุมไม่มีสีเลย · สีสดบนส่วนมืด บนส่วนขาวเป็นสีอ่อนๆ
+       สเปกตรัมกว้าง ~2.5 เท่าความกว้างการ์ด (ellipse 100% × 64.7% = วงกลมรัศมีเท่าความกว้างการ์ด 55×85) */
+    const RB_C = 'calc(-70% + (var(--px,50) - 50) * -6%) calc(-45% + (var(--py,50) - 50) * 5%)';
+    const RB_ARC =
+        `radial-gradient(ellipse 100% 64.7% at ${RB_C},` +
+        '#ff3d4a 0%,#7a4dff 45%,#5a5cff 75%,#2f8bff 100%,#1fd0ff 125%,#2ee8a0 148%,#46f05a 168%,#c8f03a 190%,#ffd83a 210%,#ff9a2a 232%,#ff4040 255%,rgba(255,64,64,.3) 280%,rgba(122,77,255,.5) 310%)';
+    /* ช่วงที่สีติด: แสงก้อนใหญ่นุ่มๆ ที่เลื่อนเร็วตามมุม (ออกนอกการ์ดได้ = ไม่มีสี) + จางทั่วใบ */
+    const RB_LIGHT = [
+        'radial-gradient(ellipse 90% 62% at calc(50% + (var(--px,50) - 50) * 2.3%) calc(50% + (var(--py,50) - 50) * -2.2%),#000 0%,#000 35%,rgba(0,0,0,.35) 70%,transparent 100%)',
+        'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))',
+    ].join(',');
     /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
     const HEART_HUE =
         'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
@@ -262,7 +275,7 @@
             label: 'ฟิล์มรุ้ง',
             group: 'film',
             shine: 0.8,
-            tint: () => ['repeating-linear-gradient(115deg,#ff7ac6 0%,#ffd479 6%,#9dffb0 12%,#72dcff 18%,#b694ff 24%,#ff7ac6 30%)', '400% 400%', 'overlay', 'calc(.25 + var(--g)*.5)'],
+            rainbow: true,
         },
         glitter: { name: 'กลิตเตอร์', label: 'ฟิล์มกลิตเตอร์', group: 'film', shine: 0.6, tex: () => [GLITTER(), 110, 0.6, 0.4] },
         crystal: { name: 'คริสตัล', label: 'ฟิล์มคริสตัล', group: 'film' },
@@ -287,6 +300,7 @@
         el.style.maskImage = el.style.webkitMaskImage = img;
         el.style.maskSize = el.style.webkitMaskSize = size;
         el.style.maskRepeat = el.style.webkitMaskRepeat = repeat;
+        el.style.maskComposite = el.style.webkitMaskComposite = '';
     }
     /* foilMask = ตำแหน่งฟอยล์ (รูป) · 'none' = ยังไม่มีไฟล์ฟอยล์ */
     function applyCoat(face, id, scale, foilMask) {
@@ -342,6 +356,29 @@
             p.style.filter = '';
             setMask(p, m, '100% 100%', 'no-repeat');
             sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
+            base.style.filter = '';
+            return;
+        }
+        if (c.rainbow) {
+            // แถบรุ้ง: screen = สดบนส่วนมืด · ชั้นปกติจางๆ = เห็นสีบนส่วนสว่าง · มาสก์ = ริ้วหยาบ ∩ ช่วงที่แสงตก
+            for (const [el, blend, op, f] of [
+                [t, 'hard-light', '.75', 'saturate(1.7) brightness(calc(1 + var(--g,0)*.2))'],
+                [p, 'screen', '.32', 'saturate(1.4)'],
+            ]) {
+                el.style.display = '';
+                el.style.background = RB_ARC;
+                el.style.backgroundBlendMode = '';
+                el.style.backgroundSize = '100% 100%';
+                el.style.backgroundPosition = '0 0';
+                el.style.mixBlendMode = blend;
+                el.style.opacity = op;
+                el.style.filter = f;
+                // ก้อนแสง ∪ จางทั่วใบ (ผิวฟิล์มเรียบ ไม่มีลาย)
+                setMask(el, RB_LIGHT, '100% 100%', 'no-repeat');
+                el.style.maskComposite = 'add';
+                el.style.webkitMaskComposite = 'source-over';
+            }
+            sh.style.opacity = `calc(${0.3 * c.shine} + var(--g,0)*${0.8 * c.shine})`;
             base.style.filter = '';
             return;
         }
@@ -449,6 +486,8 @@
             t.style.mixBlendMode = blend;
             t.style.opacity = op;
             t.style.backgroundPosition = 'calc(var(--px,50)*1%) calc(var(--py,50)*1%)';
+            t.style.backgroundBlendMode = '';
+            t.style.filter = '';
             setMask(t, 'none', 'auto', 'repeat');
         } else t.style.display = 'none';
         if (c.tex) {
