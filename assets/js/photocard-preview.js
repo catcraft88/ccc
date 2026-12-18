@@ -47,8 +47,9 @@
     const MATTE_FILTER = 'contrast(.93) saturate(.9) brightness(1.04)';
     /* name = ชื่อเดียวกับใน assets/data/products.json */
     const COATS = {
-        none: { label: 'ไม่เคลือบ (ผิวมันวาว)', shine: 1 },
-        glossy: { name: 'มันวาว', label: 'ฟิล์มมันวาว', group: 'film', shine: 1 },
+        /* การ์ดทุกใบเคลือบร้อนผิวมันวาวอยู่แล้ว ฟิล์มอื่นเคลือบเย็นทับอีกชั้น → มันวาว = ผิวเริ่มต้น */
+        none: { label: 'มันวาว', shine: 1 },
+        glossy: { short: 'มันวาว', label: 'มันวาว', shine: 1 },
         matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, tint: () => [NOISE, 'auto', 'overlay', '.55'], filter: MATTE_FILTER },
         rainbow: {
             name: 'รุ้ง',
@@ -73,6 +74,8 @@
     const keyOf = (name) => Object.keys(COATS).find((k) => COATS[k].name === name) || 'none';
     /* ถ้ายังไม่พร้อม การ์ดแสดงแบบไม่มีเอฟเฟกต์ */
     const shown = (k) => (ready(k) ? k : 'none');
+    /* มันวาว (ฟิล์ม) กับไม่เคลือบ หน้าตาเหมือนกัน */
+    const same = (k) => (k === 'glossy' ? 'none' : k);
 
     function setMask(el, img, size, repeat) {
         el.style.maskImage = el.style.webkitMaskImage = img;
@@ -132,37 +135,31 @@
         base.style.filter = c.filter || '';
     }
 
-    /* ===== ลายน้ำ: ขาวฝ้าบางๆ ฟอนต์ Mitr วางสลับฟันปลาทั่วใบ (เฉพาะรูปของลูกค้า) ===== */
+    /* ===== ลายน้ำ: ข้อความเล็กจางๆ กลางขอบล่าง (เฉพาะด้านที่เป็นรูปของลูกค้า) ===== */
+    const WM_TEXT = 'CCC 猫 SAMPLE';
     function makeWM() {
-        const k = 2,
-            TW = 150,
-            TH = 150,
+        const W = frontBase.clientWidth,
+            H = frontBase.clientHeight;
+        if (!W || !H) return;
+        const k = Math.min(3, window.devicePixelRatio || 1) * 1.5,
             c = document.createElement('canvas');
-        c.width = TW * k;
-        c.height = TH * k;
-        const x = c.getContext('2d');
+        c.width = Math.round(W * k);
+        c.height = Math.round(H * k);
+        const x = c.getContext('2d'),
+            fs = Math.max(8, W * 0.042);
         x.scale(k, k);
-        x.font = '500 13px Mitr,"Noto Sans JP",sans-serif';
         x.textAlign = 'center';
         x.textBaseline = 'middle';
-        x.shadowColor = 'rgba(40,30,70,.22)';
+        x.fillStyle = '#fff';
+        x.font = `500 ${fs}px Mitr,"Noto Sans JP",sans-serif`;
+        if ('letterSpacing' in x) x.letterSpacing = `${(fs * 0.12).toFixed(1)}px`;
+        x.globalAlpha = 0.5;
+        x.shadowColor = 'rgba(40,30,70,.35)';
         x.shadowBlur = 3;
-        x.fillStyle = 'rgba(255,255,255,.42)';
-        [[0.25, 0.25], [0.75, 0.75], [1.25, 0.25], [-0.25, 0.75], [0.25, 1.25], [0.75, -0.25]].forEach(([u, v]) => {
-            x.save();
-            x.translate(TW * u, TH * v);
-            x.rotate((-30 * Math.PI) / 180);
-            x.fillText('CCC 猫 SAMPLE', 0, 0);
-            x.restore();
-        });
+        x.fillText(WM_TEXT, W / 2, H - H * 0.035 - fs / 2);
         const url = `url(${c.toDataURL()})`;
-        QA('.pv-wm').forEach((e) => {
-            e.style.backgroundImage = url;
-            e.style.backgroundSize = `${TW}px ${TH}px`;
-        });
+        QA('.pv-wm').forEach((e) => (e.style.backgroundImage = url));
     }
-    makeWM();
-    if (document.fonts) document.fonts.load('500 13px Mitr').then(makeWM, () => {});
 
     /* ===== สถานะ: ตัวเลือกการเคลือบมาจากกล่องสั่งซื้อจริง ===== */
     const bridge = () => window.cccPhotocard || null;
@@ -172,8 +169,10 @@
         if (!s) return { front: 'none', back: 'none', backPrinted: false, wt: 'normal' };
         const wt = s.workType;
         if (wt === 'normal') return { front: 'none', back: 'none', backPrinted: s.opt === 1, wt };
-        if (wt === 'mix') return { front: keyOf(s.front), back: keyOf(s.back), backPrinted: true, wt };
-        return { front: keyOf(s.front), back: s.opt === 2 ? keyOf(s.back) : 'none', backPrinted: s.opt >= 1, wt };
+        if (wt === 'mix' || s.opt === 2) return { front: keyOf(s.front), back: keyOf(s.back), backPrinted: true, wt };
+        // เคลือบ 1 ด้าน: ปกติด้านหน้า แต่เลือกจากพรีวิวให้เป็นด้านหลังได้ (พิมพ์ 2 ด้าน)
+        if (s.opt === 1 && s.oneSide === 'back') return { front: 'none', back: keyOf(s.front), backPrinted: true, wt };
+        return { front: keyOf(s.front), back: 'none', backPrinted: s.opt === 1, wt };
     }
     const src = { front: 'shop', back: 'shop' };
     let foilImgF = null,
@@ -188,54 +187,70 @@
     const SHOP_BACK = URL.createObjectURL(new Blob([BACK_SVG(true)], { type: 'image/svg+xml' }));
     const SHOP_BACK_FOIL = svgUrl(BACK_SVG(false));
 
-    /* ===== รูปด้านหน้า: จัดตำแหน่ง/ซูม ===== */
+    /* ===== รูปของลูกค้า: จัดตำแหน่ง/ซูมได้ทั้งหน้าและหลัง ===== */
     const frontBase = Q('.pv-base', front),
-        backBase = Q('.pv-base', back),
-        img = $('pvImg');
-    let iw = 0,
-        ih = 0,
-        zoom = 1,
-        ox = 0,
-        oy = 0,
+        backBase = Q('.pv-base', back);
+    const userBackEl = document.createElement('img');
+    userBackEl.alt = 'รูปด้านหลัง';
+    const F = {
+        front: { base: frontBase, img: $('pvImg'), iw: 0, ih: 0, zoom: 1, ox: 0, oy: 0, L: {} },
+        back: { base: backBase, img: userBackEl, iw: 0, ih: 0, zoom: 1, ox: 0, oy: 0, L: {} },
+    };
+    let editSide = 'front',
         userFront = null,
-        userBack = null,
-        userBackImg = null,
-        L = {};
-    function layout() {
-        if (!iw) return;
-        const W = frontBase.clientWidth,
-            H = frontBase.clientHeight;
+        userBack = null;
+    const E = () => F[editSide];
+    function layoutFace(f) {
+        if (!f.iw || !f.img.isConnected) return;
+        const W = f.base.clientWidth,
+            H = f.base.clientHeight;
         if (!W) return;
-        const s = Math.max(W / iw, H / ih) * zoom,
-            dw = iw * s,
-            dh = ih * s,
+        const s = Math.max(W / f.iw, H / f.ih) * f.zoom,
+            dw = f.iw * s,
+            dh = f.ih * s,
             mx = (dw - W) / 2 / W,
             my = (dh - H) / 2 / W;
-        ox = Math.max(-mx, Math.min(mx, ox));
-        oy = Math.max(-my, Math.min(my, oy));
-        const x = W / 2 - dw / 2 + ox * W,
-            y = H / 2 - dh / 2 + oy * W;
-        L = { W, H, s, x, y };
-        img.style.width = iw + 'px';
-        img.style.height = ih + 'px';
-        img.style.transform = `translate(${x}px,${y}px) scale(${s})`;
-        $('pvLow').hidden = !(Math.round(W / s / CARD_IN) < 150 && mode === 'edit');
+        f.ox = Math.max(-mx, Math.min(mx, f.ox));
+        f.oy = Math.max(-my, Math.min(my, f.oy));
+        const x = W / 2 - dw / 2 + f.ox * W,
+            y = H / 2 - dh / 2 + f.oy * W;
+        f.L = { W, H, s, x, y };
+        f.img.classList.remove('fill');
+        f.img.style.width = f.iw + 'px';
+        f.img.style.height = f.ih + 'px';
+        f.img.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+    }
+    function layout() {
+        layoutFace(F.front);
+        layoutFace(F.back);
+        const e = E();
+        $('pvLow').hidden = !(mode === 'edit' && e.L.s && Math.round(e.L.W / e.L.s / CARD_IN) < 150);
         queueFoil();
     }
-    function setFront(url) {
+    function setImage(f, url, done) {
         const t = new Image();
         t.onload = () => {
-            iw = t.naturalWidth;
-            ih = t.naturalHeight;
-            img.src = url;
-            zoom = 1;
-            ox = oy = 0;
-            $('pvZoom').value = 1;
+            f.iw = t.naturalWidth;
+            f.ih = t.naturalHeight;
+            f.img.src = url;
+            f.zoom = 1;
+            f.ox = f.oy = 0;
+            if (f === F.front) scene.classList.add('ready');
+            if (done) done();
             layout();
         };
         t.src = url;
     }
-    if (window.ResizeObserver) new ResizeObserver(layout).observe(frontBase);
+    let wmW = 0;
+    if (window.ResizeObserver)
+        new ResizeObserver(() => {
+            layout();
+            if (frontBase.clientWidth !== wmW) {
+                wmW = frontBase.clientWidth;
+                makeWM();
+            }
+        }).observe(frontBase);
+    if (document.fonts) document.fonts.load('500 13px Mitr').then(makeWM, () => {});
 
     /* ตำแหน่งฟอยล์: PNG พื้นโปร่งใส ส่วนที่ทึบ = ฟอยล์ วางทับรูปด้วยตำแหน่ง/ซูมเดียวกัน */
     const maskFrom = (draw) => {
@@ -261,31 +276,30 @@
         frontFoil =
             src.front === 'shop'
                 ? SAMPLE_FOIL
-                : foilImgF && iw && L.W
-                  ? maskFrom((x, w) => {
-                        const k = w / L.W;
-                        x.drawImage(foilImgF, L.x * k, L.y * k, iw * L.s * k, ih * L.s * k);
-                    })
+                : foilImgF && F.front.L.W
+                  ? maskFrom((x, w) => drawFoil(x, w, foilImgF, F.front))
                   : 'none';
         backFoil =
             src.back === 'shop'
                 ? SHOP_BACK_FOIL
-                : foilImgB && userBackImg
-                  ? maskFrom((x, w, h) => {
-                        const bw = userBackImg.naturalWidth,
-                            bh = userBackImg.naturalHeight,
-                            s = Math.max(w / bw, h / bh);
-                        x.drawImage(foilImgB, (w - bw * s) / 2, (h - bh * s) / 2, bw * s, bh * s);
-                    })
+                : foilImgB && F.back.L.W
+                  ? maskFrom((x, w) => drawFoil(x, w, foilImgB, F.back))
                   : 'none';
+    }
+    function drawFoil(x, w, im, f) {
+        const k = w / f.L.W;
+        x.drawImage(im, f.L.x * k, f.L.y * k, f.iw * f.L.s * k, f.ih * f.L.s * k);
     }
     function drawBack() {
         const d = derived();
         if (!d.backPrinted) backBase.innerHTML = '<div class="pv-blank">ด้านหลังไม่พิมพ์<br><small>แตะไอคอนเพื่อใส่รูปด้านหลัง</small></div>';
-        else {
-            const u = src.back === 'shop' ? SHOP_BACK : userBack;
-            if (!Q('img', backBase) || Q('img', backBase).getAttribute('src') !== u) backBase.innerHTML = `<img class="fill" src="${u}" alt="ด้านหลัง">`;
-        }
+        else if (src.back === 'user') {
+            if (userBackEl.parentNode !== backBase || backBase.children.length > 1) {
+                backBase.textContent = '';
+                backBase.appendChild(userBackEl);
+                layoutFace(F.back);
+            }
+        } else if (!Q('img.fill', backBase)) backBase.innerHTML = `<img class="fill" src="${SHOP_BACK}" alt="ด้านหลัง">`;
         $('pvUpBack').classList.toggle('corner', d.backPrinted && src.back === 'user');
     }
     function paintCoats() {
@@ -353,11 +367,17 @@
     }
     const showBack = () => side !== 'back' && snapTo(nearest() + 180);
     const showFront = () => side !== 'front' && snapTo(nearest() + 180);
+    let onThumb = '';
     function caption() {
         const d = derived(),
             k = side === 'front' ? d.front : d.back;
-        const vis = side === 'back' && d.wt === 'mix' ? d.back : d.front;
-        QA('.pv-thumb').forEach((b) => b.classList.toggle('on', b.dataset.coat === (vis === 'none' ? 'glossy' : vis)));
+        // รูปย่อที่เลือก = การเคลือบของด้านที่กำลังเห็น (ด้านหลังที่ไม่พิมพ์ = ไม่เลือกอะไร)
+        const vis = side === 'back' && !d.backPrinted ? '' : k === 'none' ? 'glossy' : k;
+        QA('.pv-thumb').forEach((b) => b.classList.toggle('on', b.dataset.coat === vis));
+        if (vis !== onThumb) {
+            onThumb = vis;
+            railTo(vis);
+        }
         const c = COATS[k];
         let t = c.label;
         if (!ready(k)) t += ' (ตัวอย่างรออัปเดต)';
@@ -385,7 +405,7 @@
         if (pts.size === 2) {
             const [a, b] = [...pts.values()];
             pinch0 = Math.hypot(a.x - b.x, a.y - b.y);
-            zoom0 = zoom;
+            zoom0 = E().zoom;
         }
     });
     scene.addEventListener('pointermove', (e) => {
@@ -402,8 +422,8 @@
         pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pts.size === 2 && mode === 'edit') {
             const [a, b] = [...pts.values()];
-            zoom = Math.max(1, Math.min(3, (zoom0 * Math.hypot(a.x - b.x, a.y - b.y)) / pinch0));
-            $('pvZoom').value = zoom;
+            E().zoom = Math.max(1, Math.min(3, (zoom0 * Math.hypot(a.x - b.x, a.y - b.y)) / pinch0));
+            $('pvZoom').value = E().zoom;
             layout();
             return;
         }
@@ -411,9 +431,10 @@
             dy = e.clientY - last.y;
         last = { x: e.clientX, y: e.clientY };
         if (mode === 'edit') {
-            const W = frontBase.clientWidth;
-            ox += dx / W;
-            oy += dy / W;
+            const f = E(),
+                W = f.base.clientWidth;
+            f.ox += dx / W;
+            f.oy += dy / W;
             layout();
         } else {
             ry += dx * 0.55;
@@ -436,8 +457,9 @@
         (e) => {
             if (mode !== 'edit') return;
             e.preventDefault();
-            zoom = Math.max(1, Math.min(3, zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)));
-            $('pvZoom').value = zoom;
+            const f = E();
+            f.zoom = Math.max(1, Math.min(3, f.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)));
+            $('pvZoom').value = f.zoom;
             layout();
         },
         { passive: false },
@@ -447,8 +469,8 @@
             const m = { ArrowLeft: [-0.01, 0], ArrowRight: [0.01, 0], ArrowUp: [0, -0.01], ArrowDown: [0, 0.01] }[e.key];
             if (m) {
                 e.preventDefault();
-                ox += m[0];
-                oy += m[1];
+                E().ox += m[0];
+                E().oy += m[1];
                 layout();
             }
             return;
@@ -474,29 +496,29 @@
         src.front = 'user';
         foilImgF = null;
         markUploaded();
-        setFront(url);
         hideHint();
-        refresh();
-        setMode('edit');
+        setImage(F.front, url, () => {
+            refresh();
+            setMode('edit', 'front');
+        });
     }
     function useBack(url) {
-        const t = new Image();
-        t.onload = () => {
+        setImage(F.back, url, () => {
             userBack = url;
-            userBackImg = t;
             src.back = 'user';
             foilImgB = null;
             markUploaded();
             hideHint();
             // ใส่รูปหลังแล้วแต่ยังพิมพ์ด้านเดียว → เปลี่ยนเป็นพิมพ์ 2 ด้าน
             if (!derived().backPrinted && bridge())
-                bridge().apply((s) => {
-                    s.opt = 1;
+                bridge().apply((s, applyChoice) => {
+                    if (s.workType === 'mix') return;
+                    if (s.workType === 'normal') s.opt = 1;
+                    else if (s.opt === 0) applyChoice(s, 'opt', 1);
                 });
             refresh();
-            showBack();
-        };
-        t.src = url;
+            setMode('edit', 'back');
+        });
     }
     $('pvUpFront').addEventListener('click', () => $('pvFileFront').click());
     $('pvUpBack').addEventListener('click', () => $('pvFileBack').click());
@@ -549,14 +571,16 @@
         '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 2.5v13a2 2 0 0 0 2 2h13M2.5 6.5h13a2 2 0 0 1 2 2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const ICON_DONE =
         '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    function setMode(m) {
+    function setMode(m, s) {
         mode = m;
         scene.classList.toggle('edit', m === 'edit');
         show($('pvZoomBox'), m === 'edit');
         if (m !== 'edit') $('pvLow').hidden = true;
         else {
-            showFront();
-            snapTo(0, 0);
+            editSide = s || side;
+            // หันด้านที่จะจัดมาตรงๆ
+            snapTo(editSide === 'front' ? Math.round(ry / 360) * 360 : Math.round((ry - 180) / 360) * 360 + 180, 0);
+            $('pvZoom').value = E().zoom;
             layout();
         }
         tools();
@@ -572,7 +596,7 @@
         show($('pvUpBtn'), !userFace && !ed);
         setLb($('pvUpBtn'), onBack ? 'ใส่รูปด้านหลัง' : 'ใส่รูป');
         const ab = $('pvAdjust');
-        show(ab, src.front === 'user' && !onBack);
+        show(ab, userFace && (!onBack || d.backPrinted));
         ab.classList.toggle('on', ed);
         if (ab.dataset.ed !== String(ed)) {
             ab.dataset.ed = String(ed);
@@ -613,15 +637,16 @@
         e.currentTarget.blur();
         pressed = null;
         src.front = src.back = 'shop';
-        userFront = userBack = userBackImg = foilImgF = foilImgB = null;
+        userFront = userBack = foilImgF = foilImgB = null;
+        F.back.iw = 0;
         setMode('view');
-        setFront(SAMPLE);
+        setImage(F.front, SAMPLE);
         refresh();
         showFront();
         sweep();
     });
     $('pvZoom').addEventListener('input', (e) => {
-        zoom = +e.target.value;
+        E().zoom = +e.target.value;
         layout();
     });
 
@@ -652,23 +677,68 @@
         if (!b || !ready(b.dataset.coat)) return;
         chooseCoat(b.dataset.coat);
     });
-    /* มันวาว: ถ้ากำลังเลือกฟิล์มอยู่ = ฟิล์มมันวาว ไม่อย่างนั้น = ไม่เคลือบ (ผิวการ์ดมันวาวอยู่แล้ว) */
+    /* แถบฟิล์มด้านข้าง: เลื่อนให้รูปย่อที่เลือกอยู่กลางแถบ + จางขอบบน/ล่างเมื่อยังเลื่อนต่อได้ */
+    const rail = $('pvRail');
+    function railEdge() {
+        rail.classList.toggle('top', rail.scrollTop < 4);
+        rail.classList.toggle('end', rail.scrollTop + rail.clientHeight > rail.scrollHeight - 4);
+    }
+    function railTo(k) {
+        const t = k && Q(`.pv-thumb[data-coat="${k}"]`, rail);
+        if (!t || !rail.clientHeight) return railEdge();
+        rail.scrollTo({ top: t.offsetTop - (rail.clientHeight - t.offsetHeight) / 2, behavior: reduced() ? 'auto' : 'smooth' });
+    }
+    rail.addEventListener('scroll', railEdge, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => railTo(onThumb)).observe(rail);
+
+    /* กดรูปย่อ = เปลี่ยนการเคลือบของ "ด้านที่กำลังเห็น" แล้วแปลงเป็นตัวเลือกในกล่องสั่งซื้อ
+       มันวาว = ผิวเริ่มต้นของการ์ด (ไม่เคลือบเพิ่ม) */
     function chooseCoat(k) {
         const b = bridge();
         if (!b) return;
         hideHint();
-        const name = COATS[k].name,
-            onBack = side === 'back';
-        b.apply((s, applyChoice, applyPick) => {
-            if (k === 'glossy' && (s.workType === 'normal' || s.workType === 'foil')) {
-                if (s.workType === 'foil') applyChoice(s, 'workType', 0);
-                return;
-            }
-            if (s.workType === 'normal' || s.workType === 'foil') applyChoice(s, 'workType', 1);
-            if (s.workType === 'mix') applyPick(s, onBack && b.kind(s.back) === 'film' ? 'back' : 'front', name);
-            else if (s.opt === 2) applyPick(s, onBack ? 'back' : 'front', name);
-            else applyPick(s, 'film', name);
-        });
+        const d = derived(),
+            nm = (key) => (key === 'none' ? null : COATS[key].name),
+            val = k === 'glossy' ? null : COATS[k].name;
+        let f = nm(d.front),
+            bk = d.backPrinted ? nm(d.back) : null;
+        if (side === 'back' && d.backPrinted) bk = val;
+        else f = val;
+        if (f === nm(d.front) && bk === (d.backPrinted ? nm(d.back) : null)) return;
+        b.apply((s) => setCoats(s, f, bk, d.backPrinted, b.kind));
+    }
+    /* หน้า/หลัง (null = มันวาว) + พิมพ์กี่ด้าน → workType / opt / ชื่อฟิล์ม-ฟอยล์ */
+    function setCoats(s, f, bk, two, kind) {
+        s.oneSide = 'front';
+        const one = (x, sideName, opt) => {
+            const kd = kind(x);
+            s.workType = kd;
+            s.opt = opt;
+            s[kd] = s.front = s.back = x;
+            s.backLinked = true;
+            s.oneSide = sideName;
+        };
+        if (!two) {
+            if (f) one(f, 'front', 0);
+            else (s.workType = 'normal'), (s.opt = 0);
+        } else if (!f && !bk) (s.workType = 'normal'), (s.opt = 1);
+        else if (!f || !bk) one(f || bk, f ? 'front' : 'back', 1);
+        else if (kind(f) === kind(bk)) {
+            s.workType = kind(f);
+            s.opt = 2;
+            s[kind(f)] = f;
+            s.front = f;
+            s.back = bk;
+            s.backLinked = f === bk;
+        } else {
+            s.workType = 'mix';
+            s.opt = 0;
+            s.front = f;
+            s.back = bk;
+            s[kind(f)] = f;
+            s[kind(bk)] = bk;
+            s.backLinked = false;
+        }
     }
 
     /* ===== วาดใหม่เมื่อกล่องสั่งซื้อเปลี่ยน ===== */
@@ -690,20 +760,20 @@
         prev = d;
         refresh();
         if (!p) return;
-        // ด้านไหนเปลี่ยน หันด้านนั้นมาให้ดู แล้วเอียงให้เห็นแสงบนฟิล์ม
-        if (p.front !== d.front) {
-            showFront();
-            sweep();
-        } else if (p.back !== d.back || p.backPrinted !== d.backPrinted) {
-            if (d.backPrinted) showBack();
-            else showFront();
-            if (d.back !== 'none') sweep();
-        }
+        // ด้านไหนเปลี่ยน หันด้านนั้นมาให้ดู (เปลี่ยนทั้งสองด้าน = อยู่ด้านเดิม) แล้วเอียงให้เห็นแสงบนฟิล์ม
+        const fc = same(p.front) !== same(d.front),
+            bc = same(p.back) !== same(d.back) || p.backPrinted !== d.backPrinted;
+        if (!fc && !bc) return;
+        let to = fc && bc ? side : fc ? 'front' : 'back';
+        if (to === 'back' && !d.backPrinted) to = 'front';
+        if (to === 'back') showBack();
+        else showFront();
+        if (same(to === 'back' ? d.back : d.front) !== 'none') sweep();
     }
     document.addEventListener('ccc:photocard-change', onOrderChange);
     document.addEventListener('ccc:photocard-ready', onOrderChange);
 
-    setFront(SAMPLE);
+    setImage(F.front, SAMPLE);
     onOrderChange();
     render();
     try {

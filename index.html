@@ -8766,13 +8766,31 @@ html body #bottomNav .lg-nav-item:active {
 @media (prefers-reduced-motion: reduce) {
   html body #bottomNav .lg-nav-item:active { transform: none; }
 }
+/* ===== v88: หน้าโฟโต้การ์ดบนคอม — การ์ดพรีวิวซ้าย · รายละเอียด / ตัวเลือก / ตารางราคา เรียงอยู่ขวา (มือถือเหมือนเดิม) ===== */
+@media (min-width: 768px) {
+  /* ขอบล่างซ้าย-ขวาเท่ากันเสมอ: กล่องพรีวิวยืดเท่าคอลัมน์ขวา กล่องตัวเลือกยืดเท่ากล่องพรีวิว */
+  html body #photocard .pcx {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 14px;
+    align-items: start;
+  }
+  html body #photocard .pcx-grid { display: contents; }
+  html body #photocard .pv-gallery { grid-column: 1; grid-row: 1 / 4; align-self: stretch; }
+  html body #photocard .pcx-detail { grid-column: 2; grid-row: 1; }
+  html body #photocard .pcx-order { grid-column: 2; grid-row: 2; align-self: stretch; }
+  html body #photocard .pcx-prices { grid-column: 2; grid-row: 3; }
+  /* เปิดตารางราคายาวลงไป: การ์ดเลื่อนตามจอ */
+  html body #photocard .pv-main { position: sticky; top: 142px; }
+}
 /* ===== v87: พรีวิวการ์ด (หน้าโฟโต้การ์ด) — การ์ดหมุน/พลิกได้ ลองใส่รูปของตัวเอง ดูฟิล์มแต่ละแบบ
    สคริปต์อยู่ที่ assets/js/photocard-preview.js (โหลดเมื่อเปิดหน้าโฟโต้การ์ดเท่านั้น) ===== */
 html body .pcx-page .pv-stage {
   position: relative;
-  aspect-ratio: 5/4;
+  aspect-ratio: 1/1.05;
   display: grid;
-  place-items: center;
+  place-items: start center;
   perspective: 1800px;
   container-type: size;
   overflow: visible;
@@ -8785,7 +8803,7 @@ html body .pcx-page .pv-stage {
   outline: 0;
 }
 @media (max-width: 600px) {
-  html body .pcx-page .pv-stage { aspect-ratio: 1/1.08; }
+  html body .pcx-page .pv-stage { aspect-ratio: 1/1.33; }
 }
 html body .pcx-page .pv-stage:focus-visible { box-shadow: 0 0 0 3px var(--lg-focus); }
 html body .pcx-page .pv-stage.edit { cursor: move; }
@@ -8795,19 +8813,21 @@ html body .pcx-page .pv-stage::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 4cqh;
-  width: 42cqh;
-  height: 4cqh;
+  bottom: -3cqh;
+  width: 50cqh;
+  height: 5cqh;
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(60, 40, 110, 0.25), transparent);
   pointer-events: none;
 }
-/* การ์ด 5.5 × 8.5 cm มุมมน 0.5 cm หนา 300 แกรม (ขยายความหนาให้เห็นชัดขึ้นราว 2 เท่า) */
+/* การ์ด 5.5 × 8.5 cm มุมมน 0.5 cm หนา 300 แกรม (ขยายความหนาให้เห็นชัดขึ้นราว 2 เท่า)
+   ขอบบนการ์ดตรงกับรูปย่อฟิล์มอันแรก (เว้น 3px เท่ากัน) */
 .pv-card {
   --rad: 9.09% / 5.88%;
-  --t: 0.9cqh;
+  --t: 1cqh;
   position: relative;
-  height: 86cqh;
+  height: calc(100cqh - 3px);
+  margin-top: 3px;
   aspect-ratio: 55/85;
   transform-style: preserve-3d;
 }
@@ -8834,6 +8854,22 @@ html body .pcx-page .pv-stage::after {
 }
 .pv-edge.out { background: #d9d3e3; }
 .pv-base { position: absolute; inset: 0; overflow: hidden; }
+/* กำลังโหลด: แสงวิ่งบนการ์ดและรูปย่อฟิล์ม จนรูปตัวอย่างขึ้น (ไม่โชว์ไอคอน/ข้อความรูปเสียระหว่างรอ) */
+.pv-stage:not(.ready) .pv-front .pv-base,
+.pv-skel {
+  background: linear-gradient(100deg, #e5def4 30%, #faf8fe 50%, #e5def4 70%) 0 0 / 300% 100%;
+  animation: pvShim 1.3s linear infinite;
+}
+html body.dark-theme .pv-stage:not(.ready) .pv-front .pv-base,
+html body.dark-theme .pv-skel { background-image: linear-gradient(100deg, #2f2a45 30%, #3d3758 50%, #2f2a45 70%); }
+.pv-stage:not(.ready) .pv-up,
+.pv-stage:not(.ready) .pv-try { opacity: 0 !important; animation: none; }
+.pv-stage:not(.ready) .pv-base > img { opacity: 0; }
+.pv-skel { display: block; flex: none; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 13px; }
+@keyframes pvShim {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
 .pv-base > img {
   position: absolute;
   left: 0;
@@ -8863,7 +8899,7 @@ html body .pcx-page .pv-stage::after {
 .pv-face.coat-none .pv-tint,
 .pv-face.coat-none .pv-pat { display: none; }
 /* ลายน้ำ: ขึ้นเฉพาะด้านที่เป็นรูปของลูกค้า */
-.pv-wm { inset: -10%; display: none; }
+.pv-wm { display: none; background-size: 100% 100%; }
 .pv-face.wm .pv-wm { display: block; }
 /* ระยะปลอดภัย (ตอนจัดรูป) */
 .pv-guide {
@@ -8926,20 +8962,26 @@ html body .pcx-page .pv-up:focus-visible { outline: 0; box-shadow: 0 0 0 3px var
   height: 34px;
   filter: drop-shadow(0 1px 2px rgba(40, 20, 80, 0.55)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
 }
+/* หลังใส่รูปแล้ว: ย้ายไปมุมล่างขวา ไอคอนสีขาวฝ้า (ไม่มีกรอบ) เห็นชัดบนรูปทุกสี */
 html body .pcx-page .pv-up.corner {
   left: auto;
   top: auto;
-  right: 3%;
-  bottom: 2%;
-  width: 44px;
-  height: 44px;
+  right: 2%;
+  bottom: 1.5%;
+  width: 40px;
+  height: 40px;
   transform: none;
   animation: none;
-  opacity: 0.85;
+  color: rgba(255, 255, 255, 0.86);
 }
-.pv-up.corner svg { width: 22px; height: 22px; }
-html body .pcx-page .pv-back .pv-up { color: #a794e6; }
-.pv-back .pv-up svg { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
+.pv-up.corner svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 1px 2px rgba(40, 20, 80, 0.5)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+}
+/* ด้านหลังที่ยังว่าง (พื้นขาว): ไอคอนกลางใบเป็นสีม่วง */
+html body .pcx-page .pv-back .pv-up:not(.corner) { color: #a794e6; }
+.pv-back .pv-up:not(.corner) svg { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
 @keyframes pvGlow {
   0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
@@ -8984,18 +9026,20 @@ html body .pcx-page .pv-back .pv-up { color: #a794e6; }
 /* ชื่อฟิล์มใต้การ์ด */
 html body .pcx-page .pv-cap {
   display: block;
-  margin: 6px auto 0;
+  margin: 10px auto 0;
   text-align: center;
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
 /* แถบเครื่องมือใต้การ์ด: แคปซูลกระจกแบบแถบเมนูล่าง ปุ่มที่ควรกดต่อจะยืดพร้อมคำ */
-.pv-dock { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+.pv-dock { display: flex; flex-direction: column; align-items: center; margin-top: 6px; }
 html body .pcx-page .pv-bar {
   display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
   align-items: center;
   gap: 2px;
-  padding: 5px;
+  padding: 4px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.26));
@@ -9009,8 +9053,8 @@ html body .pcx-page .pv-tb {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 46px;
-  min-width: 46px;
+  height: 40px;
+  min-width: 40px;
   max-width: 240px;
   padding: 0 12px;
   border: 0;
@@ -9082,7 +9126,7 @@ html body .pcx-page .pv-tb:focus-visible { outline: 2px solid var(--lg-focus); o
   flex: 0 1 190px;
   min-width: 0;
   max-width: 200px;
-  height: 46px;
+  height: 40px;
   padding: 0 10px 0 12px;
   overflow: hidden;
   transition: max-width 0.5s cubic-bezier(0.34, 1.3, 0.5, 1), padding 0.5s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.3s;
@@ -9122,6 +9166,8 @@ html body .pcx-page .pv-zoom input[type="range"]::-moz-range-thumb {
 }
 @media (prefers-reduced-motion: reduce) {
   .pv-card.snap { transition: none; }
+  .pv-stage:not(.ready) .pv-front .pv-base,
+  .pv-skel { animation: none; }
   html body .pcx-page .pv-up,
   .pv-try { animation: none; }
   html body .pcx-page .pv-up { opacity: 0.9; }
@@ -9129,9 +9175,35 @@ html body .pcx-page .pv-zoom input[type="range"]::-moz-range-thumb {
 .pv-help { margin: 8px 6px 0; text-align: center; line-height: 1.5; font-size: var(--fs-xs); color: var(--text-muted); }
 .pv-help[hidden] { display: none; }
 /* รูปย่อฟิล์ม: การ์ดจิ๋วที่มีเอฟเฟกต์จริง บนพื้นเข้มกลางๆ ให้เห็นความต่างชัด */
-.pv-thead { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 4px 0; }
-html body .pcx-page .pv-thead .pcx-label { margin: 0; }
-.pv-thead small { font-size: var(--fs-xs); color: var(--text-muted); }
+/* การ์ดอยู่ซ้าย แถบฟิล์มเรียงลงอยู่ขวา (สูงเท่าการ์ด+แถบเครื่องมือ เลื่อนขึ้นลงได้) */
+.pv-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 4px; }
+.pv-rail {
+  position: relative;
+  width: 64px;
+  align-self: stretch;
+  contain: size;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-snap-type: y proximity;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 26px), transparent);
+}
+.pv-rail::-webkit-scrollbar { display: none; }
+.pv-rail.top { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
+.pv-rail.end { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px); mask-image: linear-gradient(to bottom, transparent, #000 14px); }
+.pv-rail.top.end { -webkit-mask-image: none; mask-image: none; }
+html body .pcx-page .pv-rail .pcx-thumbs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow: visible;
+  padding: 3px 0 18px;
+}
+html body .pcx-page .pv-rail .pcx-thumb { flex: none; width: 60px; scroll-snap-align: start; scroll-margin-top: 8px; }
+html body .pcx-page .pv-rail .pcx-thumb-img { width: 52px; height: 52px; margin: 0 auto; border-radius: 13px; }
+html body .pcx-page .pv-rail .pcx-thumb-label { margin-top: 4px; font-size: 11px; }
 .pv-thumb .pcx-thumb-img { position: relative; overflow: hidden; }
 .pv-sw { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
 .pv-sw .pv-base { background: linear-gradient(160deg, #4a4560, #211e2e); }
@@ -9159,17 +9231,15 @@ html body.dark-theme .pv-thumb.soon .pv-sw .pv-base { background: linear-gradien
   text-shadow: 0 1px 2px rgba(40, 20, 80, 0.45);
 }
 html body .pcx-page .pv-thumb.soon .pcx-thumb-label { opacity: 0.7; }
-.pv-tsep { flex: none; align-self: stretch; width: 1px; margin: 6px 2px 22px; background: rgba(120, 100, 170, 0.25); }
-/* คอม: ไม่ต้องปัด แสดงครบเป็นตาราง */
-@media (min-width: 700px) {
-  html body .pcx-page #pvThumbs {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
-    gap: 10px;
-    overflow: visible;
-  }
-  .pv-tsep,
-  .pv-swipe { display: none; }
+.pv-tsep { flex: none; width: 32px; height: 1px; background: rgba(120, 100, 170, 0.25); }
+/* คอม: แถบฟิล์มอยู่ซ้ายการ์ด */
+@media (min-width: 768px) {
+  .pv-main { grid-template-columns: auto minmax(0, 1fr); }
+  .pv-rail { order: -1; width: 76px; }
+  html body .pcx-page .pv-rail .pcx-thumb { width: 72px; }
+  html body .pcx-page .pv-rail .pcx-thumb-img { width: 60px; height: 60px; }
+  html body .pcx-page .pv-rail .pcx-thumb-label { font-size: var(--fs-xs); }
+  .pv-skel { width: 60px; height: 60px; }
 }
 .pv-sub { margin: 8px 4px 0; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
 </style>
@@ -9707,17 +9777,18 @@ try {
     </details>
     <div class="pcx-grid">
       <div class="pcx-glass pcx-gallery pv-gallery">
+        <div class="pv-main">
         <div class="pcx-stage-wrap">
           <div class="pv-stage" id="pvScene" tabindex="0" aria-label="การ์ดตัวอย่าง ลากเพื่อหมุน หรือใช้ปุ่มลูกศรซ้ายขวาเพื่อพลิก">
             <div class="pv-card" id="pvCard">
               <i class="pv-edge out" style="--k:0"></i><i class="pv-edge" style="--k:1"></i><i class="pv-edge" style="--k:2"></i><i class="pv-edge" style="--k:3"></i><i class="pv-edge" style="--k:4"></i><i class="pv-edge" style="--k:5"></i><i class="pv-edge" style="--k:6"></i><i class="pv-edge out" style="--k:7"></i>
-              <div class="pv-face pv-front" id="pvFront"><div class="pv-base"><img id="pvImg" alt="รูปด้านหน้า"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpFront" aria-label="ใส่รูปของคุณ" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pv-guide"><span>ระยะปลอดภัย (ตัวอย่าง 3 มม.)</span></div></div>
-              <div class="pv-face pv-back" id="pvBack"><div class="pv-base"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpBack" aria-label="ใส่รูปของคุณด้านหลัง" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+              <div class="pv-face pv-front" id="pvFront"><div class="pv-base"><img id="pvImg" class="fill" src="assets/images/photocard-sample.webp" loading="lazy" decoding="async" alt="" onload="this.closest('.pv-stage').classList.add('ready')"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpFront" aria-label="ใส่รูปของคุณ" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pv-guide"><span>ระยะปลอดภัย (ตัวอย่าง 3 มม.)</span></div></div>
+              <div class="pv-face pv-back" id="pvBack"><div class="pv-base"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpBack" aria-label="ใส่รูปของคุณด้านหลัง" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pv-guide"><span>ระยะปลอดภัย (ตัวอย่าง 3 มม.)</span></div></div>
             </div>
             <span class="pv-try" id="pvTry" aria-hidden="true">ลองใส่รูปของคุณ</span>
             <p class="pv-low" id="pvLow" role="status" hidden>รูปเล็กไป พิมพ์ออกมาอาจไม่คมชัด</p>
           </div>
-          <span class="pv-cap" id="pvCap" aria-live="polite"></span>
+          <span class="pv-cap" id="pvCap" aria-live="polite">มันวาว · ด้านหน้า</span>
           <div class="pv-dock">
             <div class="pv-bar" role="toolbar" aria-label="เครื่องมือการ์ด">
               <div class="pv-zoom gone" id="pvZoomBox" inert aria-hidden="true"><span class="pv-zl" aria-hidden="true">−</span><input type="range" id="pvZoom" min="1" max="3" step="0.01" value="1" aria-label="ซูมรูป"><span class="pv-zl" aria-hidden="true">+</span></div>
@@ -9729,10 +9800,10 @@ try {
             </div>
           </div>
         </div>
+        <div class="pv-rail" id="pvRail"><div class="pcx-thumbs" id="pvThumbs" role="group" aria-label="เลือกดูฟิล์ม / ฟอยล์"><span class="pv-skel"></span><span class="pv-skel"></span><span class="pv-skel"></span><span class="pv-skel"></span><span class="pv-skel"></span></div></div>
+        </div>
         <p class="pv-help" id="pvFoilHelp" hidden>ไฟล์ฟอยล์ = PNG พื้นโปร่งใส ระบายสีดำตรงที่ต้องการฟอยล์ ขนาดเท่ากับรูป · การ์ดที่ทำฟอยล์จะเคลือบด้านทั้งใบ</p>
         <input type="file" id="pvFileFront" accept="image/*" hidden><input type="file" id="pvFileBack" accept="image/*" hidden><input type="file" id="pvFileFoil" accept="image/png" hidden>
-        <div class="pv-thead"><span class="pcx-label">เลือกดูฟิล์ม / ฟอยล์</span><small class="pv-swipe">ปัดดูเพิ่ม</small></div>
-        <div class="pcx-thumbs" id="pvThumbs"></div>
         <p class="pv-sub">เป็นการจำลองตัวอย่างสินค้า · รูปภาพของคุณอยู่ในเครื่องเท่านั้น</p>
       </div>
       <div class="content-box pcx-glass pcx-order"></div>
@@ -9741,7 +9812,7 @@ try {
       <summary><span class="pcx-acc-head"><span class="pcx-acc-title">ตารางราคาทั้งหมด</span><span class="pcx-acc-peek">ราคาทุกแบบ และชื่อฟิล์ม/ฟอยล์</span></span><svg class="pcx-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <table class="pcx-table" data-price-table="photocard"></table>
       <p class="pcx-table-note">รับจำนวนคู่ 2, 4, 6, 8… ใบ</p>
-      <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>มันวาว <span>(Glossy)</span></li><li>ด้าน <span>(Matte)</span></li><li>รุ้ง <span>(Rainbow)</span></li><li>คริสตัล <span>(Crystal)</span></li><li>ดาว <span>(Star)</span></li><li>ละอองดาว <span>(Stardust)</span></li><li>หิมะ <span>(Snow)</span></li><li>หัวใจ <span>(Heart)</span></li><li>กลิตเตอร์ <span>(Glitter)</span></li></ul></div><div><h3>ชนิดฟอยล์</h3><ul><li>ทอง <span>(Gold)</span></li><li>เงิน <span>(Silver)</span></li><li>โฮโลแกรม <span>(Hologram)</span></li></ul></div></div>
+      <div class="pcx-names"><div><h3>ชนิดฟิล์ม</h3><ul><li>ด้าน <span>(Matte)</span></li><li>รุ้ง <span>(Rainbow)</span></li><li>คริสตัล <span>(Crystal)</span></li><li>ดาว <span>(Star)</span></li><li>ละอองดาว <span>(Stardust)</span></li><li>หิมะ <span>(Snow)</span></li><li>หัวใจ <span>(Heart)</span></li><li>กลิตเตอร์ <span>(Glitter)</span></li></ul></div><div><h3>ชนิดฟอยล์</h3><ul><li>ทอง <span>(Gold)</span></li><li>เงิน <span>(Silver)</span></li><li>โฮโลแกรม <span>(Hologram)</span></li></ul></div></div>
     </details>
   </div>
 </div>
@@ -10580,7 +10651,7 @@ function loadPhotocardPreview() {
     if (document.getElementById('pvScript')) return;
     const script = document.createElement('script');
     script.id = 'pvScript';
-    script.src = 'assets/js/photocard-preview.js?v=1';
+    script.src = 'assets/js/photocard-preview.js?v=5';
     script.defer = true;
     document.head.appendChild(script);
 }
@@ -11785,6 +11856,8 @@ cccWithData(function (D) {
             front: 'ด้าน',
             back: 'ด้าน',
             backLinked: true,
+            // เคลือบ 1 ด้าน (พิมพ์ 2 ด้าน): ด้านที่เคลือบ — ตั้งจากพรีวิวการ์ด
+            oneSide: 'front',
         };
     }
     function pcxFixSides(s) {
@@ -11817,6 +11890,7 @@ cccWithData(function (D) {
         return pcxFixSides(s);
     }
     function photocardApplyChoice(state, key, index) {
+        state.oneSide = 'front';
         if (key === 'workType') {
             const prev = state.workType;
             state.workType = PCX_TYPES[index] || 'normal';
@@ -11863,9 +11937,11 @@ cccWithData(function (D) {
         return PCX_OPTS[state.workType][state.opt][1];
     }
     function photocardDetail(s) {
-        if (s.workType === 'normal') return `พิมพ์ ${s.opt === 1 ? 2 : 1} ด้าน ไม่เคลือบ`;
+        if (s.workType === 'normal') return `พิมพ์ ${s.opt === 1 ? 2 : 1} ด้าน มันวาว`;
         if (s.workType === 'mix') return `พิมพ์ 2 ด้าน ฟิล์ม 1 ด้าน + ฟอยล์ 1 ด้าน (หน้า: ${s.front} · หลัง: ${s.back})`;
         const isFilm = s.workType === 'film';
+        if (s.opt === 1 && s.oneSide === 'back')
+            return `พิมพ์ 2 ด้าน ${isFilm ? 'เคลือบฟิล์ม' : 'ฟอยล์'} 1 ด้าน (หลัง: ${isFilm ? s.film : s.foil} · หน้า: มันวาว)`;
         if (s.opt !== 2)
             return `พิมพ์ ${s.opt === 0 ? 1 : 2} ด้าน ${isFilm ? 'เคลือบฟิล์ม' : 'ฟอยล์'} 1 ด้าน (${isFilm ? s.film : s.foil})`;
         return `พิมพ์ 2 ด้าน ${isFilm ? 'เคลือบฟิล์ม' : 'ฟอยล์'} 2 ด้าน (หน้า: ${s.front} · หลัง: ${s.back})`;
@@ -12452,7 +12528,8 @@ cccWithData(function (D) {
                     const isFilm = s.workType === 'film';
                     const pick = isFilm ? 'film' : 'foil';
                     const label = isFilm ? 'ชนิดฟิล์ม' : 'ชนิดฟอยล์';
-                    html = `<div class="pcx-sec"><div class="pcx-label">${label}</div>${pcxDd(pick, isFilm ? s.film : s.foil, label, openPick === pick, [isFilm ? FILM : FOIL], !isFilm)}</div>`;
+                    const where = s.opt === 1 ? (s.oneSide === 'back' ? ' · ด้านหลัง' : ' · ด้านหน้า') : '';
+                    html = `<div class="pcx-sec"><div class="pcx-label">${label}${where}</div>${pcxDd(pick, isFilm ? s.film : s.foil, label, openPick === pick, [isFilm ? FILM : FOIL], !isFilm)}</div>`;
                 } else {
                     let frontGroups, backGroups;
                     if (s.workType === 'mix') {
@@ -12488,7 +12565,7 @@ cccWithData(function (D) {
                     'workType',
                     [
                         {
-                            label: 'ไม่เคลือบ',
+                            label: 'มันวาว',
                         },
                         {
                             label: 'ฟิล์ม',
