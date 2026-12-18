@@ -9242,6 +9242,154 @@ html body .pcx-page .pv-thumb.soon .pcx-thumb-label { opacity: 0.7; }
   .pv-skel { width: 60px; height: 60px; }
 }
 .pv-sub { margin: 8px 4px 0; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* ===== v88: มีอะไรใหม่ (news.json) + ร้านเพื่อนแนะนำ (friends.json) — หน้าแรก ===== */
+html body .ccc-news { --tr-card: min(88%, 440px); }
+html body .ccc-news.is-single { --tr-card: 100%; }
+@media (min-width: 768px) { html body .ccc-news.is-single { --tr-card: min(100%, 640px); } }
+html body .ccc-news-card {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 14px;
+}
+html body .ccc-news-img {
+  width: 50px;
+  aspect-ratio: 5.5 / 8.5;
+  border-radius: 5px;
+  overflow: hidden;
+  transform: rotate(-6deg);
+  box-shadow: 0 6px 14px rgba(70, 50, 140, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.6);
+  background: linear-gradient(135deg, rgba(167, 148, 230, 0.3), rgba(144, 194, 231, 0.3));
+}
+html body .ccc-news-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html body .ccc-news-card.no-img { grid-template-columns: minmax(0, 1fr); }
+html body .ccc-news-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 1px; min-width: 0; }
+html body .ccc-news-body > :not(.ccc-news-go) { grid-column: 1; }
+html body .ccc-news-go { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+html body .ccc-news-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+html body .ccc-news-type {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+html body .ccc-news-type.t-new { background: linear-gradient(135deg, #f07a9b, #e0567a); }
+html body .ccc-news-type.t-restock { background: linear-gradient(135deg, #5cc497, #3d9a6a); }
+html body .ccc-news-type.t-promo { background: linear-gradient(135deg, #f5b84a, #e08a1e); }
+html body .ccc-news-date { font-size: var(--fs-xs); color: var(--text-muted); }
+html body .ccc-news-title {
+  margin: 2px 0 0;
+  font-family: "Mitr", sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+html body .ccc-news-text { margin: 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html body .ccc-news-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 0;
+  min-height: 32px;
+  padding: 0 14px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 10px rgba(128, 98, 214, 0.25);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+html body .ccc-news-go:active { transform: scale(0.96); }
+html body .ccc-news-go:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
+/* ป้าย NEW บนการ์ดสินค้า (จาก news.json ที่ mark: true) */
+html body #homeProductGroups .card.has-new { position: relative; }
+html body .home-new {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff;
+  background: linear-gradient(135deg, #f07a9b, #e0567a);
+  box-shadow: 0 2px 6px rgba(224, 86, 122, 0.35);
+}
+
+html body .ccc-shop { --tr-card: min(62%, 220px); }
+@media (min-width: 768px) { html body .ccc-shop { --tr-card: 230px; } }
+html body .ccc-tr-card.ccc-shop-card { padding: 0; gap: 0; overflow: hidden; }
+html body .ccc-shop-cover {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  background: linear-gradient(135deg, rgba(167, 148, 230, 0.25), rgba(144, 194, 231, 0.25));
+}
+html body .ccc-shop-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html body .ccc-shop-cover .ccc-fan-cat { z-index: 1; }
+html body .ccc-shop-body { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 24px 12px 11px; flex: 1; }
+html body .ccc-shop-logo {
+  position: absolute;
+  top: -24px;
+  left: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 10px rgba(70, 50, 140, 0.2);
+}
+html body.dark-theme .ccc-shop-logo { border-color: #30294c; }
+html body .ccc-shop-name {
+  margin: 0;
+  font-family: "Mitr", sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body .ccc-shop-tag { margin: 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--text-muted); }
+html body .ccc-shop-note { margin: 0; font-size: var(--fs-xs); color: var(--text-muted); }
+html body .ccc-shop-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--lg-accent-text);
+  text-decoration: none;
+  background: rgba(167, 148, 230, 0.16);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+html body .ccc-shop-body > :nth-last-child(2) { margin-bottom: 8px; } /* เว้นก่อนปุ่ม ปุ่มชิดล่างทุกการ์ดเท่ากัน */
+html body .ccc-shop-go:hover { background: rgba(167, 148, 230, 0.26); }
+html body .ccc-shop-go:active { transform: scale(0.97); }
+html body .ccc-shop-go:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
+html body .ccc-shop-go svg { width: 16px; height: 16px; flex: none; }
+body.dark-theme .ccc-shop-go { color: var(--primary); background: rgba(185, 167, 255, 0.16); }
 </style>
 <!-- Cloudflare Web Analytics (นับคนเข้าเว็บ ไม่ใช้คุกกี้) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47b6070b39a145528157026d834ab3ba"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -9518,6 +9666,15 @@ try {
     </div>
   </section>
 
+  <section class="ccc-tr ccc-news" id="homeNews" aria-labelledby="homeNewsTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="homeNewsTitle">มีอะไรใหม่</h2>
+    </div>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail ccc-news-rail" tabindex="0" role="region" aria-label="ประกาศล่าสุดจากร้าน ปัดซ้ายขวาเพื่อดูรายการถัดไป"></div>
+    </div>
+  </section>
+
   <h2 id="homeProductCategories" style="text-align:center; color: var(--v27-heading-soft); margin-bottom: 20px; font-family: 'Mitr', sans-serif;">หมวดหมู่สินค้า</h2>
   <div class="home-groups" id="homeProductGroups">
     <section class="home-group" aria-labelledby="hgCosplay">
@@ -9597,6 +9754,28 @@ try {
     </section>
   </div>
 
+  <section class="ccc-tr ccc-fan" data-fan-cat="" aria-labelledby="homeFanTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="homeFanTitle">Customer Review</h2>
+      <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปรีวิวจากลูกค้า ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
+    </div>
+    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
+  </section>
+
+  <section class="ccc-tr ccc-shop" id="homeShops" aria-labelledby="homeShopsTitle" hidden>
+    <div class="ccc-tr-head">
+      <h2 class="ccc-tr-title" id="homeShopsTitle">ร้านเพื่อนแนะนำ</h2>
+    </div>
+    <p class="ccc-ev-sub">ร้านเช่าชุด ตัดชุด ทำพร็อพ ที่เราอยากบอกต่อ</p>
+    <div class="ccc-tr-wrap">
+      <div class="ccc-tr-rail ccc-shop-rail" tabindex="0" role="region" aria-label="ร้านเพื่อนแนะนำ ปัดซ้ายขวาเพื่อดูร้านถัดไป"></div>
+    </div>
+    <p class="ccc-fan-note">ร้านเหล่านี้ไม่ได้อยู่ในเครือ CCC • สอบถามรายละเอียดกับร้านได้โดยตรง</p>
+  </section>
+
   <section class="ccc-tr ccc-ev" id="homeEvents" aria-labelledby="homeEventsTitle" hidden>
     <div class="ccc-tr-head">
       <h2 class="ccc-tr-title" id="homeEventsTitle">งานคอสที่กำลังจะมา</h2>
@@ -9607,17 +9786,6 @@ try {
       <div class="ccc-tr-rail ccc-ev-rail" tabindex="0" role="region" aria-label="งานคอสที่กำลังจะมา ปัดซ้ายขวาเพื่อดูงานถัดไป"></div>
     </div>
     <p class="ccc-ev-credit"><span>ข้อมูลจาก <a href="https://propsops.com/event/" target="_blank" rel="noopener noreferrer">Props&amp;Ops</a><span class="ccc-ev-updated"></span></span><span>วันงานอาจเปลี่ยน โปรดเช็กกับผู้จัดอีกครั้ง</span></p>
-  </section>
-
-  <section class="ccc-tr ccc-fan" data-fan-cat="" aria-labelledby="homeFanTitle" hidden>
-    <div class="ccc-tr-head">
-      <h2 class="ccc-tr-title" id="homeFanTitle">Customer Review</h2>
-      <a class="ccc-tr-all" href="https://www.facebook.com/cat.craft.custom" target="_blank" rel="noopener noreferrer">ดูเพิ่มที่เพจ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="ccc-tr-wrap">
-      <div class="ccc-tr-rail ccc-fan-rail" tabindex="0" role="region" aria-label="รูปรีวิวจากลูกค้า ปัดซ้ายขวาเพื่อดูรูปถัดไป"></div>
-    </div>
-    <p class="ccc-fan-note">ขออนุญาตใช้รูปภาพรีวิวจากลูกค้าทุกท่าน • ท่านใดต้องการให้ทางร้านลบรูปทักร้านมาได้เลยนะคะ</p>
   </section>
 
   <section class="ccc-tr ccc-tr--home" data-tr-cat="" aria-labelledby="homeTextReviewsTitle" hidden>
@@ -16108,6 +16276,190 @@ cccWithData(function (D) {
     }
     function load() {
         fetch('events.json', { cache: 'no-cache' })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(render)
+            .catch(function () {});
+    }
+    function idle() {
+        if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+        else setTimeout(load, 200);
+    }
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+})();
+
+/* v88: มีอะไรใหม่ — news.json (ใหม่สุดก่อน, ซ่อนเองเมื่อเกิน 30 วัน หรือเลย until) */
+(function () {
+    const sec = document.getElementById('homeNews');
+    if (!sec || !window.fetch) return;
+    const MAX_NEWS = 6;
+    const KEEP_DAYS = 30;
+    const TYPE = { web: 'อัปเดตเว็บ', new: 'สินค้าใหม่', restock: 'ของเข้าแล้ว', promo: 'โปรโมชัน' };
+    const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const DAY = 86400000;
+    function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function todayBkk() {
+        const d = new Date(Date.now() + 7 * 3600000);
+        return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    }
+    function parseDay(iso) {
+        const p = String(iso).split('-');
+        return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    }
+    function ago(t, today) {
+        const n = Math.round((today - t) / DAY);
+        if (n <= 0) return 'วันนี้';
+        if (n === 1) return 'เมื่อวาน';
+        if (n < 7) return n + ' วันก่อน';
+        const d = new Date(t);
+        return d.getUTCDate() + ' ' + MON[d.getUTCMonth()];
+    }
+    function card(n, today) {
+        const a = el('article', 'ccc-tr-card ccc-news-card');
+        if (n.image) {
+            const box = el('div', 'ccc-news-img');
+            const img = el('img');
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.onerror = function () { box.remove(); a.classList.add('no-img'); };
+            img.src = n.image;
+            box.appendChild(img);
+            a.appendChild(box);
+        } else {
+            a.classList.add('no-img');
+        }
+        const body = el('div', 'ccc-news-body');
+        const top = el('div', 'ccc-news-top');
+        top.appendChild(el('span', 'ccc-news-type t-' + (TYPE[n.type] ? n.type : 'web'), TYPE[n.type] || TYPE.web));
+        top.appendChild(el('span', 'ccc-news-date', ago(parseDay(n.date), today)));
+        body.appendChild(top);
+        body.appendChild(el('h3', 'ccc-news-title', n.title));
+        if (n.text) body.appendChild(el('p', 'ccc-news-text', n.text));
+        const label = (n.cta || 'ดูรายละเอียด') + ' →';
+        if (n.page) {
+            const b = el('button', 'ccc-news-go', label);
+            b.type = 'button';
+            b.addEventListener('click', function () {
+                if (typeof window.showPage === 'function') window.showPage(n.page);
+                else location.hash = n.page;
+            });
+            body.appendChild(b);
+        } else if (/^https:\/\//.test(n.link || '')) {
+            const l = el('a', 'ccc-news-go', label);
+            l.href = n.link;
+            l.target = '_blank';
+            l.rel = 'noopener noreferrer';
+            body.appendChild(l);
+        }
+        a.appendChild(body);
+        return a;
+    }
+    function markCard(page) {
+        const c = document.querySelector('#homeProductGroups a.card[onclick*="\'' + page + '\'"]');
+        if (!c || c.querySelector('.home-new')) return;
+        c.classList.add('has-new');
+        c.appendChild(el('span', 'home-new', 'NEW'));
+    }
+    function render(data) {
+        const today = todayBkk();
+        const list = (data && Array.isArray(data.news) ? data.news : [])
+            .filter(function (n) {
+                if (!n || !n.title || !/^\d{4}-\d{2}-\d{2}$/.test(n.date || '')) return false;
+                const d = parseDay(n.date);
+                if (d > today) return false; // ตั้งประกาศล่วงหน้าได้ ขึ้นเองเมื่อถึงวัน
+                const end = n.until ? parseDay(n.until) : d + KEEP_DAYS * DAY;
+                return end >= today;
+            })
+            .sort(function (a, b) { return parseDay(b.date) - parseDay(a.date); })
+            .slice(0, MAX_NEWS);
+        if (!list.length) return;
+        const rail = sec.querySelector('.ccc-news-rail');
+        list.forEach(function (n) {
+            rail.appendChild(card(n, today));
+            if (n.mark && n.page) markCard(n.page);
+        });
+        sec.classList.toggle('is-single', list.length === 1);
+        sec.hidden = false;
+    }
+    function load() {
+        fetch('news.json', { cache: 'no-cache' })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(render)
+            .catch(function () {});
+    }
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
+})();
+
+/* v88: ร้านเพื่อนแนะนำ — friends.json (สุ่มลำดับทุกครั้งที่เข้าเว็บ, ใส่เฉพาะร้านที่อนุญาตแล้ว) */
+(function () {
+    const sec = document.getElementById('homeShops');
+    if (!sec || !window.fetch) return;
+    const TYPE = { rent: 'ร้านเช่าชุด', tailor: 'ร้านตัดชุด', prop: 'ร้านทำพร็อพ', wig: 'ร้านวิก', photo: 'ช่างภาพ', other: 'อื่นๆ' };
+    const FB = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#0866FF"></rect><path fill="#fff" transform="translate(1.4 2)" d="M13.67 22v-8.22h2.76l.41-3.2h-3.17V8.53c0-.93.26-1.56 1.59-1.56h1.7V4.11c-.29-.04-1.31-.11-2.49-.11-2.47 0-4.16 1.51-4.16 4.28v2.3H7.5v3.2h2.81V22h3.36z"></path></svg>';
+    const IG = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#E4405F"></rect><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"></rect><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"></circle><circle cx="15.6" cy="8.4" r="1" fill="#fff"></circle></svg>';
+    function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
+    function img(src, cls, alt) {
+        const i = el('img', cls);
+        i.alt = alt;
+        i.loading = 'lazy';
+        i.decoding = 'async';
+        i.onerror = function () { i.remove(); };
+        i.src = src;
+        return i;
+    }
+    function card(f) {
+        const a = el('article', 'ccc-tr-card ccc-shop-card');
+        const cover = el('div', 'ccc-shop-cover');
+        if (f.cover) cover.appendChild(img(f.cover, '', 'ผลงานร้าน ' + f.name));
+        cover.appendChild(el('span', 'ccc-fan-cat', TYPE[f.type] || TYPE.other));
+        a.appendChild(cover);
+        const body = el('div', 'ccc-shop-body');
+        if (f.logo) body.appendChild(img(f.logo, 'ccc-shop-logo', 'โลโก้ร้าน ' + f.name));
+        body.appendChild(el('h3', 'ccc-shop-name', f.name));
+        if (f.tagline) body.appendChild(el('p', 'ccc-shop-tag', f.tagline));
+        if (f.note) body.appendChild(el('p', 'ccc-shop-note', f.note));
+        const link = el('a', 'ccc-shop-go');
+        const ig = /instagram\.com/.test(f.link);
+        link.innerHTML = ig ? IG : FB;
+        link.appendChild(document.createTextNode(ig ? 'ดู Instagram ร้าน' : 'ไปที่เพจร้าน'));
+        link.href = f.link;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', 'ไปที่เพจร้าน ' + f.name + ' (เปิดแท็บใหม่)');
+        body.appendChild(link);
+        a.appendChild(body);
+        return a;
+    }
+    function render(data) {
+        const list = (data && Array.isArray(data.shops) ? data.shops : [])
+            .filter(function (f) { return f && f.name && /^https:\/\//.test(f.link || ''); });
+        if (!list.length) return;
+        const rail = sec.querySelector('.ccc-shop-rail');
+        shuffle(list).forEach(function (f) { rail.appendChild(card(f)); });
+        sec.hidden = false;
+    }
+    function load() {
+        fetch('friends.json', { cache: 'no-cache' })
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(render)
             .catch(function () {});
