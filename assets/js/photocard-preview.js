@@ -41,6 +41,87 @@
                 x.fillRect(R() * n, R() * n, s, s);
             }
         }));
+    /* ลายฟิล์มดาว: ดาว 4 แฉกใหญ่ไม่กี่ดวง · ดาว 8 แฉกเล็ก · ดาว 4 แฉกจิ๋ว · จุด (มากสุด)
+       วางตายตัวบนการ์ด (สุ่มแบบมีเมล็ด ทุกครั้งได้ลายเดิม) ขนาดเทียบการ์ดกว้าง 55 มม. */
+    let starMask = '';
+    const STARS = () =>
+        starMask ||
+        (starMask = (() => {
+            const W = 600,
+                H = Math.round((600 * 85) / 55),
+                mm = W / 55,
+                c = document.createElement('canvas');
+            c.width = W;
+            c.height = H;
+            const x = c.getContext('2d');
+            let seed = 7;
+            const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+            const pts = [];
+            const place = (r) => {
+                for (let k = 0; k < 40; k++) {
+                    const px = rnd() * W,
+                        py = rnd() * H;
+                    if (pts.every(([qx, qy, qr]) => Math.hypot(px - qx, py - qy) > (r + qr) * 1.15)) {
+                        pts.push([px, py, r]);
+                        return [px, py];
+                    }
+                }
+                return null;
+            };
+            const spark = (cx, cy, r, rot, waist) => {
+                x.save();
+                x.translate(cx, cy);
+                x.rotate(rot);
+                x.beginPath();
+                for (let i = 0; i < 4; i++) {
+                    const a = (i * Math.PI) / 2;
+                    x.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                    x.quadraticCurveTo(0, 0, Math.cos(a + Math.PI / 2) * r, Math.sin(a + Math.PI / 2) * r);
+                }
+                x.closePath();
+                x.fill();
+                if (waist) {
+                    x.beginPath();
+                    x.arc(0, 0, r * waist, 0, Math.PI * 2);
+                    x.fill();
+                }
+                x.restore();
+            };
+            x.fillStyle = '#000';
+            for (let i = 0; i < 12; i++) {
+                const r = (2 + rnd() * 1) * mm,
+                    q = place(r * 0.55);
+                if (q) spark(q[0], q[1], r, 0, 0.1);
+            }
+            for (let i = 0; i < 85; i++) {
+                const r = (0.9 + rnd() * 0.5) * mm,
+                    q = place(r * 0.9);
+                if (q) {
+                    spark(q[0], q[1], r, 0, 0.16);
+                    spark(q[0], q[1], r * 0.72, Math.PI / 4, 0);
+                }
+            }
+            for (let i = 0; i < 50; i++) {
+                const r = (0.55 + rnd() * 0.35) * mm,
+                    q = place(r);
+                if (q) spark(q[0], q[1], r, 0, 0.16);
+            }
+            for (let i = 0; i < 90; i++) {
+                const r = (0.3 + rnd() * 0.18) * mm,
+                    q = place(r);
+                if (q) {
+                    x.beginPath();
+                    x.arc(q[0], q[1], r, 0, Math.PI * 2);
+                    x.fill();
+                }
+            }
+            return `url(${c.toDataURL()})`;
+        })());
+    /* สีรุ้งของดาว: ไล่สีตามตำแหน่งบนการ์ด (ดาวใกล้กันสีใกล้กัน) สีเลื่อนตามมุมที่เอียง */
+    const STAR_HUE =
+        'repeating-linear-gradient(140deg,#ff4f8b 0%,#ff9a3d 4%,#ffe45a 8%,#5cf29a 12%,#3fd6ff 16%,#5470ff 20%,#b25cff 24%,#ff4f8b 28%)';
+    /* ประกายเงินขาวที่วิ่งผ่านดาวตอนเอียง */
+    const STAR_GLINT = 'linear-gradient(160deg,transparent 0%,transparent 38%,rgba(255,255,255,.95) 48%,transparent 58%,transparent 100%)';
     const GOLD = 'linear-gradient(115deg,#5c3d06,#f7d77a 22%,#8a5e0c 40%,#fff1b8 52%,#9a6b12 66%,#f5d06a 84%,#5c3d06)';
     const SILVER = 'linear-gradient(115deg,#4b5160,#eef1f6 22%,#7b8292 40%,#ffffff 52%,#7b8292 66%,#e6e9f0 84%,#4b5160)';
     const HOLO = 'linear-gradient(115deg,#5a4bd6,#5ce1ff 14%,#7dff9c 26%,#fff36b 38%,#ff9f5a 50%,#ff5fb8 62%,#8a5cff 76%,#5ce1ff 90%)';
@@ -60,7 +141,7 @@
         },
         glitter: { name: 'กลิตเตอร์', label: 'ฟิล์มกลิตเตอร์', group: 'film', shine: 0.6, tex: () => [GLITTER(), 110, 0.6, 0.4] },
         crystal: { name: 'คริสตัล', label: 'ฟิล์มคริสตัล', group: 'film' },
-        star: { name: 'ดาว', label: 'ฟิล์มดาว', group: 'film' },
+        star: { name: 'ดาว', label: 'ฟิล์มดาว', group: 'film', shine: 0.8, stars: true },
         dust: { name: 'ละอองดาว', label: 'ฟิล์มละอองดาว', group: 'film' },
         snow: { name: 'หิมะ', label: 'ฟิล์มหิมะ', group: 'film' },
         heart: { name: 'หัวใจ', label: 'ฟิล์มหัวใจ', group: 'film' },
@@ -69,7 +150,7 @@
         holo: { name: 'ฟอยล์โฮโลแกรม', label: 'ฟอยล์โฮโลแกรม', short: 'โฮโลแกรม', group: 'foil', foil: HOLO },
     };
     /* พรีวิวที่ร้านตรวจแล้ว — เพิ่มชื่อที่นี่เมื่อพรีวิวฟิล์ม/ฟอยล์แบบอื่นพร้อม */
-    const READY = ['none', 'glossy', 'matte', 'rainbow', 'glitter'];
+    const READY = ['none', 'glossy', 'matte', 'rainbow', 'glitter', 'star'];
     const ready = (k) => READY.includes(k);
     const keyOf = (name) => Object.keys(COATS).find((k) => COATS[k].name === name) || 'none';
     /* ถ้ายังไม่พร้อม การ์ดแสดงแบบไม่มีเอฟเฟกต์ */
@@ -91,6 +172,31 @@
             base = Q('.pv-base', face);
         face.classList.toggle('coat-none', id === 'none');
         t.style.filter = '';
+        setMask(p, 'none', 'auto', 'repeat');
+        if (c.stars) {
+            // ดาวโฮโลแกรม: สีรุ้งที่เห็นเฉพาะรูปดาว (screen = เด่นบนส่วนมืด จางบนส่วนสว่างเหมือนของจริง)
+            const m = STARS();
+            t.style.display = '';
+            t.style.background = STAR_HUE;
+            t.style.backgroundSize = '220% 220%';
+            t.style.backgroundPosition = 'calc(var(--px,50)*1%) calc(var(--py,50)*1%)';
+            t.style.mixBlendMode = 'screen';
+            t.style.opacity = 'calc(.7 + var(--g,0)*.3)';
+            t.style.filter = 'saturate(1.3) brightness(calc(.9 + var(--g,0)*.3))';
+            setMask(t, m, '100% 100%', 'no-repeat');
+            // ประกายขาวเงินวิ่งผ่านดาวตามมุมเอียง
+            p.style.display = '';
+            p.style.background = STAR_GLINT;
+            p.style.backgroundSize = '100% 300%';
+            p.style.backgroundPosition = '0 calc(100% - var(--px,50)*1%)';
+            p.style.mixBlendMode = 'screen';
+            p.style.opacity = 'calc(.35 + var(--g,0)*.65)';
+            p.style.filter = '';
+            setMask(p, m, '100% 100%', 'no-repeat');
+            sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
+            base.style.filter = '';
+            return;
+        }
         if (c.foil) {
             // การ์ดที่ทำฟอยล์เคลือบด้านทั้งใบ ฟอยล์เฉพาะจุด มืดตอนมองตรง วาบตอนเอียง
             base.style.filter = MATTE_FILTER;
@@ -651,7 +757,7 @@
     });
 
     /* ===== รูปย่อฟิล์ม: กดแล้วเลือกการเคลือบในกล่องสั่งซื้อให้ด้วย ===== */
-    const THUMBS = ['glossy', 'matte', 'rainbow', 'glitter', 'crystal', 'star', 'dust', 'snow', 'heart', 'gold', 'silver', 'holo'];
+    const THUMBS = ['glossy', 'matte', 'rainbow', 'glitter', 'star', 'crystal', 'dust', 'snow', 'heart', 'gold', 'silver', 'holo'];
     const SW = '<span class="pv-sw pv-face"><span class="pv-base"></span><span class="pv-tint"></span><span class="pv-pat"></span><span class="pv-shine"></span></span>';
     $('pvThumbs').innerHTML = THUMBS.map((k, i) => {
         const c = COATS[k],
