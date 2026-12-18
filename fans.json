@@ -105,6 +105,95 @@
    "photo": "assets/images/fans/dorothy.webp",
    "full": "assets/images/fans/dorothy-full.webp",
    "link": "https://www.facebook.com/share/p/1Cidq8gRMn/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Denia",
+   "series": "Wuthering Waves",
+   "credit": "IamAi Ops",
+   "photographer": "ไอจะถ่าย",
+   "photo": "assets/images/fans/denia-iamai.webp",
+   "link": "https://www.facebook.com/share/p/1L6VDW9KWP/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Aemeath",
+   "series": "Wuthering Waves",
+   "credit": "IamAi Ops",
+   "photographer": "S Aroon Chanel",
+   "photo": "assets/images/fans/aemeath-iamai.webp",
+   "full": "assets/images/fans/aemeath-iamai-full.webp",
+   "link": "https://www.facebook.com/share/p/1JCqh3iNqZ/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Hsin",
+   "series": "Wuthering Waves",
+   "credit": "Phetcharaporn Simkham",
+   "photo": "assets/images/fans/hsin-phetcharaporn.webp",
+   "link": "https://www.facebook.com/share/p/1JbAhN7bnx/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Endo Yamato",
+   "series": "Wind Breaker",
+   "credit": "Ohm Pawarin",
+   "photographer": "น้องแบงค์",
+   "photo": "assets/images/fans/endo-ohm.webp",
+   "link": "https://www.facebook.com/share/p/14vnckQvwH4/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Qin Shi Huang",
+   "series": "Record of Ragnarok",
+   "credit": "Aumx1a",
+   "photo": "assets/images/fans/qinshihuang-aumx1a.webp",
+   "link": "https://www.facebook.com/share/p/1KvxoLPSgS/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Sukuna",
+   "series": "Jujutsu Kaisen",
+   "credit": "Aumx1a",
+   "photo": "assets/images/fans/sukuna-aumx1a.webp",
+   "link": "https://www.facebook.com/share/p/1EQHsqTsNY/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Endo Yamato",
+   "series": "Wind Breaker",
+   "credit": "Apirak Manowan",
+   "photographer": "CameMark & CameSara",
+   "photo": "assets/images/fans/endo-apirak.webp",
+   "full": "assets/images/fans/endo-apirak-full.webp",
+   "link": "https://www.facebook.com/share/p/1EaA5LWpyA/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Medusa",
+   "series": "Soul Eater",
+   "credit": "Kureo Cosplayer",
+   "photographer": "Bank photography",
+   "photo": "assets/images/fans/medusa-kureo.webp",
+   "link": "https://www.facebook.com/share/p/1JfnLCMWMT/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Endo Yamato",
+   "series": "Wind Breaker",
+   "credit": "Puang Sara",
+   "photographer": "Zyn Tszn",
+   "photo": "assets/images/fans/endo-puangsara.webp",
+   "full": "assets/images/fans/endo-puangsara-full.webp",
+   "link": "https://www.facebook.com/share/p/1EJyqphrap/"
+  },
+  {
+   "cat": "tattoo",
+   "character": "Matthew Dorothy",
+   "series": "Killer Peter",
+   "credit": "Elle NP",
+   "photo": "assets/images/fans/dorothy-elle.webp",
+   "link": "https://www.facebook.com/share/p/1CyBDBteoT/"
   }
  ]
 }
