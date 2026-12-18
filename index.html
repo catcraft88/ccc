@@ -7721,14 +7721,16 @@ html body .ccc-ev-date {
   border-radius: 999px;
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(70, 45, 150, 0.3);
-  background:
-    radial-gradient(120% 90% at 25% -20%, rgba(255, 255, 255, 0.45), transparent 55%),
-    linear-gradient(160deg, rgba(168, 144, 238, 0.86), rgba(128, 98, 214, 0.84));
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  backdrop-filter: blur(12px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -6px 12px -8px rgba(70, 40, 160, 0.35);
+  color: var(--lg-accent-text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 0.5px rgba(255, 255, 255, 0.7), inset 0 -3px 6px -4px rgba(167, 148, 230, 0.35), 0 2px 6px rgba(70, 50, 140, 0.12);
+}
+body.dark-theme .ccc-ev-date {
+  color: #e6ddff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 html body .ccc-ev-in { font-size: var(--fs-xs); font-weight: 600; color: var(--lg-accent-text); }
 html body .ccc-ev-in.is-soon { color: #e0567a; }
@@ -7975,13 +7977,11 @@ html body .ccc-last-badge {
   font-size: var(--fs-xs);
   font-weight: 700;
   color: #fff;
-  text-shadow: 0 1px 2px rgba(70, 45, 150, 0.3);
-  background:
-    radial-gradient(120% 90% at 25% -20%, rgba(255, 255, 255, 0.45), transparent 55%),
-    linear-gradient(160deg, rgba(168, 144, 238, 0.86), rgba(128, 98, 214, 0.84));
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  backdrop-filter: blur(12px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -6px 12px -8px rgba(70, 40, 160, 0.35), 0 3px 10px rgba(70, 50, 140, 0.25);
+  text-shadow: 0 1px 2px rgba(20, 12, 48, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06)), rgba(40, 28, 84, 0.26);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 0.5px rgba(255, 255, 255, 0.55), inset 0 -3px 6px -4px rgba(167, 148, 230, 0.35), 0 2px 6px rgba(20, 12, 48, 0.14); /* กระจกใสแบบป้ายใน ลูกค้าใช้จริง */
 }
 html body .ccc-last-body { display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px; }
 html body .ccc-last-quote {
@@ -9278,39 +9278,30 @@ html body .ccc-news-card.no-img { grid-template-columns: minmax(0, 1fr); }
 html body a.ccc-news-card { color: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease; }
 html body a.ccc-news-card:active { transform: scale(0.985); }
 html body a.ccc-news-card:focus-visible { outline: 3px solid rgba(167, 148, 230, 0.5); outline-offset: 2px; }
-html body .ccc-news-card.has-go { grid-template-columns: 50px minmax(0, 1fr) 34px; padding-right: 10px; }
-html body .ccc-news-card.no-img.has-go { grid-template-columns: minmax(0, 1fr) 34px; }
-html body .ccc-news-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+html body .ccc-news-card.has-go .ccc-news-body > :last-child { padding-right: 24px; } /* เว้นที่ให้ลูกศรเฉพาะบรรทัดล่าง */
+html body .ccc-news-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+html body .ccc-news-body .nw { white-space: nowrap; } /* ตัดบรรทัดเฉพาะตรงเว้นวรรค คำไม่ขาดกลางคำ */
 html body .ccc-news-title {
   margin: 0;
   font-family: "Mitr", sans-serif;
-  font-size: var(--fs-sm);
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.3;
   color: var(--text-main);
 }
-html body .ccc-news-text { margin: 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-/* ลูกศรมุมขวาล่าง: กระจกฝ้าสีขาว ไม่มีกรอบ */
+html body .ccc-news-text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* ลูกศรมุมขวาล่าง: ตัวลูกศรสีขาวกระจกฝ้า ปลายมน ไม่มีวงกลม/กรอบ */
 html body .ccc-news-go {
-  align-self: end;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: var(--lg-accent-text);
-  background: radial-gradient(120% 90% at 30% -10%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 70%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  backdrop-filter: blur(12px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -6px 12px -8px rgba(110, 90, 190, 0.22), 0 4px 12px rgba(70, 50, 140, 0.14);
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  color: rgba(255, 255, 255, 0.96);
+  filter: drop-shadow(0 1px 1.5px rgba(80, 60, 160, 0.45)) drop-shadow(0 2px 6px rgba(110, 90, 190, 0.3));
   transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-html body .ccc-news-go svg { width: 17px; height: 17px; display: block; }
-html body.dark-theme .ccc-news-go {
-  color: #e6ddff;
-  background: radial-gradient(120% 90% at 30% -10%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1) 70%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 12px rgba(0, 0, 0, 0.3);
-}
+html body .ccc-news-go svg { width: 24px; height: 24px; display: block; }
+html body.dark-theme .ccc-news-go { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)); }
 @media (hover: hover) { html body a.ccc-news-card:hover .ccc-news-go { transform: translateX(2px); } }
 /* ป้าย NEW บนการ์ดสินค้า (จาก news.json ที่ mark: true) */
 html body #homeProductGroups .card.has-new { position: relative; }
@@ -16378,7 +16369,7 @@ cccWithData(function (D) {
     if (!window.fetch) { sec.hidden = true; return; }
     const MAX_NEWS = 6;
     const KEEP_DAYS = 30;
-    const ARROW = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"></path></svg>';
+    const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h14.5M13 6l6 6-6 6"></path></svg>';
     const DAY = 86400000;
     function el(tag, cls, text) {
         const e = document.createElement(tag);
@@ -16393,6 +16384,16 @@ cccWithData(function (D) {
     function parseDay(iso) {
         const p = String(iso).split('-');
         return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    }
+    // ภาษาไทยไม่มีเว้นวรรคระหว่างคำ เบราว์เซอร์เลยตัดกลางคำได้ (เช่น กลิต/เตอร์)
+    // ห่อแต่ละช่วงที่คั่นด้วยเว้นวรรคไว้ไม่ให้ตัด ช่วงที่ยาวเกิน 26 ตัวปล่อยตัดปกติกันล้นกล่อง
+    function words(node, text) {
+        String(text).split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w) || w.length > 26) node.appendChild(document.createTextNode(w));
+            else node.appendChild(el('span', 'nw', w));
+        });
+        return node;
     }
     function card(n) {
         const ext = !n.page && /^https:\/\//.test(n.link || '');
@@ -16424,8 +16425,8 @@ cccWithData(function (D) {
             a.classList.add('no-img');
         }
         const body = el('div', 'ccc-news-body');
-        body.appendChild(el('h3', 'ccc-news-title', n.title));
-        if (n.text) body.appendChild(el('p', 'ccc-news-text', n.text));
+        body.appendChild(words(el('h3', 'ccc-news-title'), n.title));
+        if (n.text) body.appendChild(words(el('p', 'ccc-news-text'), n.text));
         a.appendChild(body);
         if (go) {
             a.classList.add('has-go');
