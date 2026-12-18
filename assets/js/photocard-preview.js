@@ -215,6 +215,7 @@
         const x = W / 2 - dw / 2 + f.ox * W,
             y = H / 2 - dh / 2 + f.oy * W;
         f.L = { W, H, s, x, y };
+        f.img.classList.remove('fill');
         f.img.style.width = f.iw + 'px';
         f.img.style.height = f.ih + 'px';
         f.img.style.transform = `translate(${x}px,${y}px) scale(${s})`;
@@ -234,6 +235,7 @@
             f.img.src = url;
             f.zoom = 1;
             f.ox = f.oy = 0;
+            if (f === F.front) scene.classList.add('ready');
             if (done) done();
             layout();
         };

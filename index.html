@@ -8854,6 +8854,22 @@ html body .pcx-page .pv-stage::after {
 }
 .pv-edge.out { background: #d9d3e3; }
 .pv-base { position: absolute; inset: 0; overflow: hidden; }
+/* กำลังโหลด: แสงวิ่งบนการ์ดและรูปย่อฟิล์ม จนรูปตัวอย่างขึ้น (ไม่โชว์ไอคอน/ข้อความรูปเสียระหว่างรอ) */
+.pv-stage:not(.ready) .pv-front .pv-base,
+.pv-skel {
+  background: linear-gradient(100deg, #e5def4 30%, #faf8fe 50%, #e5def4 70%) 0 0 / 300% 100%;
+  animation: pvShim 1.3s linear infinite;
+}
+html body.dark-theme .pv-stage:not(.ready) .pv-front .pv-base,
+html body.dark-theme .pv-skel { background-image: linear-gradient(100deg, #2f2a45 30%, #3d3758 50%, #2f2a45 70%); }
+.pv-stage:not(.ready) .pv-up,
+.pv-stage:not(.ready) .pv-try { opacity: 0 !important; animation: none; }
+.pv-stage:not(.ready) .pv-base > img { opacity: 0; }
+.pv-skel { display: block; flex: none; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 13px; }
+@keyframes pvShim {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
 .pv-base > img {
   position: absolute;
   left: 0;
@@ -9150,6 +9166,8 @@ html body .pcx-page .pv-zoom input[type="range"]::-moz-range-thumb {
 }
 @media (prefers-reduced-motion: reduce) {
   .pv-card.snap { transition: none; }
+  .pv-stage:not(.ready) .pv-front .pv-base,
+  .pv-skel { animation: none; }
   html body .pcx-page .pv-up,
   .pv-try { animation: none; }
   html body .pcx-page .pv-up { opacity: 0.9; }
@@ -9221,6 +9239,7 @@ html body .pcx-page .pv-thumb.soon .pcx-thumb-label { opacity: 0.7; }
   html body .pcx-page .pv-rail .pcx-thumb { width: 72px; }
   html body .pcx-page .pv-rail .pcx-thumb-img { width: 60px; height: 60px; }
   html body .pcx-page .pv-rail .pcx-thumb-label { font-size: var(--fs-xs); }
+  .pv-skel { width: 60px; height: 60px; }
 }
 .pv-sub { margin: 8px 4px 0; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
 </style>
@@ -9763,13 +9782,13 @@ try {
           <div class="pv-stage" id="pvScene" tabindex="0" aria-label="การ์ดตัวอย่าง ลากเพื่อหมุน หรือใช้ปุ่มลูกศรซ้ายขวาเพื่อพลิก">
             <div class="pv-card" id="pvCard">
               <i class="pv-edge out" style="--k:0"></i><i class="pv-edge" style="--k:1"></i><i class="pv-edge" style="--k:2"></i><i class="pv-edge" style="--k:3"></i><i class="pv-edge" style="--k:4"></i><i class="pv-edge" style="--k:5"></i><i class="pv-edge" style="--k:6"></i><i class="pv-edge out" style="--k:7"></i>
-              <div class="pv-face pv-front" id="pvFront"><div class="pv-base"><img id="pvImg" alt="รูปด้านหน้า"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpFront" aria-label="ใส่รูปของคุณ" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pv-guide"><span>ระยะปลอดภัย (ตัวอย่าง 3 มม.)</span></div></div>
+              <div class="pv-face pv-front" id="pvFront"><div class="pv-base"><img id="pvImg" class="fill" src="assets/images/photocard-sample.webp" loading="lazy" decoding="async" alt="" onload="this.closest('.pv-stage').classList.add('ready')"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpFront" aria-label="ใส่รูปของคุณ" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pv-guide"><span>ระยะปลอดภัย (ตัวอย่าง 3 มม.)</span></div></div>
               <div class="pv-face pv-back" id="pvBack"><div class="pv-base"></div><div class="pv-tint"></div><div class="pv-pat"></div><div class="pv-shine"></div><div class="pv-wm" aria-hidden="true"></div><button type="button" class="pv-up" id="pvUpBack" aria-label="ใส่รูปของคุณด้านหลัง" title="ใส่รูปของคุณ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pv-guide"><span>ระยะปลอดภัย (ตัวอย่าง 3 มม.)</span></div></div>
             </div>
             <span class="pv-try" id="pvTry" aria-hidden="true">ลองใส่รูปของคุณ</span>
             <p class="pv-low" id="pvLow" role="status" hidden>รูปเล็กไป พิมพ์ออกมาอาจไม่คมชัด</p>
           </div>
-          <span class="pv-cap" id="pvCap" aria-live="polite"></span>
+          <span class="pv-cap" id="pvCap" aria-live="polite">มันวาว · ด้านหน้า</span>
           <div class="pv-dock">
             <div class="pv-bar" role="toolbar" aria-label="เครื่องมือการ์ด">
               <div class="pv-zoom gone" id="pvZoomBox" inert aria-hidden="true"><span class="pv-zl" aria-hidden="true">−</span><input type="range" id="pvZoom" min="1" max="3" step="0.01" value="1" aria-label="ซูมรูป"><span class="pv-zl" aria-hidden="true">+</span></div>
@@ -9781,7 +9800,7 @@ try {
             </div>
           </div>
         </div>
-        <div class="pv-rail" id="pvRail"><div class="pcx-thumbs" id="pvThumbs" role="group" aria-label="เลือกดูฟิล์ม / ฟอยล์"></div></div>
+        <div class="pv-rail" id="pvRail"><div class="pcx-thumbs" id="pvThumbs" role="group" aria-label="เลือกดูฟิล์ม / ฟอยล์"><span class="pv-skel"></span><span class="pv-skel"></span><span class="pv-skel"></span><span class="pv-skel"></span><span class="pv-skel"></span></div></div>
         </div>
         <p class="pv-help" id="pvFoilHelp" hidden>ไฟล์ฟอยล์ = PNG พื้นโปร่งใส ระบายสีดำตรงที่ต้องการฟอยล์ ขนาดเท่ากับรูป · การ์ดที่ทำฟอยล์จะเคลือบด้านทั้งใบ</p>
         <input type="file" id="pvFileFront" accept="image/*" hidden><input type="file" id="pvFileBack" accept="image/*" hidden><input type="file" id="pvFileFoil" accept="image/png" hidden>
@@ -10632,7 +10651,7 @@ function loadPhotocardPreview() {
     if (document.getElementById('pvScript')) return;
     const script = document.createElement('script');
     script.id = 'pvScript';
-    script.src = 'assets/js/photocard-preview.js?v=4';
+    script.src = 'assets/js/photocard-preview.js?v=5';
     script.defer = true;
     document.head.appendChild(script);
 }
