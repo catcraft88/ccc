@@ -105,15 +105,58 @@
             return null;
         };
         draw(xs[0], mm, rnd, place, xs);
-        const urls = xs.map((x) => `url(${x.canvas.toDataURL()})`);
-        return layers === 1 ? urls[0] : urls;
+        return xs.map((x) => x.canvas);
     };
+    /* canvas → url สำหรับ mask: toBlob แปลงเบื้องหลัง หน้าเว็บไม่ต้องรอ (toDataURL ทำให้ค้าง) */
+    const canvasToUrl = (c) =>
+        new Promise((res) => {
+            if (!c.toBlob) return res(`url(${c.toDataURL()})`);
+            c.toBlob((b) => res(b ? `url(${URL.createObjectURL(b)})` : `url(${c.toDataURL()})`));
+        });
+    /* ลายฟิล์ม (ดาว/หัวใจ/ละอองดาว) เตรียมเมื่อต้องใช้เท่านั้น:
+       การ์ดใหญ่ = ทำทันที · รูปย่อ = ทยอยทำทีละฟิล์มตอนเครื่องว่าง → เปิดหน้า/รีเฟรชไม่ค้าง
+       ระหว่างรอ หน้านั้นยังไม่แสดงฟิล์ม · ลายเสร็จแล้ว applyCoat ซ้ำด้วยค่าล่าสุด (face._coat) */
+    const MASK = {},
+        MASK_BUILD = {},
+        maskJob = {},
+        maskWait = {},
+        maskQ = [];
+    let maskIdle = 0;
+    const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 80));
+    function maskBuild(name) {
+        if (!maskJob[name]) {
+            const { cvs, ...extra } = MASK_BUILD[name]();
+            maskJob[name] = Promise.all(cvs.map(canvasToUrl)).then((urls) => {
+                MASK[name] = { urls, ...extra };
+                (maskWait[name] || []).forEach((f) => f._coat && applyCoat(f, ...f._coat));
+                delete maskWait[name];
+                return MASK[name];
+            });
+        }
+        return maskJob[name];
+    }
+    function maskPump() {
+        maskIdle = 0;
+        const name = maskQ.shift();
+        if (!name) return;
+        maskBuild(name).then(() => {
+            if (maskQ.length && !maskIdle) maskIdle = idle(maskPump);
+        });
+    }
+    function needMask(face, name) {
+        if (MASK[name]) return MASK[name];
+        (maskWait[name] || (maskWait[name] = new Set())).add(face);
+        if (!face.closest('.pv-thumb')) maskBuild(name);
+        else if (!maskJob[name] && !maskQ.includes(name)) {
+            maskQ.push(name);
+            if (!maskIdle) maskIdle = idle(maskPump);
+        }
+        return null;
+    }
     /* ดาว (ตามฟิล์มจริง): ประกาย 4 แฉกปลายยาว + แฉกเฉียงสั้น (ใหญ่ ไม่กี่ดวง) · ดาว 4 แฉกอ้วน (มากสุด)
        · ดาว 4 แฉกจิ๋ว · จุด */
-    let starMask = '';
-    const STARS = () =>
-        starMask ||
-        (starMask = holoMask((x, mm, rnd, place) => {
+    MASK_BUILD.star = () => ({
+        cvs: holoMask((x, mm, rnd, place) => {
             // tips = รัศมีปลายแฉกแต่ละแฉก (วนรอบ) · inner = รัศมีเอวระหว่างแฉก
             const spark = (cx, cy, tips, inner) => {
                 const n = tips.length;
@@ -151,7 +194,8 @@
                     x.fill();
                 }
             }
-        }));
+        }),
+    });
     /* หัวใจ (ตามฟิล์มจริง): หัวใจ 3 ขนาด ตั้งตรง + สี่เหลี่ยมจิ๋วเส้นประ
        หัวใจ 1 ดวง = ร่องหัวใจซ้อนกันละเอียดจากจุดกลางถึงขอบ → ตอนเอียง วงที่สว่างย่อ/ขยายต่อเนื่อง 35% ↔ 95% ของดวง
        (ไม่เป็นชั้น) · ตอนไม่โดนไฟเห็นเป็นแผ่นหัวใจใสจางๆ ขอบนูนสีเงิน
@@ -200,11 +244,9 @@
     };
     /* ตำแหน่งลาย (สุ่มมีเมล็ด ได้ลายเดิมทุกครั้ง) · ชั้น 0 = สี่เหลี่ยม · 1 = แผ่นหัวใจทึบ + สี่เหลี่ยม (ทำเงาใส)
        list = หัวใจ [cx, cy, ครึ่งความกว้าง] เป็นสัดส่วนของความกว้างการ์ด */
-    let heartMask = null;
-    const HEARTS = () => {
-        if (heartMask) return heartMask;
+    MASK_BUILD.heart = () => {
         const list = [];
-        const masks = holoMask(
+        const cvs = holoMask(
             (x0, mm, rnd, place, xs) => {
                 const W = x0.canvas.width;
                 const box = (x, cx, cy, sz) => {
@@ -248,7 +290,7 @@
             },
             2,
         );
-        return (heartMask = { boxes: masks[0], all: masks[1], list });
+        return { cvs, list };
     };
     /* ขนาดวงที่สว่าง (0–1 ของดวง) + เลื่อนสี ตามมุมเอียง px/py (เฟสเดียวกับสี่เหลี่ยม) */
     const heartPhase = (px, py) => {
@@ -295,7 +337,7 @@
     /* px/py = มุมเอียง (ขนาดวง/สี) · lx/ly = จุดสะท้อนไฟหลักบนการ์ด (%) → หัวใจใกล้จุดนี้กลางเส้นวาวขาวเงิน */
     function heartDraw(face, px, py, lx, ly) {
         const g = face._ht;
-        if (!g) return;
+        if (!g || !MASK.heart) return;
         g.px = px;
         g.py = py;
         g.lx = lx;
@@ -315,7 +357,7 @@
             sx = g.sx,
             [r, sh] = heartPhase(px, py),
             D = HEART_DS,
-            { list } = HEARTS(),
+            { list } = MASK.heart,
             kx = Math.max(-30, Math.min(130, lx)),
             ky = Math.max(-30, Math.min(130, ly));
         x.clearRect(0, 0, W, H);
@@ -367,10 +409,8 @@
     }
     /* ละอองดาว (ตามฟิล์มจริง): ละอองละเอียดมาก (~0.3 มม. หลายพันเม็ด ความสว่างต่างกัน) + ดาว 5 แฉกเล็ก (~1.5 มม.)
        ชั้น 0 = ละออง · 1 = ดาว */
-    let dustMask = null;
-    const DUST = () =>
-        dustMask ||
-        (dustMask = holoMask(
+    MASK_BUILD.dust = () => ({
+        cvs: holoMask(
             (x0, mm, rnd, place, xs) => {
                 const W = x0.canvas.width,
                     H = x0.canvas.height,
@@ -408,7 +448,8 @@
                 xd.globalCompositeOperation = 'source-over';
             },
             2,
-        ));
+        ),
+    });
     /* ดาว: สีรุ้งไล่ช้าๆ ทั้งใบ (ราว 1 รอบสีต่อความยาวการ์ด ดาวใกล้กันสีเดียวกัน) สีเลื่อนตามมุมเอียง
        × ช่วงแสงเป็นวงกว้างครึ่งใบที่เลื่อนตามมุม (นอกวงเหลือเงาเทาเงิน) · ใกล้กลางวงแสงดาววาบเป็นสีขาวเงิน */
     const STAR_HUE =
@@ -930,6 +971,7 @@
             p = Q('.pv-pat', face),
             sh = Q('.pv-shine', face),
             base = Q('.pv-base', face);
+        face._coat = [id, scale, foilMask];
         face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
@@ -949,9 +991,19 @@
         t.style.filter = '';
         t.style.backgroundBlendMode = '';
         setMask(p, 'none', 'auto', 'repeat');
+        // ลายฟิล์มยังไม่พร้อม: ซ่อนชั้นฟิล์มไว้ก่อน (พร้อมแล้ว needMask เรียก applyCoat ใหม่)
+        const wait = () => {
+            t.style.display = p.style.display = 'none';
+            rings.forEach((r) => (r.style.display = 'none'));
+            heartOff(face);
+            sh.style.opacity = '0';
+            base.style.filter = '';
+        };
         if (c.stars) {
             // ดาวโฮโลแกรม: สีรุ้ง × วงแสง เห็นเฉพาะรูปดาว (screen = เด่นบนส่วนมืด จางบนส่วนสว่างเหมือนของจริง)
-            const m = STARS();
+            const M = needMask(face, 'star');
+            if (!M) return wait();
+            const m = M.urls[0];
             t.style.display = '';
             t.style.background = STAR_HUE;
             t.style.backgroundSize = '100% 500%';
@@ -1047,7 +1099,9 @@
             return;
         }
         if (c.dust) {
-            const [dm, sm] = DUST();
+            const M = needMask(face, 'dust');
+            if (!M) return wait();
+            const [dm, sm] = M.urls;
             // ละออง: แถบรุ้งโค้ง (screen = เด่นบนส่วนมืด)
             t.style.display = '';
             t.style.background = DUST_ARC;
@@ -1095,7 +1149,9 @@
             // หัวใจโฮโลแกรม (ไฟ 3 ส่วน): เส้นแสงในหัวใจวาดบน canvas (heartDraw) · สว่างเต็มในวงไฟหลัก ครึ่งๆ ในวงไฟเสริม
             // นอกนั้นเหลือจางเท่าแสงรอบห้อง · สี่เหลี่ยม = แผ่นรุ้ง (HEART_HUE) มองผ่านลาย ใช้วงไฟเยื้องขวา 40%
             // → สว่างคนละมุมกับหัวใจ (ตามคลิปการ์ดขาว) · เงาใส = แผ่นหัวใจจางๆ + ขอบนูนสีเงิน (ไม่ขึ้นกับไฟ)
-            const { boxes, all } = HEARTS();
+            const M = needMask(face, 'heart');
+            if (!M) return wait();
+            const [boxes, all] = M.urls;
             const pos = (dh) => `0 calc((var(--px,50) * ${HEART_SPD} + var(--py,50) * ${HEART_SPD * 0.5}) * 1% + ${dh}%)`;
             t.style.display = '';
             t.style.background = HEART_HUE;
@@ -1169,10 +1225,14 @@
 
     /* ===== ลายน้ำ: ข้อความเล็กจางๆ กลางขอบล่าง (เฉพาะด้านที่เป็นรูปของลูกค้า) ===== */
     const WM_TEXT = 'CCC 猫 SAMPLE';
+    /* ทำเฉพาะตอนมีรูปของลูกค้า (รูปตัวอย่างร้านไม่มีลายน้ำ) · ทำใหม่เมื่อขนาดการ์ดเปลี่ยน */
+    let wmMade = 0,
+        wmUrl = '';
     function makeWM() {
         const W = frontBase.clientWidth,
             H = frontBase.clientHeight;
-        if (!W || !H) return;
+        if (!W || !H || !(front.classList.contains('wm') || back.classList.contains('wm'))) return;
+        wmMade = W;
         const k = Math.min(3, window.devicePixelRatio || 1) * 1.5,
             c = document.createElement('canvas');
         c.width = Math.round(W * k);
@@ -1189,8 +1249,11 @@
         x.shadowColor = 'rgba(40,30,70,.35)';
         x.shadowBlur = 3;
         x.fillText(WM_TEXT, W / 2, H - H * 0.035 - fs / 2);
-        const url = `url(${c.toDataURL()})`;
-        QA('.pv-wm').forEach((e) => (e.style.backgroundImage = url));
+        canvasToUrl(c).then((url) => {
+            if (wmUrl.startsWith('url(blob:')) URL.revokeObjectURL(wmUrl.slice(4, -1));
+            wmUrl = url;
+            QA('.pv-wm').forEach((e) => (e.style.backgroundImage = url));
+        });
     }
 
     /* ===== สถานะ: ตัวเลือกการเคลือบมาจากกล่องสั่งซื้อจริง ===== */
@@ -1791,6 +1854,7 @@
         $('pvUpFront').classList.toggle('corner', src.front === 'user');
         front.classList.toggle('wm', src.front === 'user');
         back.classList.toggle('wm', src.back === 'user');
+        if ((src.front === 'user' || src.back === 'user') && wmMade !== frontBase.clientWidth) makeWM();
         drawBack();
         calcFoil();
         paintCoats();
