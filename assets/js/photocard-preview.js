@@ -1016,7 +1016,7 @@
         face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
-        const extra = c.dust || c.rainbow ? 2 : c.stars || c.hearts ? 1 : 0;
+        const extra = c.dust || c.rainbow || c.stars ? 2 : c.hearts ? 1 : 0;
         if (extra && !rings.length) {
             rings = [0, 1, 2, 3].map(() => {
                 const r = document.createElement('span');
@@ -1053,8 +1053,18 @@
             t.style.opacity = '1';
             t.style.filter = 'saturate(1.45) brightness(calc(1.05 + var(--g,0)*.2))';
             setLitMask(t, m, 95, 68);
+            // ดาวบนส่วนสว่างของรูป: สีเดียวกันแบบปกติจางๆ ใต้ชั้น screen (screen อย่างเดียวหายบนพื้นขาว)
+            const sg = rings[0];
+            sg.style.background = STAR_HUE;
+            sg.style.backgroundBlendMode = '';
+            sg.style.backgroundSize = '100% 500%';
+            sg.style.backgroundPosition = '0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
+            sg.style.mixBlendMode = 'normal';
+            sg.style.opacity = '.45';
+            sg.style.filter = 'saturate(1.45)';
+            setLitMask(sg, m, 95, 68);
             // กลางวงแสง: ดาววาบขาวเงิน
-            const f = rings[0];
+            const f = rings[1];
             f.style.background = STAR_FLASH;
             f.style.backgroundSize = '100% 100%';
             f.style.mixBlendMode = 'screen';
@@ -1750,9 +1760,10 @@
         el.toggleAttribute('inert', !on);
         el.setAttribute('aria-hidden', String(!on));
     }
-    const setLb = (el, s) => {
+    // s = คำบนปุ่ม (สั้น ให้พอดีแถบบนจอแคบ) · full = ชื่อเต็มสำหรับโปรแกรมอ่านหน้าจอ
+    const setLb = (el, s, full) => {
         Q('.pv-tb-lb', el).textContent = s;
-        el.setAttribute('aria-label', s);
+        el.setAttribute('aria-label', full || s);
     };
     const ICON_ADJ =
         '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 2.5v13a2 2 0 0 0 2 2h13M2.5 6.5h13a2 2 0 0 1 2 2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1799,7 +1810,10 @@
     }
     const avoidSoon = () => avoidQ || (avoidQ = requestAnimationFrame(barAvoid));
     addEventListener('scroll', avoidSoon, { passive: true });
-    addEventListener('resize', avoidSoon);
+    addEventListener('resize', () => {
+        fitBar();
+        avoidSoon();
+    });
     // เข้าโหมดจัดรูป: เลื่อนจอให้เห็นแถบซูม/ปุ่มเสร็จ (ไม่ให้อยู่หลังแถบเมนูล่าง)
     function dockInView() {
         const f = floatBar();
@@ -1817,7 +1831,7 @@
             ed = mode === 'edit';
         // ปุ่มใส่รูปอยู่ที่เดิมเสมอ (หลังใส่แล้ว = เปลี่ยนรูป) · ลำดับ: ใส่รูป > จัดรูป > ฟอยล์ > พลิก > รีเซ็ต
         show($('pvUpBtn'), !ed);
-        setLb($('pvUpBtn'), userFace ? 'เปลี่ยนรูป' : onBack ? 'ใส่รูปด้านหลัง' : 'ใส่รูป');
+        setLb($('pvUpBtn'), userFace ? 'เปลี่ยนรูป' : onBack ? 'ใส่รูปหลัง' : 'ใส่รูป', userFace ? 'เปลี่ยนรูป' : onBack ? 'ใส่รูปด้านหลัง' : 'ใส่รูป');
         const ab = $('pvAdjust');
         show(ab, userFace && (!onBack || d.backPrinted));
         ab.classList.toggle('on', ed);
@@ -1835,7 +1849,16 @@
         let prim = ed ? 'pvAdjust' : userFace && foilHere && !hasFile ? 'pvFoilBtn' : !userFace ? 'pvUpBtn' : vis('pvAdjust') ? 'pvAdjust' : 'pvFlip';
         if (pressed && vis(pressed)) prim = pressed;
         QA('.pv-tb').forEach((b) => b.classList.toggle('x', b.id === prim));
+        fitBar();
         avoidSoon();
+    }
+    /* ปุ่มที่ยืดพร้อมคำต้องอยู่ในแถบ: กว้างไม่พอ (จอแคบมาก) → เหลือแต่ไอคอน */
+    function fitBar() {
+        const bar = Q('.pv-bar'),
+            bs = QA('.pv-tb', bar).filter((b) => !b.classList.contains('gone'));
+        if (mode === 'edit' || !bs.length) return bar.classList.remove('tight');
+        const need = bs.reduce((w, b) => w + (b.classList.contains('x') ? 54 + Q('.pv-tb-lb', b).scrollWidth : 40), 10 + 2 * (bs.length - 1));
+        bar.classList.toggle('tight', need > dock.clientWidth);
     }
     $('pvFlip').addEventListener('click', () => {
         hideHint();
