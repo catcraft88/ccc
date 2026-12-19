@@ -44,9 +44,20 @@
     const LIGHT_AT = 'calc(var(--lx,50) * 1%) calc(var(--ly,50) * 1%)';
     const FILL_AT = 'calc(var(--fx,50) * 1%) calc(var(--fy,50) * 1%)';
     /* มาสก์ "ส่วนที่โดนแสง" ของลาย: ลาย ∩ (ไฟหลัก + ไฟเสริม + แสงรอบห้อง) · kw/kh = ขนาดวงไฟหลัก (%) */
-    function setLitMask(el, pattern, kw, kh) {
-        const key = `radial-gradient(ellipse ${kw}% ${kh}% at ${LIGHT_AT},#000 0%,#000 45%,transparent 92%)`,
-            fill = `radial-gradient(ellipse ${kw * 1.2}% ${kh * 1.2}% at ${FILL_AT},rgba(0,0,0,${FILL}) 0%,rgba(0,0,0,${FILL}) 35%,transparent 92%)`,
+    /* ox = เลื่อนวงไฟไปทางขวา (%) ให้ลายชุดนี้สว่างคนละมุมกับชุดอื่น
+       hold = ไม่ให้วงไฟออกนอกการ์ดเกินนี้ (% ของการ์ด) → เอียงสุดลายที่ขอบยังสว่าง ไม่มืดทั้งใบ */
+    function setLitMask(el, pattern, kw, kh, ox = 0, hold = 0) {
+        const at = (x, y) => {
+            let ax = ox ? `calc(var(${x},50) * 1% + ${ox}%)` : `calc(var(${x},50) * 1%)`,
+                ay = `calc(var(${y},50) * 1%)`;
+            if (hold) {
+                ax = `clamp(${-hold}%, ${ax}, ${100 + hold}%)`;
+                ay = `clamp(${-hold}%, ${ay}, ${100 + hold}%)`;
+            }
+            return `${ax} ${ay}`;
+        },
+            key = `radial-gradient(ellipse ${kw}% ${kh}% at ${at('--lx', '--ly')},#000 0%,#000 45%,transparent 92%)`,
+            fill = `radial-gradient(ellipse ${kw * 1.2}% ${kh * 1.2}% at ${at('--fx', '--fy')},rgba(0,0,0,${FILL}) 0%,rgba(0,0,0,${FILL}) 35%,transparent 92%)`,
             amb = `linear-gradient(rgba(0,0,0,${AMB}),rgba(0,0,0,${AMB}))`,
             st = el.style;
         st.maskImage = st.webkitMaskImage = `${pattern},${key},${fill},${amb}`;
@@ -141,32 +152,60 @@
                 }
             }
         }));
-    /* หัวใจ: หัวใจเส้นขอบ 3 ขนาด + สี่เหลี่ยมจิ๋วเส้นประ (ตามฟิล์มจริง)
-       หัวใจแต่ละดวงมีเส้นซ้อนกัน 4 วง (เล็ก→ใหญ่) แต่ละวงสว่างคนละมุม → เอียงแล้วหัวใจดูหุบ/ขยาย
-       ชั้น 0–3 = วงแต่ละขนาด · 4 = สี่เหลี่ยม · 5 = ทุกอย่างรวมกัน (ใช้ทำเงาจาง) */
-    const RINGS = [0.4, 0.6, 0.8, 1];
+    /* หัวใจ (ตามฟิล์มจริง): หัวใจ 3 ขนาด ตั้งตรง + สี่เหลี่ยมจิ๋วเส้นประ
+       หัวใจ 1 ดวง = ร่องหัวใจซ้อนกันละเอียดจากจุดกลางถึงขอบ → ตอนเอียง วงที่สว่างย่อ/ขยายต่อเนื่อง 35% ↔ 95% ของดวง
+       (ไม่เป็นชั้น) · ตอนไม่โดนไฟเห็นเป็นแผ่นหัวใจใสอมสีจางๆ ทั้งดวง
+       เส้นแสงโปร่งแบบโฮโลแกรม: กลางเส้นโปร่ง ขอบเส้นสว่างกว่า สีขอบนอก/ขอบในเหลื่อมกันนิด + ฟุ้งจางๆ
+       วาดบน canvas (เฉพาะตอนแสงเปลี่ยน) ซ้อนแบบ screen · ความสว่างตามไฟ 3 ส่วน (setLitMask)
+       วงสีมีชมพูต่อจากม่วงกลับไปแดง ช่วงฟ้า–น้ำเงิน–คราม ~45% · ท่าวางตรงอยู่ช่วงฟ้า/น้ำเงิน (HEART_HOFF) */
+    const HEART_ST = [
+        [0, [255, 59, 79]],
+        [0.08, [255, 138, 42]],
+        [0.15, [255, 225, 74]],
+        [0.24, [79, 240, 122]],
+        [0.33, [47, 216, 255]],
+        [0.45, [40, 120, 255]],
+        [0.58, [52, 72, 255]],
+        [0.7, [120, 70, 255]],
+        [0.84, [255, 79, 200]],
+        [1, [255, 59, 79]],
+    ];
+    const HEART_HOFF = 0.42;
+    /* ความเร็ว: ย่อ/ขยายครบรอบทุก ~30° ของการเอียง · สีเลื่อนครบวงทุก ~60° */
+    const HEART_SPD = 1.87;
+    const HEART_DS = 0.2; // ความหนาเส้น (สัดส่วนของขนาดดวง) ≈ 0.8 มม. ที่หัวใจ 8 มม.
+    const heartRGB = (f) => {
+        f = ((f % 1) + 1) % 1;
+        let i = 0;
+        while (HEART_ST[i + 1][0] < f) i++;
+        const [p0, A] = HEART_ST[i],
+            [p1, B] = HEART_ST[i + 1],
+            a = (f - p0) / (p1 - p0);
+        return `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * a)).join(',')})`;
+    };
+    // รูปหัวใจ (u,v ใน -1..1) · จุดกลางย่อ/ขยาย = (cx,cy)
+    const HEART_BZ = [
+        [-0.55, 0.38, -1, 0.05, -0.97, -0.38],
+        [-0.93, -0.78, -0.42, -0.95, 0, -0.5],
+        [0.42, -0.95, 0.93, -0.78, 0.97, -0.38],
+        [1, 0.05, 0.55, 0.38, 0, 0.78],
+    ];
+    const heartPath = (p, cx, cy, h) => {
+        const X = (u) => cx + u * h,
+            Y = (v) => cy + (v + 0.08) * h;
+        p.moveTo(X(0), Y(0.78));
+        for (const b of HEART_BZ) p.bezierCurveTo(X(b[0]), Y(b[1]), X(b[2]), Y(b[3]), X(b[4]), Y(b[5]));
+        p.closePath();
+    };
+    /* ตำแหน่งลาย (สุ่มมีเมล็ด ได้ลายเดิมทุกครั้ง) · ชั้น 0 = สี่เหลี่ยม · 1 = แผ่นหัวใจทึบ + สี่เหลี่ยม (ทำเงาใส)
+       list = หัวใจ [cx, cy, ครึ่งความกว้าง] เป็นสัดส่วนของความกว้างการ์ด */
     let heartMask = null;
-    const HEARTS = () =>
-        heartMask ||
-        (heartMask = holoMask(
+    const HEARTS = () => {
+        if (heartMask) return heartMask;
+        const list = [];
+        const masks = holoMask(
             (x0, mm, rnd, place, xs) => {
-                const heart = (x, cx, cy, w, rot) => {
-                    x.save();
-                    x.translate(cx, cy);
-                    x.rotate(rot);
-                    x.scale(w / 2, w / 2);
-                    x.beginPath();
-                    x.moveTo(0, 0.78);
-                    x.bezierCurveTo(-0.55, 0.38, -1, 0.05, -0.97, -0.38);
-                    x.bezierCurveTo(-0.93, -0.78, -0.42, -0.95, 0, -0.5);
-                    x.bezierCurveTo(0.42, -0.95, 0.93, -0.78, 0.97, -0.38);
-                    x.bezierCurveTo(1, 0.05, 0.55, 0.38, 0, 0.78);
-                    x.closePath();
-                    x.lineWidth = Math.min(0.17, (1.1 * mm) / w); // เส้นหนา ~0.55 มม.
-                    x.lineJoin = 'round';
-                    x.stroke();
-                    x.restore();
-                };
+                const W = x0.canvas.width;
                 const box = (x, cx, cy, sz) => {
                     x.save();
                     x.translate(cx, cy);
@@ -182,25 +221,108 @@
                 ])
                     for (let i = 0; i < n; i++) {
                         const w = (w0 + rnd() * dw) * mm,
-                            q = place(w * 0.6),
-                            rot = (rnd() - 0.5) * 0.25;
-                        if (q)
-                            RINGS.forEach((k, j) => {
-                                heart(xs[j], q[0], q[1], w * k, rot);
-                                heart(xs[5], q[0], q[1], w * k, rot);
-                            });
+                            q = place(w * 0.6);
+                        rnd(); // (เดิมใช้สุ่มมุมเอียง) หัวใจตั้งตรงทุกดวง · ยังเรียกไว้ให้ตำแหน่งลายเหมือนเดิม
+                        if (!q) continue;
+                        list.push([q[0] / W, q[1] / W, w / 2 / W]);
+                        const p = new Path2D();
+                        heartPath(p, q[0], q[1], w / 2);
+                        xs[1].fill(p);
                     }
                 for (let i = 0; i < 75; i++) {
                     const sz = (1.25 + rnd() * 0.5) * mm,
                         q = place(sz * 0.8);
                     if (q) {
-                        box(xs[4], q[0], q[1], sz);
-                        box(xs[5], q[0], q[1], sz);
+                        box(xs[0], q[0], q[1], sz);
+                        box(xs[1], q[0], q[1], sz);
                     }
                 }
             },
-            6,
-        ));
+            2,
+        );
+        return (heartMask = { boxes: masks[0], all: masks[1], list });
+    };
+    /* ขนาดวงที่สว่าง (0–1 ของดวง) + เลื่อนสี ตามมุมเอียง px/py (เฟสเดียวกับสี่เหลี่ยม) */
+    const heartPhase = (px, py) => {
+        const off = px * HEART_SPD + py * HEART_SPD * 0.5,
+            v = off / 100,
+            u = 1 - Math.abs(2 * (v - Math.floor(v)) - 1);
+        return [0.35 + 0.6 * u * u * (3 - 2 * u), off / 100];
+    };
+    const heartFaces = new Set();
+    function heartOn(face) {
+        let g = face._ht;
+        if (!g) {
+            const cv = document.createElement('canvas');
+            cv.className = 'pv-heart';
+            cv.setAttribute('aria-hidden', 'true');
+            cv.style.cssText =
+                'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;filter:brightness(calc(1.1 + var(--g,0)*.15))';
+            Q('.pv-pat', face).after(cv);
+            setLitMask(cv, 'linear-gradient(#000,#000)', 100, 75, 0, 30);
+            g = face._ht = { cv, ctx: cv.getContext('2d'), W: 0, H: 0, key: '', px: 50, py: 50 };
+            if (window.ResizeObserver) new ResizeObserver(() => heartFaces.has(face) && heartDraw(face, g.px, g.py)).observe(face);
+        }
+        g.cv.style.display = '';
+        heartFaces.add(face);
+        g.key = '';
+        const v = (k) => parseFloat(face.style.getPropertyValue(k));
+        heartDraw(face, v('--px') || 50, v('--py') || 50);
+    }
+    function heartOff(face) {
+        if (!face._ht) return;
+        face._ht.cv.style.display = 'none';
+        heartFaces.delete(face);
+    }
+    function heartDraw(face, px, py) {
+        const g = face._ht;
+        if (!g) return;
+        g.px = px;
+        g.py = py;
+        const dpr = Math.min(3, window.devicePixelRatio || 1),
+            W = Math.round(face.clientWidth * dpr),
+            H = Math.round(face.clientHeight * dpr);
+        if (!W || !H) return;
+        const key = `${W},${H},${px.toFixed(1)},${py.toFixed(1)}`;
+        if (key === g.key) return;
+        g.key = key;
+        if (W !== g.W || H !== g.H) {
+            g.cv.width = g.W = W;
+            g.cv.height = g.H = H;
+        }
+        const x = g.ctx,
+            [r, sh] = heartPhase(px, py),
+            D = HEART_DS,
+            { list } = HEARTS();
+        x.clearRect(0, 0, W, H);
+        // สีตามตำแหน่งบนการ์ด (บน→ล่าง ครึ่งวงสี) · วงเล็กสีเยื้องนิด · ds = สีเหลื่อมข้ามความกว้างเส้น
+        const hueAt = (yCard, ds) => heartRGB(HEART_HOFF + (yCard + sh) / 2 - (1 - r) * 0.1 + ds);
+        for (const [fx, fy, fh] of list) {
+            const cx = fx * W,
+                cy = fy * CARD_AR * H, // ลายวาดบนแผ่นสัดส่วนการ์ด (รูปย่อสี่เหลี่ยม = ยืดตามแนวตั้งเหมือนชั้นอื่น)
+                h = fh * W;
+            const yc = cy / H,
+                hy = (h * 0.9) / H;
+            const band = (a, b, alpha, ds) => {
+                const p = new Path2D();
+                heartPath(p, cx, cy, h * Math.min(1, r + b * D));
+                if (r + a * D > 0.01) heartPath(p, cx, cy, h * (r + a * D));
+                const gr = x.createLinearGradient(0, cy - h * 0.9, 0, cy + h * 0.9);
+                gr.addColorStop(0, hueAt(yc - hy, ds));
+                gr.addColorStop(0.5, hueAt(yc, ds));
+                gr.addColorStop(1, hueAt(yc + hy, ds));
+                x.globalAlpha = alpha;
+                x.fillStyle = gr;
+                x.fill(p, 'evenodd');
+            };
+            band(-1.1, 1.1, 0.07, 0); // ฟุ้งจางๆ
+            band(-0.75, 0.75, 0.08, 0);
+            band(-0.5, 0.5, 0.55, 0); // เนื้อเส้น (โปร่ง)
+            band(-0.45, -0.24, 0.32, -0.018); // ขอบใน
+            band(0.24, 0.45, 0.32, 0.018); // ขอบนอก
+        }
+        x.globalAlpha = 1;
+    }
     /* ละอองดาว (ตามฟิล์มจริง): ละอองละเอียดมาก (~0.3 มม. หลายพันเม็ด ความสว่างต่างกัน) + ดาว 5 แฉกเล็ก (~1.5 มม.)
        ชั้น 0 = ละออง · 1 = ดาว */
     let dustMask = null;
@@ -245,13 +367,6 @@
             },
             2,
         ));
-    /* ความสว่างของหัวใจแต่ละวงตามมุมเอียง: ไล่ เล็ก→ใหญ่→เล็ก (ค่า --h0..--h3 บนหน้าการ์ด) */
-    function ringVars(el, px, py) {
-        const v = (px + (py - 50) * 0.5) / 56,
-            u = 1 - Math.abs(2 * (v - Math.floor(v)) - 1),
-            L = u * (RINGS.length - 1);
-        RINGS.forEach((_, k) => el.style.setProperty('--h' + k, Math.max(0, 1 - Math.abs(L - k) / 0.85).toFixed(3)));
-    }
     /* ดาว: สีรุ้งไล่ช้าๆ ทั้งใบ (ราว 1 รอบสีต่อความยาวการ์ด ดาวใกล้กันสีเดียวกัน) สีเลื่อนตามมุมเอียง
        × ช่วงแสงเป็นวงกว้างครึ่งใบที่เลื่อนตามมุม (นอกวงเหลือเงาเทาเงิน) · ใกล้กลางวงแสงดาววาบเป็นสีขาวเงิน */
     const STAR_HUE =
@@ -299,9 +414,9 @@
     const GLOSS = (a) =>
         `${GLOSS_LOBE(LIGHT_AT, 95, a)},${GLOSS_LOBE(FILL_AT, 105, a * FILL)},` +
         `linear-gradient(135deg,rgba(255,255,255,${(a * AMB).toFixed(3)}) 0%,rgba(255,255,255,${(a * AMB * 0.4).toFixed(3)}) 100%)`;
-    /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
-    const HEART_HUE =
-        'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
+    /* หัวใจ: ลายเป็น "ช่อง" ที่มองเห็นแผ่นรุ้งข้างใต้ → ดวงใกล้กันสีเดียวกัน ไล่สีบน→ล่างราวครึ่งวงสีต่อการ์ด
+       วงสีมีชมพูต่อจากม่วงกลับไปแดง (ต่างจากฟิล์มรุ้ง) · เอียงแล้วสีเลื่อนครบวงทุก ~25° (HEART_SPD · ภาพ 1 แผ่น = 1 วงสี สูง 2 เท่าการ์ด) */
+    const HEART_HUE = `linear-gradient(180deg,${HEART_ST.map(([q, c]) => `rgb(${c.join(',')}) ${q * 100}%`).join(',')})`;
     const GOLD = 'linear-gradient(115deg,#5c3d06,#f7d77a 22%,#8a5e0c 40%,#fff1b8 52%,#9a6b12 66%,#f5d06a 84%,#5c3d06)';
     const SILVER = 'linear-gradient(115deg,#4b5160,#eef1f6 22%,#7b8292 40%,#ffffff 52%,#7b8292 66%,#e6e9f0 84%,#4b5160)';
     const HOLO = 'linear-gradient(115deg,#5a4bd6,#5ce1ff 14%,#7dff9c 26%,#fff36b 38%,#ff9f5a 50%,#ff5fb8 62%,#8a5cff 76%,#5ce1ff 90%)';
@@ -691,7 +806,7 @@
             st.setProperty('--fy', r2(fy));
             st.setProperty('--px', r2(px));
             st.setProperty('--py', r2(py));
-            ringVars(el, px, py);
+            if (heartFaces.has(el)) heartDraw(el, px, py);
         }
         if (glitFaces.has(el)) {
             const g = el._gl;
@@ -776,9 +891,9 @@
         face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
-        const extra = c.hearts ? 4 : c.dust || c.rainbow ? 2 : c.stars ? 1 : 0;
+        const extra = c.dust || c.rainbow ? 2 : c.stars ? 1 : 0;
         if (extra && !rings.length) {
-            rings = RINGS.map(() => {
+            rings = [0, 1, 2, 3].map(() => {
                 const r = document.createElement('span');
                 r.className = 'pv-ring';
                 r.style.cssText = 'position:absolute;inset:0;pointer-events:none';
@@ -788,6 +903,7 @@
         }
         rings.forEach((r, k) => (r.style.display = k < extra ? '' : 'none'));
         if (!c.glitter) glitOff(face);
+        if (!c.hearts) heartOff(face);
         t.style.filter = '';
         t.style.backgroundBlendMode = '';
         setMask(p, 'none', 'auto', 'repeat');
@@ -934,29 +1050,31 @@
             return;
         }
         if (c.hearts) {
-            // หัวใจโฮโลแกรม: แต่ละวงเป็นชั้นสีรุ้งของตัวเอง ความสว่างตามมุม (--hN) · screen = เด่นบนส่วนมืด
-            const [r0, r1, r2, r3, boxes, all] = HEARTS();
-            const hue = (el, mask, op) => {
-                el.style.display = '';
-                el.style.background = HEART_HUE;
-                el.style.backgroundSize = '160% 160%';
-                el.style.backgroundPosition = 'calc(var(--px,50)*1%) calc(var(--py,50)*.6%)';
-                el.style.mixBlendMode = 'screen';
-                el.style.opacity = op;
-                el.style.filter = 'saturate(1.25) brightness(calc(1 + var(--g,0)*.25))';
-                setMask(el, mask, '100% 100%', 'no-repeat');
-            };
-            [r0, r1, r2, r3].forEach((m, k) => hue(rings[k], m, `var(--h${k},.5)`));
-            // สี่เหลี่ยมจิ๋ว: สว่างเป็นช่วงกว้างที่เลื่อนตามมุม
-            hue(t, boxes, '1');
-            setLitMask(t, boxes, 80, 55);
-            // วงที่ไม่โดนแสง: เงาใสจางๆ
+            // หัวใจโฮโลแกรม (ไฟ 3 ส่วน): เส้นแสงในหัวใจวาดบน canvas (heartDraw) · สว่างเต็มในวงไฟหลัก ครึ่งๆ ในวงไฟเสริม
+            // นอกนั้นเหลือจางเท่าแสงรอบห้อง · สี่เหลี่ยม = แผ่นรุ้ง (HEART_HUE) มองผ่านลาย ใช้วงไฟเยื้องขวา 40%
+            // → สว่างคนละมุมกับหัวใจ (ตามคลิปการ์ดขาว) · เงาใส = แผ่นหัวใจ/สี่เหลี่ยมอมสีจางๆ (ไม่ขึ้นกับไฟ)
+            const { boxes, all } = HEARTS();
+            const pos = (dh) => `0 calc((var(--px,50) * ${HEART_SPD} + var(--py,50) * ${HEART_SPD * 0.5}) * 1% + ${dh}%)`;
+            t.style.display = '';
+            t.style.background = HEART_HUE;
+            t.style.backgroundBlendMode = '';
+            t.style.backgroundSize = '100% 200%';
+            t.style.backgroundRepeat = 'repeat';
+            t.style.backgroundPosition = pos(HEART_HOFF * 200);
+            t.style.mixBlendMode = 'screen';
+            t.style.opacity = '1';
+            t.style.filter = 'saturate(1.6) brightness(1.3)';
+            setLitMask(t, boxes, 100, 75, 40, 30);
             p.style.display = '';
-            p.style.background = '#dcdbe6';
-            p.style.mixBlendMode = 'normal';
-            p.style.opacity = '.1';
+            p.style.background = HEART_HUE;
+            p.style.backgroundSize = '100% 200%';
+            p.style.backgroundRepeat = 'repeat';
+            p.style.backgroundPosition = pos((HEART_HOFF + 0.08) * 200);
+            p.style.mixBlendMode = 'screen';
+            p.style.opacity = '.08';
             p.style.filter = '';
             setMask(p, all, '100% 100%', 'no-repeat');
+            heartOn(face);
             sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
             base.style.filter = '';
             return;
@@ -1553,7 +1671,7 @@
         f.style.setProperty('--fx', 92);
         f.style.setProperty('--fy', 32);
         f.style.setProperty('--g', 0.85);
-        ringVars(f, 30, 40);
+        if (f._ht) heartDraw(f, 30, 40);
     });
     $('pvThumbs').addEventListener('click', (e) => {
         const b = e.target.closest('.pv-thumb');
