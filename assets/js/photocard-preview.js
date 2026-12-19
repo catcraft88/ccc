@@ -24,7 +24,7 @@
        → ทิศแสงชัดว่ามาจากซ้ายหน้า แต่หันออกจากไฟหลักก็ยังเห็นฟิล์ม ไม่มืดสนิท
        ทุกฟิล์มอ่านค่าชุดเดียวกันจากหน้าการ์ด:
          --lx/--ly = จุดสะท้อนไฟหลักบนการ์ด (%, ออกนอกการ์ดได้) · --fx/--fy = จุดสะท้อนไฟเสริม
-         --lg = ไฟหลักตกบนการ์ดแค่ไหน (0–1) · --lt = เอียงออกจากท่าวางตรงแล้วแค่ไหน (0–1, ครบที่ ~10°)
+         --lg = ไฟหลักตกบนการ์ดแค่ไหน (0–1) · --lt = เอียงออกจากท่าวางตรงแล้วแค่ไหน (0–1, ครบที่ ~10°) · --ls = แบบเดียวกันแต่ช้ากว่า (ครบที่ ~20°)
          --px/--py = มุมเอียงรวม (50 = วางตรง) สำหรับสีที่เลื่อนตามมุม
        ทิศแสง = มุมเอียงการ์ด (ลากนิ้ว/เมาส์) + เอียงมือถือ (ไจโร) · กลิตเตอร์ลอยช้าๆ เองตอนไม่แตะด้วย
        (ฟิล์มอื่นนิ่งตอนไม่แตะ: อัปเดต CSS ทุกเฟรมกินเครื่อง)
@@ -266,20 +266,25 @@
         `rgba(215,215,235,${AMB}) 0%,rgba(215,215,235,${AMB}) calc(30% + var(--dk))` + ',#ff3b3b calc(36% + var(--dk)),#ff9a2e calc(41% + var(--dk)),#ffe03a calc(46% + var(--dk)),#4cf27a calc(52% + var(--dk)),#2fd6ff calc(58% + var(--dk)),#3d5bff calc(64% + var(--dk)),#8a45ff calc(70% + var(--dk)),rgba(100,70,255,.55) calc(82% + var(--dk)),' + `rgba(215,215,235,${AMB}) calc(96% + var(--dk))` + `,rgba(215,215,235,${AMB}) 100%)`;
     /* แถบเลื่อนออกจากจุดศูนย์กลาง (ไปทางขวาบน) เมื่อจุดแสงเลื่อนไปทางขวา */
     const DUST_DK = `calc((var(--lx,50) - ${LX0}) * .2%)`;
-    /* รุ้ง (ตามฟิล์มจริง คลิปการ์ดใบเดียว): ฟิล์มใส ผิวเรียบ (ริ้วในคลิปมาจากกระดาษตัวอย่าง ไม่ใช่ฟิล์ม)
-       แสงไฟสะท้อนเป็นสีรุ้งก้อนใหญ่ทาบทั้งส่วนของการ์ด ในใบเดียวเห็นสีไล่กัน 2–3 สี (เช่น ม่วง→ฟ้า→เขียว)
-       เอียงแล้วสีกวาดผ่านไปทั้งสเปกตรัม บางมุมไม่มีสีเลย · สีสดบนส่วนมืด บนส่วนขาวเป็นสีอ่อนๆ
-       สเปกตรัมกว้าง ~2.5 เท่าความกว้างการ์ด (ellipse 100% × 64.7% = วงกลมรัศมีเท่าความกว้างการ์ด 55×85) */
-    const RB_C = 'calc(-70% + (var(--px,50) - 50) * -4%) calc(-45% + (var(--py,50) - 50) * 3.5%)';
-    /* วนซ้ำ (repeating) → เอียงไปทางไหนก็ยังเจอรุ้งชุดถัดไป ไม่หมดสี */
-    const RB_ARC =
-        `repeating-radial-gradient(ellipse 100% 64.7% at ${RB_C},` +
-        '#7a4dff 0%,#4d62ff 28%,#1fc4ff 52%,#2ee8a0 72%,#46f05a 88%,#c8f03a 105%,#ffd83a 122%,#ff9a2a 142%,#ff4040 162%,rgba(255,64,64,.3) 178%,rgba(122,77,255,.35) 190%,#7a4dff 205%)';
-    /* ช่วงที่สีติด: แสงก้อนราวครึ่งใบ เลื่อนตามมุมแต่ไม่หลุดออกนอกการ์ด (clamp) → เอียงแล้วยังเห็นรุ้งเสมอ + จางทั่วใบ */
-    const RB_LIGHT = [
-        'radial-gradient(ellipse 64% 46% at clamp(10%, calc(var(--lx,50) * 1%), 90%) clamp(10%, calc(var(--ly,50) * 1%), 90%),#000 0%,#000 22%,rgba(0,0,0,.4) 62%,transparent 100%)',
-        'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))',
-    ].join(',');
+    /* รุ้ง (ตามฟิล์มจริง 3 คลิป: แผ่นเปล่า / ใบเดียวใกล้ๆ / แผ่นพิมพ์) ผิวเรียบ ไม่มีลาย
+       ฟิล์มเป็นปริซึมแผ่นบาง: ไฟแต่ละดวงกลายเป็น "แถบรุ้งโค้ง" ของตัวเอง เกิดข้างจุดสะท้อนของไฟดวงนั้น
+       สีเรียงจากแดง (ใกล้จุดแสง) → ส้ม เหลือง เขียว ฟ้า น้ำเงิน ม่วง (ไกลออกไป) · นอกแถบภาพปกติ ไม่มีสี
+       ตามไฟ 3 ส่วน: ไฟหลัก = แถบรุ้งหลักสีสด · ไฟเสริม = แถบรองจางกว่า (เอียงหนีไฟหลักก็ยังเห็นรุ้ง)
+       แสงรอบห้อง = ไม่มีสี · แถบกว้างราว 1.6 เท่าความกว้างการ์ด → ใบเดียวเห็น 2–3 สี โค้งนิดๆ
+       วงกลมรัศมีเท่าความกว้างการ์ด = ellipse 100% × 64.7% (การ์ด 55×85) · เอียงแล้วแถบเลื่อนตามจุดแสง สีไล่ตามลำดับ */
+    const RB_RING = (at) =>
+        `radial-gradient(ellipse 100% 64.7% at ${at},` +
+        'rgba(255,64,64,0) 0%,rgba(255,64,64,0) 62%,#ff4040 84%,#ff9a2a 102%,#ffd83a 120%,#46f05a 142%,#1fc4ff 164%,#4d62ff 184%,#7a4dff 202%,rgba(122,77,255,0) 226%)';
+    /* แถบรุ้งเลื่อนตามจุดแสงแต่ช้ากว่า (×0.35) และไม่ออกนอกการ์ดเกินไป → เอียงสุดยังเห็นรุ้งจากไฟหลักที่ขอบ + ไฟเสริม ไม่หายเกลี้ยง
+       จุดศูนย์กลางวงอยู่เลยจุดแสงออกไปนอกการ์ด (ไฟหลัก: ซ้ายบน · ไฟเสริม: ขวาบน) → แถบโค้งอ้อมผ่านการ์ด */
+    const RB_AT = (v, lo = -60, hi = 70) => `clamp(${lo}%, calc(var(${v},50) * .35% + 30%), ${hi}%)`;
+    const RB_KEY = RB_RING(`calc(${RB_AT('--lx')} - 70%) calc(${RB_AT('--ly')} - 30%)`),
+        RB_FILL = RB_RING(`calc(${RB_AT('--fx', 30, 160)} + 70%) calc(${RB_AT('--fy')} - 30%)`);
+    /* ช่วงที่เห็นแถบ (ความยาวแถบ): ก้อนนุ่มเยื้องจากจุดแสงเข้าหาการ์ด ขอบจางยาว */
+    const RB_LOBE = (x, y) => `radial-gradient(ellipse 95% 70% at ${x} ${y},#000 0%,#000 30%,rgba(0,0,0,.45) 65%,transparent 100%)`;
+    const RB_KEY_LOBE = RB_LOBE(`calc(${RB_AT('--lx')} + 18%)`, `calc(${RB_AT('--ly')} + 12%)`),
+        RB_FILL_LOBE = RB_LOBE(`calc(${RB_AT('--fx', 30, 160)} - 18%)`, `calc(${RB_AT('--fy')} + 12%)`);
+
     /* ด้าน (ตามฟิล์มจริง): มองตรงและเอียงผ่านมุมแสงไปแล้ว สีเข้มคมชัดเต็มที่ ไม่มีลาย
        เฉพาะช่วงมุมที่รับแสงพอดี ฝ้าเงินขาวนวลจะกวาดเข้ามาคลุมเกือบทั้งใบ (ส่วนดำกลายเป็นเทาอ่อนอมฟ้า)
        แล้วหายไปเร็ว สีกลับมาชัดเหมือนเดิม → ฝ้าก้อนใหญ่ที่จุดแสง ความแรงตาม --lg (มีเฉพาะตอนจุดแสงอยู่บนการ์ด) */
@@ -669,7 +674,9 @@
             q = Math.max(0, 1 - Math.hypot(ox2, oy2) / 0.35),
             fx = lightX(FILL_X - ang + ox),
             fy = lightY(FILL_Y + rx + oy),
-            m = Math.min(1, Math.hypot(tx - LIGHT_X, ty - LIGHT_Y) / 10),
+            d = Math.hypot(tx - LIGHT_X, ty - LIGHT_Y),
+            m = Math.min(1, d / 10),
+            ms = Math.min(1, d / 20),
             r2 = (v) => (Math.round(v * 2) / 2).toFixed(1), // ปัด 0.5% กันไจโรสั่นทำให้วาดใหม่ตลอด
             key = `${r2(lx)},${r2(ly)},${r2(px)},${r2(py)},${r2(fx)},${r2(fy)}`;
         if (el._lk !== key) {
@@ -679,6 +686,7 @@
             st.setProperty('--ly', r2(ly));
             st.setProperty('--lg', (q * q * (3 - 2 * q)).toFixed(2));
             st.setProperty('--lt', (m * m * (3 - 2 * m)).toFixed(2));
+            st.setProperty('--ls', (ms * ms * (3 - 2 * ms)).toFixed(2));
             st.setProperty('--fx', r2(fx));
             st.setProperty('--fy', r2(fy));
             st.setProperty('--px', r2(px));
@@ -768,7 +776,7 @@
         face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
-        const extra = c.hearts ? 4 : c.dust ? 2 : c.stars ? 1 : 0;
+        const extra = c.hearts ? 4 : c.dust || c.rainbow ? 2 : c.stars ? 1 : 0;
         if (extra && !rings.length) {
             rings = RINGS.map(() => {
                 const r = document.createElement('span');
@@ -832,23 +840,26 @@
             return;
         }
         if (c.rainbow) {
-            // แถบรุ้ง: screen = สดบนส่วนมืด · ชั้นปกติจางๆ = เห็นสีบนส่วนสว่าง · มาสก์ = ริ้วหยาบ ∩ ช่วงที่แสงตก
-            for (const [el, blend, op, f] of [
-                [t, 'hard-light', 'calc(.5 + var(--g,0)*.25)', 'saturate(1.7) brightness(calc(1 + var(--g,0)*.2))'],
-                [p, 'screen', 'calc(.18 + var(--g,0)*.15)', 'saturate(1.4)'],
+            // แถบรุ้งไฟหลัก (t, p) + แถบรองจากไฟเสริม (rings) · hard-light = สีสดทั้งบนส่วนมืดและขาว · screen จางๆ เสริมบนส่วนมืด
+            // วางตรง: รุ้งจางๆ ให้ภาพชัด · ค่อยๆ เข้มขึ้น เอียง ~20° เต็ม (--ls)
+            // ใช้ --ls (ครบที่ ~20°) แทน --lt: รุ้งคลุมทั้งใบ ถ้าขึ้นเร็วจะดูเหมือนเปิดปิดสีตอนเริ่มเอียง/ผ่านกลาง
+            const hl = 'calc(.08 + var(--ls,0) * .67)',
+                sc = 'calc(.02 + var(--ls,0) * .31)';
+            for (const [el, bg, lobe, blend, op, f] of [
+                [t, RB_KEY, RB_KEY_LOBE, 'hard-light', hl, 'saturate(1.7) brightness(1.1)'],
+                [p, RB_KEY, RB_KEY_LOBE, 'screen', sc, 'saturate(1.4)'],
+                [rings[0], RB_FILL, RB_FILL_LOBE, 'hard-light', `calc(${hl} * ${FILL})`, 'saturate(1.7) brightness(1.1)'],
+                [rings[1], RB_FILL, RB_FILL_LOBE, 'screen', `calc(${sc} * ${FILL})`, 'saturate(1.4)'],
             ]) {
                 el.style.display = '';
-                el.style.background = RB_ARC;
+                el.style.background = bg;
                 el.style.backgroundBlendMode = '';
                 el.style.backgroundSize = '100% 100%';
                 el.style.backgroundPosition = '0 0';
                 el.style.mixBlendMode = blend;
                 el.style.opacity = op;
                 el.style.filter = f;
-                // ก้อนแสง ∪ จางทั่วใบ (ผิวฟิล์มเรียบ ไม่มีลาย)
-                setMask(el, RB_LIGHT, '100% 100%', 'no-repeat');
-                el.style.maskComposite = 'add';
-                el.style.webkitMaskComposite = 'source-over';
+                setMask(el, lobe, '100% 100%', 'no-repeat');
             }
             sh.style.opacity = `calc(${0.3 * c.shine} + var(--g,0)*${0.8 * c.shine})`;
             base.style.filter = '';
@@ -1538,6 +1549,7 @@
         f.style.setProperty('--ly', 28);
         f.style.setProperty('--lg', 1);
         f.style.setProperty('--lt', 1);
+        f.style.setProperty('--ls', 1);
         f.style.setProperty('--fx', 92);
         f.style.setProperty('--fy', 32);
         f.style.setProperty('--g', 0.85);
