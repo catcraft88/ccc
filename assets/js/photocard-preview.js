@@ -298,6 +298,11 @@
         `radial-gradient(ellipse 130% 130% at calc(50% + (var(--px,50) - ${at}) * 7%) calc(50% + (var(--px,50) - ${at}) * ${at < 50 ? '-2.5' : '2.5'}% + (var(--py,50) - 50) * -3%),` +
         `rgba(210,218,232,${a}) 0%,rgba(210,218,232,${(a * 0.93).toFixed(2)}) 50%,rgba(210,218,232,${(a * 0.43).toFixed(2)}) 78%,rgba(210,218,232,0) 100%)`;
     const HAZE = (a) => `${HAZE_LOBE(25, a)},${HAZE_LOBE(75, a)}`;
+    /* มันวาว: แสงสะท้อนขาวสว่าง (screen = ไม่ทำให้ส่วนสว่างหมองลง) แกนกลางจ้ากว่าขอบ ให้รู้สึกเงา */
+    const GLOSS_LOBE = (at, a) =>
+        `radial-gradient(ellipse 85% 85% at calc(50% + (var(--px,50) - ${at}) * 7%) calc(50% + (var(--px,50) - ${at}) * ${at < 50 ? '-2.5' : '2.5'}% + (var(--py,50) - 50) * -3%),` +
+        `rgba(255,255,255,${a}) 0%,rgba(255,255,255,${(a * 0.85).toFixed(2)}) 16%,rgba(255,255,255,${(a * 0.4).toFixed(2)}) 42%,rgba(255,255,255,${(a * 0.12).toFixed(2)}) 66%,rgba(255,255,255,0) 92%)`;
+    const GLOSS = (a) => `${GLOSS_LOBE(25, a)},${GLOSS_LOBE(75, a)}`;
     /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
     const HEART_HUE =
         'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
@@ -310,8 +315,8 @@
     const COATS = {
         /* การ์ดทุกใบเคลือบร้อนผิวมันวาวอยู่แล้ว ฟิล์มอื่นเคลือบเย็นทับอีกชั้น → มันวาว = ผิวเริ่มต้น */
         /* มันวาว: แสงเงาสะท้อนกวาดผ่านการ์ดชัดๆ เฉพาะช่วงมุมรับแสง (ลักษณะเดียวกับด้าน แต่แรงกว่า) */
-        none: { label: 'มันวาว', shine: 0, haze: 0.84 },
-        glossy: { short: 'มันวาว', label: 'มันวาว', shine: 0, haze: 0.84 },
+        none: { label: 'มันวาว', shine: 0, haze: 1, gloss: true },
+        glossy: { short: 'มันวาว', label: 'มันวาว', shine: 0, haze: 1, gloss: true },
         matte: { name: 'ด้าน', label: 'ฟิล์มด้าน', group: 'film', shine: 0, haze: 0.1 },
         rainbow: {
             name: 'รุ้ง',
@@ -404,17 +409,17 @@
         }
         if (c.haze) {
             t.style.display = '';
-            t.style.background = HAZE(c.haze);
+            t.style.background = c.gloss ? GLOSS(c.haze) : HAZE(c.haze);
             t.style.backgroundBlendMode = '';
             t.style.backgroundSize = '100% 100%';
             t.style.backgroundPosition = '0 0';
-            t.style.mixBlendMode = 'normal';
+            t.style.mixBlendMode = c.gloss ? 'screen' : 'normal';
             t.style.opacity = '1';
             t.style.filter = '';
             setMask(t, 'none', 'auto', 'repeat');
             p.style.display = 'none';
             sh.style.opacity = '0';
-            base.style.filter = '';
+            base.style.filter = c.gloss ? 'saturate(1.06) contrast(1.03)' : '';
             return;
         }
         if (c.rainbow) {
