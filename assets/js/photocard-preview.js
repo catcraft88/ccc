@@ -300,7 +300,9 @@
 
     /* ===== กลิตเตอร์ (ตามการ์ดจริง) — 2 ชั้น วาดบน canvas ทับรูป (screen) =====
        ชั้น 1 เนื้อกากเพชร: จุด 1px (1 px ของ CSS ตรงตารางพิกเซลจริง) 30% ของพิกเซล สว่างกว่าพื้น +10..+35 เห็นตลอด
-              กระพริบเบาๆ ตามมุม · พื้นมืดเป็นทรายระยิบชัด ผิว/สีขาวแค่ชิมเมอร์จางๆ
+              กระพริบเบาๆ ตามมุม · บนพื้นสว่างเป็นจุดเทาจางๆ แทน (ชั้น multiply แยก วาดครั้งเดียว)
+       ความแรงตามความสว่างของรูป: ประกายชัดถึงโทนกลาง ค่อยๆ ลดบนพื้นสว่าง (ตามที่วัดจากคลิปจริง)
+       ขาวในภาพลดลง ~8% ตอนเลือกกลิตเตอร์ ให้ประกายสว่างกว่าพื้นขาวได้
        ชั้น 2 จุดวิ้ง: 1 เกล็ดต่อ ~17 px² ทิศเกล็ดสุ่มรอบทิศ ความสว่าง = dot¹⁶ × ค่าประจำเกล็ด random³
               (ส่วนใหญ่จาง จ้าจริงไม่กี่จุด) · แกน 1px คม · 3% ที่จ้าที่สุดมี glow 2px (40%) · 1% มีดาวสี่แฉกสั้น
        ทุกเม็ดเป็นสีเงินขาว สีที่เห็นมาจากภาพที่พิมพ์อยู่ข้างใต้
@@ -464,7 +466,7 @@
         for (let i = 0; i < d.n; i++) {
             const p = d.idx[i],
                 c = cell(p % g.W, (p / g.W) | 0);
-            d.base[i] = d.raw[i] * (0.2 + 0.8 * Math.pow(1 - at(c), 1.2));
+            d.base[i] = d.raw[i] * (0.35 + 0.65 * Math.pow(1 - at(c), 0.8));
             d.kr[i] = tint(c, 0) / 255;
             d.kg[i] = tint(c, 1) / 255;
             d.kb[i] = tint(c, 2) / 255;
@@ -472,11 +474,30 @@
         const f = g.f;
         for (let i = 0; i < f.n; i++) {
             const c = cell(f.x[i], f.y[i]);
-            f.str[i] = 0.15 + 0.85 * Math.pow(1 - at(c), 1.5);
+            f.str[i] = 1 - 0.3 * Math.pow(at(c), 1.5); // มืด 1 → กลาง ~0.9 → ขาว 0.7
             f.cr[i] = tint(c, 0);
             f.cg[i] = tint(c, 1);
             f.cb[i] = tint(c, 2);
         }
+        // เนื้อทรายบนพื้นสว่าง: จุดเทาจางๆ (multiply) เพราะประกายสว่างกว่าขาวจัดบนจอไม่ได้ · วาดครั้งเดียวต่อรูป
+        const sh = g.shade;
+        sh.width = g.W;
+        sh.height = g.H;
+        const sx = sh.getContext('2d'),
+            si = sx.createImageData(g.W, g.H),
+            su = new Uint32Array(si.data.buffer),
+            q = g.q;
+        for (let i = 0; i < d.n; i += 3) {
+            // ~1 ใน 3 ของจุดทราย (ของจริงบนพื้นขาวเห็นจุดเทาแค่ประปราย)
+            const p = d.idx[i],
+                L = at(cell(p % g.W, (p / g.W) | 0)),
+                w = Math.min(1, Math.max(0, (L - 0.5) / 0.4));
+            if (w <= 0) continue;
+            const v = 255 - Math.round((4 + (d.raw[i] - 11) * 0.3) * w * w * (3 - 2 * w)),
+                u = 0xff000000 | (v << 16) | (v << 8) | v;
+            for (let y = 0; y < q; y++) su.fill(u, p + y * g.W, p + y * g.W + q);
+        }
+        sx.putImageData(si, 0, 0);
         g.key = '';
         g.lumV = (g.lumV || 0) + 1;
     }
@@ -487,10 +508,15 @@
             cv.className = 'pv-glit';
             cv.setAttribute('aria-hidden', 'true');
             cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;image-rendering:auto';
-            Q('.pv-shine', face).after(cv);
-            g = face._gl = { cv, ctx: cv.getContext('2d'), thumb: !!face.closest('.pv-thumb'), W: 0, H: 0 };
+            const shade = document.createElement('canvas');
+            shade.className = 'pv-glit';
+            shade.setAttribute('aria-hidden', 'true');
+            shade.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;image-rendering:auto';
+            Q('.pv-shine', face).after(shade);
+            shade.after(cv);
+            g = face._gl = { cv, shade, ctx: cv.getContext('2d'), thumb: !!face.closest('.pv-thumb'), W: 0, H: 0 };
         }
-        g.cv.style.display = '';
+        g.cv.style.display = g.shade.style.display = '';
         const dpr = Math.min(3, window.devicePixelRatio || 1),
             W = Math.round(face.clientWidth * dpr),
             H = Math.round(face.clientHeight * dpr);
@@ -505,7 +531,7 @@
     }
     function glitOff(face) {
         if (!face._gl) return;
-        face._gl.cv.style.display = 'none';
+        face._gl.cv.style.display = face._gl.shade.style.display = 'none';
         glitFaces.delete(face);
     }
     /* วาด 1 เฟรม: ang/rx = มุมเอียงการ์ด (องศา) · ox/oy = ส่วนเพิ่มจากเมาส์/ไจโร/ลอยช้าๆ */
@@ -777,7 +803,8 @@
             p.style.opacity = '.08';
             p.style.filter = '';
             sh.style.opacity = '0';
-            base.style.filter = '';
+            // เว้นที่ให้ประกาย: ขาวในภาพลดลงราว 8% (ฟิล์มจริงทำให้ขาวเป็นขาวอมเงิน) ส่วนมืดแทบไม่เปลี่ยน
+            base.style.filter = 'brightness(.92)';
             glitOn(face);
             return;
         }
