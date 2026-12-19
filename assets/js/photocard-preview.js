@@ -19,6 +19,43 @@
     const SAMPLE_FOIL = "url('assets/images/photocard-sample-foil.png')";
     const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* ===== ไฟกลาง: ไฟชุดเดียวใช้ร่วมกันทุกฟิล์ม (ตั้งค่าที่นี่ที่เดียว) =====
+       3 ส่วนแบบไฟถ่ายสินค้า: ไฟหลัก (ซ้ายหน้า ดวงใหญ่นุ่ม 100%) + ไฟเสริม (ขวาหน้า FILL) + แสงรอบห้อง (AMB ทุกมุม)
+       → ทิศแสงชัดว่ามาจากซ้ายหน้า แต่หันออกจากไฟหลักก็ยังเห็นฟิล์ม ไม่มืดสนิท
+       ทุกฟิล์มอ่านค่าชุดเดียวกันจากหน้าการ์ด:
+         --lx/--ly = จุดสะท้อนไฟหลักบนการ์ด (%, ออกนอกการ์ดได้) · --fx/--fy = จุดสะท้อนไฟเสริม
+         --lg = ไฟหลักตกบนการ์ดแค่ไหน (0–1) · --lt = เอียงออกจากท่าวางตรงแล้วแค่ไหน (0–1, ครบที่ ~10°)
+         --px/--py = มุมเอียงรวม (50 = วางตรง) สำหรับสีที่เลื่อนตามมุม
+       ทิศแสง = มุมเอียงการ์ด (ลากนิ้ว/เมาส์) + เอียงมือถือ (ไจโร) · กลิตเตอร์ลอยช้าๆ เองตอนไม่แตะด้วย
+       (ฟิล์มอื่นนิ่งตอนไม่แตะ: อัปเดต CSS ทุกเฟรมกินเครื่อง)
+       ตอนวางตรง จุดแสงอยู่นอกขอบซ้ายบน (เห็นแสงจางๆ ที่มุม) · หันการ์ดเข้าหาไฟ (เอียงซ้าย/เงยขึ้น) จุดแสงเลื่อนเข้ากลาง */
+    const LIGHT_X = -9, // องศา (ครึ่งมุม): ไฟหลักอยู่ซ้ายหน้า ~18° จากแนวสายตา
+        LIGHT_Y = -5, // องศา (ครึ่งมุม): สูงกว่าสายตา ~10°
+        FILL_X = 10, // ไฟเสริมอยู่ขวาหน้า ~20°
+        FILL_Y = -5,
+        FILL = 0.4, // ความแรงไฟเสริม
+        AMB = 0.12, // แสงรอบห้อง (ฟิล์มไม่หายทุกมุม)
+        LIGHT_K = 300, // จุดแสงเลื่อน ~5% ของความกว้างการ์ดต่อการเอียง 1°
+        CARD_AR = 55 / 85,
+        DEG = Math.PI / 180;
+    const lightX = (tx) => 50 + LIGHT_K * Math.tan(Math.max(-70, Math.min(70, tx)) * DEG),
+        lightY = (ty) => 50 + LIGHT_K * CARD_AR * Math.tan(Math.max(-70, Math.min(70, ty)) * DEG);
+    const LX0 = lightX(LIGHT_X).toFixed(1); // ตำแหน่งจุดแสงตอนวางตรง
+    const LIGHT_AT = 'calc(var(--lx,50) * 1%) calc(var(--ly,50) * 1%)';
+    const FILL_AT = 'calc(var(--fx,50) * 1%) calc(var(--fy,50) * 1%)';
+    /* มาสก์ "ส่วนที่โดนแสง" ของลาย: ลาย ∩ (ไฟหลัก + ไฟเสริม + แสงรอบห้อง) · kw/kh = ขนาดวงไฟหลัก (%) */
+    function setLitMask(el, pattern, kw, kh) {
+        const key = `radial-gradient(ellipse ${kw}% ${kh}% at ${LIGHT_AT},#000 0%,#000 45%,transparent 92%)`,
+            fill = `radial-gradient(ellipse ${kw * 1.2}% ${kh * 1.2}% at ${FILL_AT},rgba(0,0,0,${FILL}) 0%,rgba(0,0,0,${FILL}) 35%,transparent 92%)`,
+            amb = `linear-gradient(rgba(0,0,0,${AMB}),rgba(0,0,0,${AMB}))`,
+            st = el.style;
+        st.maskImage = st.webkitMaskImage = `${pattern},${key},${fill},${amb}`;
+        st.maskSize = st.webkitMaskSize = '100% 100%';
+        st.maskRepeat = st.webkitMaskRepeat = 'no-repeat';
+        st.maskComposite = 'intersect,add,add,add';
+        st.webkitMaskComposite = 'source-in,source-over,source-over,source-over';
+    }
+
     /* ===== ลายฟิล์ม ===== */
     const R = Math.random;
     const svgUrl = (s) => `url('data:image/svg+xml,${encodeURIComponent(s).replace(/'/g, '%27')}')`;
@@ -219,17 +256,16 @@
        × ช่วงแสงเป็นวงกว้างครึ่งใบที่เลื่อนตามมุม (นอกวงเหลือเงาเทาเงิน) · ใกล้กลางวงแสงดาววาบเป็นสีขาวเงิน */
     const STAR_HUE =
         'repeating-linear-gradient(172deg,#ff2d3d 0%,#ff8a1f 5.5%,#ffe23a 11%,#3ff06a 16.5%,#14e0ff 22%,#2f55ff 27.5%,#7a3dff 33%,#ff2d3d 38.5%)';
-    const STAR_SPOT = 'calc(50% + (var(--px,50) - 50) * -1.15%) calc(50% + (var(--py,50) - 50) * 1.15%)';
-    const STAR_LIGHT = `radial-gradient(ellipse 95% 68% at ${STAR_SPOT},#fff 0%,#fff 48%,#000 92%)`;
+    const STAR_SPOT = LIGHT_AT;
     const STAR_FLASH = `radial-gradient(ellipse 30% 20% at ${STAR_SPOT},rgba(255,255,255,.95),rgba(255,255,255,0) 100%)`;
     /* ละอองดาว: ละอองสว่างเป็นแถบรุ้งโค้ง (วงกลมใหญ่ที่จุดศูนย์กลางอยู่นอกการ์ด) แถบกวาดผ่านตามมุมเอียง
        ดาวสว่างอีกจังหวะ (วงแสงเลื่อนสวนทางกับแถบละออง) สีไล่ช้าๆ ทั้งใบเหมือนฟิล์มดาว */
     /* --dk = แถบเลื่อนเข้า/ออกจากจุดศูนย์กลาง (โค้งคงทิศเดิม) ตามมุมเอียง */
     const DUST_ARC =
         'radial-gradient(circle at -38% calc(98% + (var(--py,50) - 50) * .8%),' +
-        'transparent 0%,transparent calc(30% + var(--dk)),#ff3b3b calc(36% + var(--dk)),#ff9a2e calc(41% + var(--dk)),#ffe03a calc(46% + var(--dk)),#4cf27a calc(52% + var(--dk)),#2fd6ff calc(58% + var(--dk)),#3d5bff calc(64% + var(--dk)),#8a45ff calc(70% + var(--dk)),rgba(100,70,255,.55) calc(82% + var(--dk)),transparent calc(96% + var(--dk))' + ',transparent 100%)';
-    const DUST_STAR_LIGHT =
-        'radial-gradient(ellipse 90% 65% at calc(50% + (var(--px,50) - 50) * 1.4%) calc(50% + (var(--py,50) - 50) * -1.4%),#fff 0%,#fff 40%,#000 85%)';
+        `rgba(215,215,235,${AMB}) 0%,rgba(215,215,235,${AMB}) calc(30% + var(--dk))` + ',#ff3b3b calc(36% + var(--dk)),#ff9a2e calc(41% + var(--dk)),#ffe03a calc(46% + var(--dk)),#4cf27a calc(52% + var(--dk)),#2fd6ff calc(58% + var(--dk)),#3d5bff calc(64% + var(--dk)),#8a45ff calc(70% + var(--dk)),rgba(100,70,255,.55) calc(82% + var(--dk)),' + `rgba(215,215,235,${AMB}) calc(96% + var(--dk))` + `,rgba(215,215,235,${AMB}) 100%)`;
+    /* แถบเลื่อนออกจากจุดศูนย์กลาง (ไปทางขวาบน) เมื่อจุดแสงเลื่อนไปทางขวา */
+    const DUST_DK = `calc((var(--lx,50) - ${LX0}) * .2%)`;
     /* รุ้ง (ตามฟิล์มจริง คลิปการ์ดใบเดียว): ฟิล์มใส ผิวเรียบ (ริ้วในคลิปมาจากกระดาษตัวอย่าง ไม่ใช่ฟิล์ม)
        แสงไฟสะท้อนเป็นสีรุ้งก้อนใหญ่ทาบทั้งส่วนของการ์ด ในใบเดียวเห็นสีไล่กัน 2–3 สี (เช่น ม่วง→ฟ้า→เขียว)
        เอียงแล้วสีกวาดผ่านไปทั้งสเปกตรัม บางมุมไม่มีสีเลย · สีสดบนส่วนมืด บนส่วนขาวเป็นสีอ่อนๆ
@@ -241,26 +277,26 @@
         '#7a4dff 0%,#4d62ff 28%,#1fc4ff 52%,#2ee8a0 72%,#46f05a 88%,#c8f03a 105%,#ffd83a 122%,#ff9a2a 142%,#ff4040 162%,rgba(255,64,64,.3) 178%,rgba(122,77,255,.35) 190%,#7a4dff 205%)';
     /* ช่วงที่สีติด: แสงก้อนราวครึ่งใบ เลื่อนตามมุมแต่ไม่หลุดออกนอกการ์ด (clamp) → เอียงแล้วยังเห็นรุ้งเสมอ + จางทั่วใบ */
     const RB_LIGHT = [
-        'radial-gradient(ellipse 64% 46% at clamp(10%, calc(66% + (var(--px,50) - 50) * 1.6%), 90%) clamp(10%, calc(32% + (var(--py,50) - 50) * -1.6%), 90%),#000 0%,#000 22%,rgba(0,0,0,.4) 62%,transparent 100%)',
+        'radial-gradient(ellipse 64% 46% at clamp(10%, calc(var(--lx,50) * 1%), 90%) clamp(10%, calc(var(--ly,50) * 1%), 90%),#000 0%,#000 22%,rgba(0,0,0,.4) 62%,transparent 100%)',
         'linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))',
     ].join(',');
     /* ด้าน (ตามฟิล์มจริง): มองตรงและเอียงผ่านมุมแสงไปแล้ว สีเข้มคมชัดเต็มที่ ไม่มีลาย
        เฉพาะช่วงมุมที่รับแสงพอดี ฝ้าเงินขาวนวลจะกวาดเข้ามาคลุมเกือบทั้งใบ (ส่วนดำกลายเป็นเทาอ่อนอมฟ้า)
-       แล้วหายไปเร็ว สีกลับมาชัดเหมือนเดิม → แสงฝ้า 2 ก้อน (เอียงซ้าย/ขวา) ที่เคลื่อนผ่านการ์ดตามมุม
-       ตรงกลาง (--px 50) อยู่นอกการ์ดทั้งคู่ ผ่านกลางการ์ดที่ --px 25 / 75 แล้วออกไปอีกข้าง */
-    const HAZE_LOBE = (at, a) =>
-        `radial-gradient(ellipse 130% 130% at calc(50% + (var(--px,50) - ${at}) * 7%) calc(50% + (var(--px,50) - ${at}) * ${at < 50 ? '-2.5' : '2.5'}% + (var(--py,50) - 50) * -3%),` +
+       แล้วหายไปเร็ว สีกลับมาชัดเหมือนเดิม → ฝ้าก้อนใหญ่ที่จุดแสง ความแรงตาม --lg (มีเฉพาะตอนจุดแสงอยู่บนการ์ด) */
+    const HAZE = (a) =>
+        `radial-gradient(ellipse 130% 130% at ${LIGHT_AT},` +
         `rgba(210,218,232,${a}) 0%,rgba(210,218,232,${(a * 0.93).toFixed(2)}) 50%,rgba(210,218,232,${(a * 0.43).toFixed(2)}) 78%,rgba(210,218,232,0) 100%)`;
-    const HAZE = (a) => `${HAZE_LOBE(25, a)},${HAZE_LOBE(75, a)}`;
     /* มันวาว: แสงสะท้อนขาวสว่าง (screen = ไม่ทำให้ส่วนสว่างหมองลง) แกนกลางจ้ากว่าขอบ ให้รู้สึกเงา */
-    const GLOSS_LOBE = (at, a) =>
-        `radial-gradient(ellipse 85% 85% at calc(50% + (var(--px,50) - ${at}) * 7%) calc(50% + (var(--px,50) - ${at}) * ${at < 50 ? '-2.5' : '2.5'}% + (var(--py,50) - 50) * -3%),` +
-        `rgba(255,255,255,${a}) 0%,rgba(255,255,255,${(a * 0.85).toFixed(2)}) 16%,rgba(255,255,255,${(a * 0.4).toFixed(2)}) 42%,rgba(255,255,255,${(a * 0.12).toFixed(2)}) 66%,rgba(255,255,255,0) 92%)`;
-    const GLOSS = (a) => `${GLOSS_LOBE(25, a)},${GLOSS_LOBE(75, a)}`;
+    const GLOSS_LOBE = (at, size, a) =>
+        `radial-gradient(ellipse ${size}% ${size}% at ${at},` +
+        `rgba(255,255,255,${a.toFixed(2)}) 0%,rgba(255,255,255,${(a * 0.8).toFixed(2)}) 18%,rgba(255,255,255,${(a * 0.45).toFixed(2)}) 45%,rgba(255,255,255,${(a * 0.15).toFixed(2)}) 70%,rgba(255,255,255,0) 100%)`;
+    /* ไฟหลักดวงใหญ่นุ่ม + ไฟเสริม + แสงรอบห้องจางๆ (เงาเฉียงอ่อนจากซ้ายบน) */
+    const GLOSS = (a) =>
+        `${GLOSS_LOBE(LIGHT_AT, 95, a)},${GLOSS_LOBE(FILL_AT, 105, a * FILL)},` +
+        `linear-gradient(135deg,rgba(255,255,255,${(a * AMB).toFixed(3)}) 0%,rgba(255,255,255,${(a * AMB * 0.4).toFixed(3)}) 100%)`;
     /* หัวใจ: แต่ละดวงไล่สีรุ้งในตัว ดวงข้างๆ สีต่างกัน · สว่างเป็นช่วงกว้างตามมุมเอียง ที่เหลือเป็นเงาจาง */
     const HEART_HUE =
         'repeating-linear-gradient(125deg,#ff4f6e 0%,#ff9d3a 2.2%,#ffe35a 4.4%,#5cf08f 6.6%,#3fd2ff 8.8%,#4f6bff 11%,#b45cff 13.2%,#ff4f6e 15.4%)';
-    const HEART_LIGHT = 'linear-gradient(150deg,#000 0%,#000 22%,#fff 38%,#fff 52%,#000 68%,#000 100%)';
     const GOLD = 'linear-gradient(115deg,#5c3d06,#f7d77a 22%,#8a5e0c 40%,#fff1b8 52%,#9a6b12 66%,#f5d06a 84%,#5c3d06)';
     const SILVER = 'linear-gradient(115deg,#4b5160,#eef1f6 22%,#7b8292 40%,#ffffff 52%,#7b8292 66%,#e6e9f0 84%,#4b5160)';
     const HOLO = 'linear-gradient(115deg,#5a4bd6,#5ce1ff 14%,#7dff9c 26%,#fff36b 38%,#ff9f5a 50%,#ff5fb8 62%,#8a5cff 76%,#5ce1ff 90%)';
@@ -312,9 +348,14 @@
         GLIT_TINT = 0.3;
     const GLIT_MIN = Math.pow(0.03, 1 / 16); // จุดวิ้งที่ความสว่าง < 0.03 ไม่วาด
     const glitFaces = new Set();
-    let glitRaf = 0,
-        glitLast = 0;
-    const glitIn = { x: 0, y: 0, px: 0, py: 0, gx: 0, gy: 0 };
+    let lightRaf = 0,
+        lightLast = 0,
+        lightVis = true,
+        lightOx = 0,
+        lightOy = 0,
+        lightDx = 0,
+        lightDy = 0;
+    const lightIn = { x: 0, y: 0, gx: 0, gy: 0 };
     const seeded = (a) => () => {
         a = (a + 0x6d2b79f5) | 0;
         let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -523,24 +564,20 @@
         if (W && H && (W !== g.W || H !== g.H)) glitBuild(g, W, H, dpr);
         if (g.W) glitLum(face, g);
         glitFaces.add(face);
-        if (g.thumb) glitDraw(face, -11, 4, 0, 0);
-        else {
-            glitListen();
-            glitKick();
-        }
+        if (g.thumb) glitDraw(face, 11, 4);
+        else lightKick();
     }
     function glitOff(face) {
         if (!face._gl) return;
         face._gl.cv.style.display = face._gl.shade.style.display = 'none';
         glitFaces.delete(face);
     }
-    /* วาด 1 เฟรม: ang/rx = มุมเอียงการ์ด (องศา) · ox/oy = ส่วนเพิ่มจากเมาส์/ไจโร/ลอยช้าๆ */
-    function glitDraw(face, ang, rx, ox, oy) {
+    /* วาด 1 เฟรม: tx/ty = ทิศไฟเทียบกับหน้าการ์ด (องศา จากไฟกลาง) */
+    function glitDraw(face, tx, ty) {
         const g = face._gl;
         if (!g || !g.W) return;
-        const D = Math.PI / 180,
-            hx = Math.sin((-ang + ox) * D),
-            hy = Math.sin((rx + oy) * D),
+        const hx = Math.sin(tx * DEG),
+            hy = Math.sin(ty * DEG),
             hz = Math.sqrt(Math.max(0, 1 - hx * hx - hy * hy)),
             key = hx.toFixed(4) + ',' + hy.toFixed(4);
         if (key === g.key) return;
@@ -617,70 +654,102 @@
             x.globalCompositeOperation = 'source-over';
         }
     }
-    function glitLoop(t) {
-        glitRaf = 0;
-        if (document.hidden || !scene.offsetParent) return;
-        if (t - glitLast < 40) {
-            glitRaf = requestAnimationFrame(glitLoop);
+    /* ใส่ค่าแสงลงหน้าการ์ด 1 ด้าน: ang/rx = มุมเอียงการ์ด · ox/oy = ส่วนเพิ่มจากไจโร (องศา)
+       ลอยช้าๆ (lightDx/Dy) ใช้กับกลิตเตอร์เท่านั้น */
+    function setLight(el, ang, rx, ox, oy) {
+        const tx = LIGHT_X - ang + ox,
+            ty = LIGHT_Y + rx + oy,
+            lx = lightX(tx),
+            ly = lightY(ty),
+            px = Math.max(0, Math.min(100, 50 + (tx - LIGHT_X) * 1.8)),
+            py = Math.max(0, Math.min(100, 50 + (ty - LIGHT_Y) * 2.4)),
+            // ระยะที่จุดแสงอยู่นอกการ์ด (หน่วย = ความกว้างการ์ด) → 0 ที่ห่างเกิน 0.35 ใบ
+            ox2 = Math.max(0, Math.abs(lx - 50) - 50) / 100,
+            oy2 = Math.max(0, Math.abs(ly - 50) - 50) / 100 / CARD_AR,
+            q = Math.max(0, 1 - Math.hypot(ox2, oy2) / 0.35),
+            fx = lightX(FILL_X - ang + ox),
+            fy = lightY(FILL_Y + rx + oy),
+            m = Math.min(1, Math.hypot(tx - LIGHT_X, ty - LIGHT_Y) / 10),
+            r2 = (v) => (Math.round(v * 2) / 2).toFixed(1), // ปัด 0.5% กันไจโรสั่นทำให้วาดใหม่ตลอด
+            key = `${r2(lx)},${r2(ly)},${r2(px)},${r2(py)},${r2(fx)},${r2(fy)}`;
+        if (el._lk !== key) {
+            el._lk = key;
+            const st = el.style;
+            st.setProperty('--lx', r2(lx));
+            st.setProperty('--ly', r2(ly));
+            st.setProperty('--lg', (q * q * (3 - 2 * q)).toFixed(2));
+            st.setProperty('--lt', (m * m * (3 - 2 * m)).toFixed(2));
+            st.setProperty('--fx', r2(fx));
+            st.setProperty('--fy', r2(fy));
+            st.setProperty('--px', r2(px));
+            st.setProperty('--py', r2(py));
+            ringVars(el, px, py);
+        }
+        if (glitFaces.has(el)) {
+            const g = el._gl;
+            if (el.clientWidth && (Math.min(3, window.devicePixelRatio || 1) !== g.dpr || Math.round(el.clientWidth * g.dpr) !== g.W)) glitOn(el);
+            glitDraw(el, tx + lightDx, ty + lightDy);
+        }
+    }
+    /* ลูปแสง ~25 fps เฉพาะตอนเห็นการ์ด: ลอยช้าๆ + ไจโร (ลาก/เมาส์อัปเดตทันทีใน render) */
+    function lightLoop(t) {
+        lightRaf = 0;
+        if (document.hidden || !lightVis || !scene.offsetParent) return;
+        if (t - lightLast < 40) {
+            lightRaf = requestAnimationFrame(lightLoop);
             return;
         }
-        glitLast = t;
-        const I = glitIn,
+        lightLast = t;
+        const I = lightIn,
             still = reduced();
-        I.x += (I.px + I.gx - I.x) * 0.15;
-        I.y += (I.py + I.gy - I.y) * 0.15;
-        const s = t / 1000,
-            ox = I.x + (still ? 0 : 3.2 * Math.sin(s * 0.55) + 1.4 * Math.sin(s * 1.3 + 2)),
-            oy = I.y + (still ? 0 : 2.6 * Math.sin(s * 0.41 + 1) + 1.1 * Math.sin(s * 1.1));
-        let any = false;
-        glitFaces.forEach((f) => {
-            if (!f.isConnected) return glitFaces.delete(f);
-            const g = f._gl;
-            if (g.thumb) return;
+        I.x += (I.gx - I.x) * 0.15;
+        I.y += (I.gy - I.y) * 0.15;
+        const s = t / 1000;
+        // เอียงมือถือไปทางขวา = การ์ดหันขวา (ไฟซ้ายไกลออกไป) · เอนหลัง = หันขึ้นหาไฟ
+        lightOx = -I.x;
+        lightOy = -I.y;
+        lightDx = still ? 0 : 3.2 * Math.sin(s * 0.55) + 1.4 * Math.sin(s * 1.3 + 2);
+        lightDy = still ? 0 : 2.6 * Math.sin(s * 0.41 + 1) + 1.1 * Math.sin(s * 1.1);
+        let any = false,
+            glit = false;
+        for (const f of [front, back]) {
             const ang = f._ang || 0;
             if (Math.abs(ang) >= 90) {
-                if (g.key) {
+                const g = f._gl;
+                if (g && g.key) {
                     g.ctx.clearRect(0, 0, g.W, g.H);
                     g.key = '';
                 }
-                return;
+                continue;
             }
             any = true;
-            if (f.clientWidth && (Math.min(3, window.devicePixelRatio || 1) !== g.dpr || Math.round(f.clientWidth * g.dpr) !== g.W)) glitOn(f);
-            glitDraw(f, ang, f._rx || 0, ox, oy);
-        });
-        if (any) glitRaf = requestAnimationFrame(glitLoop);
+            if (glitFaces.has(f)) glit = true;
+            setLight(f, ang, f._rx || 0, lightOx, lightOy);
+        }
+        const moving = (glit && !still) || Math.abs(I.gx - I.x) + Math.abs(I.gy - I.y) > 0.05;
+        if (any && moving) lightRaf = requestAnimationFrame(lightLoop);
     }
-    function glitKick() {
-        if (!glitRaf && glitFaces.size) glitRaf = requestAnimationFrame(glitLoop);
+    function lightKick() {
+        if (!lightRaf) lightRaf = requestAnimationFrame(lightLoop);
     }
-    let glitListening = false;
-    function glitListen() {
-        if (glitListening) return;
-        glitListening = true;
-        // คอม: ตำแหน่งเมาส์บนการ์ดเลื่อนทิศแสงเล็กน้อย
-        scene.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse' || e.buttons) return;
-            const r = card.getBoundingClientRect();
-            glitIn.px = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / r.width)) * 10;
-            glitIn.py = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / r.height)) * 8;
-            glitKick();
-        });
-        scene.addEventListener('pointerleave', () => {
-            glitIn.px = glitIn.py = 0;
-        });
-        // มือถือ: เอียงเครื่อง (ไจโร) เลื่อนทิศแสง · ค่ากลางค่อยๆ ตามมุมที่ถือ
+    // มือถือ: เอียงเครื่อง (ไจโร) เลื่อนทิศแสง · ค่ากลางค่อยๆ ตามมุมที่ถือ
+    {
         let g0 = null;
         window.addEventListener('deviceorientation', (e) => {
             if (e.gamma == null || e.beta == null) return;
             if (!g0) g0 = { b: e.beta, g: e.gamma };
             g0.b += (e.beta - g0.b) * 0.02;
             g0.g += (e.gamma - g0.g) * 0.02;
-            glitIn.gx = Math.max(-25, Math.min(25, e.gamma - g0.g));
-            glitIn.gy = Math.max(-25, Math.min(25, e.beta - g0.b));
-            glitKick();
+            lightIn.gx = Math.max(-25, Math.min(25, e.gamma - g0.g));
+            lightIn.gy = Math.max(-25, Math.min(25, e.beta - g0.b));
+            lightKick();
         });
-        document.addEventListener('visibilitychange', glitKick);
+        document.addEventListener('visibilitychange', lightKick);
+        if ('IntersectionObserver' in window)
+            new IntersectionObserver((es) => {
+                lightVis = es[es.length - 1].isIntersecting;
+                lightKick();
+            }).observe(scene);
     }
 
     function setMask(el, img, size, repeat) {
@@ -718,14 +787,13 @@
             // ดาวโฮโลแกรม: สีรุ้ง × วงแสง เห็นเฉพาะรูปดาว (screen = เด่นบนส่วนมืด จางบนส่วนสว่างเหมือนของจริง)
             const m = STARS();
             t.style.display = '';
-            t.style.background = `${STAR_LIGHT},${STAR_HUE}`;
-            t.style.backgroundBlendMode = 'multiply';
-            t.style.backgroundSize = '100% 100%,100% 500%';
-            t.style.backgroundPosition = '0 0,0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
+            t.style.background = STAR_HUE;
+            t.style.backgroundSize = '100% 500%';
+            t.style.backgroundPosition = '0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
             t.style.mixBlendMode = 'screen';
             t.style.opacity = '1';
             t.style.filter = 'saturate(1.45) brightness(calc(1.05 + var(--g,0)*.2))';
-            setMask(t, m, '100% 100%', 'no-repeat');
+            setLitMask(t, m, 95, 68);
             // กลางวงแสง: ดาววาบขาวเงิน
             const f = rings[0];
             f.style.background = STAR_FLASH;
@@ -754,7 +822,8 @@
             t.style.backgroundSize = '100% 100%';
             t.style.backgroundPosition = '0 0';
             t.style.mixBlendMode = c.gloss ? 'screen' : 'normal';
-            t.style.opacity = '1';
+            // วางตรง: แสงจางๆ ให้ภาพลูกค้าชัด · เอียง ~10° ขึ้นไปแสงเต็ม · ด้าน: ฝ้าเฉพาะตอนเอียงผ่านไฟหลัก
+            t.style.opacity = c.gloss ? 'calc(.3 + var(--lt,0) * .7)' : 'calc(var(--lg,0) * var(--lt,0))';
             t.style.filter = '';
             setMask(t, 'none', 'auto', 'repeat');
             p.style.display = 'none';
@@ -813,7 +882,7 @@
             // ละออง: แถบรุ้งโค้ง (screen = เด่นบนส่วนมืด)
             t.style.display = '';
             t.style.background = DUST_ARC;
-            t.style.setProperty('--dk', 'calc((var(--px,50) - 50) * -.6%)');
+            t.style.setProperty('--dk', DUST_DK);
             t.style.backgroundSize = '100% 100%';
             t.style.backgroundPosition = '0 0';
             t.style.mixBlendMode = 'screen';
@@ -823,7 +892,7 @@
             // ละอองบนส่วนสว่างของรูป: ทับสีแบบปกติจางๆ ให้เห็นเม็ดสีบนพื้นขาวเหมือนการ์ดจริง
             p.style.display = '';
             p.style.background = DUST_ARC;
-            p.style.setProperty('--dk', 'calc((var(--px,50) - 50) * -.6%)');
+            p.style.setProperty('--dk', DUST_DK);
             p.style.backgroundSize = '100% 100%';
             p.style.backgroundPosition = '0 0';
             p.style.mixBlendMode = 'normal';
@@ -832,23 +901,23 @@
             setMask(p, dm, '100% 100%', 'no-repeat');
             // ดาว 5 แฉก: สีไล่ช้าๆ × วงแสงของดาวเอง
             const [sg, st] = rings; // เงาอยู่ใต้ดาวสี
-            st.style.background = `${DUST_STAR_LIGHT},${STAR_HUE}`;
-            st.style.backgroundBlendMode = 'multiply';
-            st.style.backgroundSize = '100% 100%,100% 240%';
-            st.style.backgroundPosition = '0 0,0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
+            st.style.background = STAR_HUE;
+            st.style.backgroundBlendMode = '';
+            st.style.backgroundSize = '100% 240%';
+            st.style.backgroundPosition = '0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
             st.style.mixBlendMode = 'screen';
             st.style.opacity = '1';
             st.style.filter = 'saturate(1.4) brightness(calc(1.05 + var(--g,0)*.2))';
-            setMask(st, sm, '100% 100%', 'no-repeat');
+            setLitMask(st, sm, 90, 65);
             // ชั้นล่างของดาว: สีเดียวกันแบบปกติ (เห็นบนพื้นสว่าง · ดาวที่ไม่โดนแสงเป็นจุดเข้ม)
-            sg.style.background = `${DUST_STAR_LIGHT},${STAR_HUE}`;
-            sg.style.backgroundBlendMode = 'multiply';
-            sg.style.backgroundSize = '100% 100%,100% 240%';
-            sg.style.backgroundPosition = '0 0,0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
+            sg.style.background = STAR_HUE;
+            sg.style.backgroundBlendMode = '';
+            sg.style.backgroundSize = '100% 240%';
+            sg.style.backgroundPosition = '0 calc(var(--px,50)*.9% + var(--py,50)*.4%)';
             sg.style.mixBlendMode = 'normal';
             sg.style.opacity = '.4';
             sg.style.filter = 'saturate(1.4)';
-            setMask(sg, sm, '100% 100%', 'no-repeat');
+            setLitMask(sg, sm, 90, 65);
             sh.style.opacity = `calc(${0.25 * c.shine} + var(--g,0)*${0.75 * c.shine})`;
             base.style.filter = '';
             return;
@@ -869,10 +938,7 @@
             [r0, r1, r2, r3].forEach((m, k) => hue(rings[k], m, `var(--h${k},.5)`));
             // สี่เหลี่ยมจิ๋ว: สว่างเป็นช่วงกว้างที่เลื่อนตามมุม
             hue(t, boxes, '1');
-            t.style.background = `${HEART_LIGHT},${HEART_HUE}`;
-            t.style.backgroundBlendMode = 'multiply';
-            t.style.backgroundSize = '100% 300%,160% 160%';
-            t.style.backgroundPosition = '0 calc(100% - var(--px,50)*1%),calc(var(--px,50)*1%) calc(var(--py,50)*.6%)';
+            setLitMask(t, boxes, 80, 55);
             // วงที่ไม่โดนแสง: เงาใสจางๆ
             p.style.display = '';
             p.style.background = '#dcdbe6';
@@ -1116,17 +1182,15 @@
         const a = (((ry % 360) + 540) % 360) - 180,
             b = a > 0 ? a - 180 : a + 180;
         const set = (el, ang) => {
-            el.style.setProperty('--px', Math.max(0, Math.min(100, 50 - ang * 1.8)));
-            el.style.setProperty('--py', Math.max(0, Math.min(100, 50 + rx * 2.4)));
             const q = Math.min(1, (Math.abs(ang) + Math.abs(rx) * 0.8) / 50);
             el.style.setProperty('--g', (q * q * (3 - 2 * q)).toFixed(3));
-            ringVars(el, Math.max(0, Math.min(100, 50 - ang * 1.8)), Math.max(0, Math.min(100, 50 + rx * 2.4)));
             el._ang = ang;
             el._rx = rx;
+            if (Math.abs(ang) < 90) setLight(el, ang, rx, lightOx, lightOy);
         };
         set(front, a);
         set(back, b);
-        glitKick();
+        lightKick();
         const s = Math.abs(a) < 90 ? 'front' : 'back';
         if (s !== side) {
             side = s;
@@ -1157,8 +1221,8 @@
             D = 1700;
         const step = (t) => {
             const p = Math.min(1, (t - t0) / D);
-            ry = y0 + Math.sin(p * Math.PI * 2) * (1 - p * 0.5) * 30;
-            rx = Math.sin(p * Math.PI) * -9;
+            ry = y0 - Math.sin(p * Math.PI * 2) * (1 - p * 0.5) * 30; // หันเข้าหาไฟหลักก่อน
+            rx = Math.sin(p * Math.PI) * 9; // เงยขึ้นหาไฟ
             render();
             if (p < 1) sweeping = requestAnimationFrame(step);
             else snapTo(y0);
@@ -1470,6 +1534,12 @@
         if (!ready(k)) Q('.pv-shine', f).style.opacity = '0';
         f.style.setProperty('--px', 30);
         f.style.setProperty('--py', 40);
+        f.style.setProperty('--lx', 24);
+        f.style.setProperty('--ly', 28);
+        f.style.setProperty('--lg', 1);
+        f.style.setProperty('--lt', 1);
+        f.style.setProperty('--fx', 92);
+        f.style.setProperty('--fy', 32);
         f.style.setProperty('--g', 0.85);
         ringVars(f, 30, 40);
     });
