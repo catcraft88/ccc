@@ -77,8 +77,9 @@
         return `url(${c.toDataURL()})`;
     };
     /* ลายฟิล์มโฮโลแกรม (ดาว/หัวใจ): วาดบน canvas ขนาดเทียบการ์ดกว้าง 55 มม.
-       สุ่มแบบมีเมล็ด (ทุกครั้งได้ลายเดิม) วางไม่ให้ทับกัน → ใช้เป็น mask ของชั้นสี */
-    const holoMask = (draw, layers = 1) => {
+       สุ่มแบบมีเมล็ด (ทุกครั้งได้ลายเดิม) วางไม่ให้ทับกัน → ใช้เป็น mask ของชั้นสี
+       เป็น generator: ตัววาด yield เป็นช่วงๆ → แบ่งวาดทีละชิ้นเล็กได้ (ไม่ค้าง) · canvas อยู่ใน CPU (แปลงเป็นรูปไม่ต้องดึงจาก GPU) */
+    function* holoMask(draw, layers = 1) {
         const W = 600,
             H = Math.round((600 * 85) / 55),
             mm = W / 55;
@@ -86,7 +87,7 @@
             const c = document.createElement('canvas');
             c.width = W;
             c.height = H;
-            const x = c.getContext('2d');
+            const x = c.getContext('2d', { willReadFrequently: true });
             x.fillStyle = x.strokeStyle = '#000';
             return x;
         });
@@ -104,9 +105,9 @@
             }
             return null;
         };
-        draw(xs[0], mm, rnd, place, xs);
+        yield* draw(xs[0], mm, rnd, place, xs);
         return xs.map((x) => x.canvas);
-    };
+    }
     /* canvas → url สำหรับ mask: toBlob แปลงเบื้องหลัง หน้าเว็บไม่ต้องรอ (toDataURL ทำให้ค้าง) */
     const canvasToUrl = (c) =>
         new Promise((res) => {
@@ -123,40 +124,66 @@
         maskQ = [];
     let maskIdle = 0;
     const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 80));
-    function maskBuild(name) {
-        if (!maskJob[name]) {
-            const { cvs, ...extra } = MASK_BUILD[name]();
-            maskJob[name] = Promise.all(cvs.map(canvasToUrl)).then((urls) => {
-                MASK[name] = { urls, ...extra };
+    /* งานเบื้องหลัง (ลายรูปย่อ/กลิตเตอร์รูปย่อ) หยุดรอระหว่างการ์ดกำลังเอียงโชว์ (sweep) ไม่ให้แย่งเฟรม */
+    let busyUntil = 0;
+    const calm = (fn) =>
+        idle(function go(dl) {
+            const w = busyUntil - performance.now();
+            if (w > 0) setTimeout(() => idle(go), w + 50);
+            else fn(dl);
+        });
+    /* now = ทำให้เสร็จเดี๋ยวนี้ (การ์ดใหญ่) · ไม่งั้นแค่สร้างงานไว้ ให้ maskPump ทยอยทำ */
+    function maskBuild(name, now) {
+        let j = maskJob[name];
+        if (!j) {
+            j = maskJob[name] = { gen: MASK_BUILD[name](), done: false };
+            j.p = new Promise((res) => (j.res = res)).then((m) => {
+                MASK[name] = m;
                 (maskWait[name] || []).forEach((f) => f._coat && applyCoat(f, ...f._coat));
                 delete maskWait[name];
-                return MASK[name];
+                return m;
             });
         }
-        return maskJob[name];
+        if (now) maskStep(j, Infinity);
+        return j.p;
     }
-    function maskPump() {
+    /* วาดต่ออีก ms มิลลิวินาที · วาดเสร็จแล้วแปลงเป็นรูปเบื้องหลัง → true */
+    function maskStep(j, ms) {
+        if (j.done) return true;
+        const end = performance.now() + ms;
+        let r;
+        do r = j.gen.next();
+        while (!r.done && performance.now() < end);
+        if (!r.done) return false;
+        j.done = true;
+        const { cvs, ...extra } = r.value;
+        Promise.all(cvs.map(canvasToUrl)).then((urls) => j.res({ urls, ...extra }));
+        return true;
+    }
+    /* รูปย่อ: ทยอยวาดตอนเครื่องว่าง ครั้งละไม่เกิน ~8 มิลลิวินาที (ไม่ทันรู้สึกสะดุด) */
+    function maskPump(dl) {
         maskIdle = 0;
-        const name = maskQ.shift();
+        const name = maskQ[0];
         if (!name) return;
-        maskBuild(name).then(() => {
-            if (maskQ.length && !maskIdle) maskIdle = idle(maskPump);
-        });
+        if (!maskJob[name]) maskBuild(name);
+        const ms = dl && dl.timeRemaining ? Math.max(4, Math.min(8, dl.timeRemaining())) : 6;
+        if (maskStep(maskJob[name], ms)) maskQ.shift();
+        if (maskQ.length) maskIdle = calm(maskPump);
     }
     function needMask(face, name) {
         if (MASK[name]) return MASK[name];
         (maskWait[name] || (maskWait[name] = new Set())).add(face);
-        if (!face.closest('.pv-thumb')) maskBuild(name);
-        else if (!maskJob[name] && !maskQ.includes(name)) {
+        if (!face.closest('.pv-thumb')) maskBuild(name, true);
+        else if (!(maskJob[name] && maskJob[name].done) && !maskQ.includes(name)) {
             maskQ.push(name);
-            if (!maskIdle) maskIdle = idle(maskPump);
+            if (!maskIdle) maskIdle = calm(maskPump);
         }
         return null;
     }
     /* ดาว (ตามฟิล์มจริง): ประกาย 4 แฉกปลายยาว + แฉกเฉียงสั้น (ใหญ่ ไม่กี่ดวง) · ดาว 4 แฉกอ้วน (มากสุด)
        · ดาว 4 แฉกจิ๋ว · จุด */
-    MASK_BUILD.star = () => ({
-        cvs: holoMask((x, mm, rnd, place) => {
+    MASK_BUILD.star = function* () {
+        const cvs = yield* holoMask(function* (x, mm, rnd, place) {
             // tips = รัศมีปลายแฉกแต่ละแฉก (วนรอบ) · inner = รัศมีเอวระหว่างแฉก
             const spark = (cx, cy, tips, inner) => {
                 const n = tips.length;
@@ -175,15 +202,18 @@
                     q = place(r * 0.5);
                 if (q) spark(q[0], q[1], [r, r * 0.42, r, r * 0.42, r, r * 0.42, r, r * 0.42], r * 0.17);
             }
+            yield;
             for (let i = 0; i < 110; i++) {
                 const r = (0.8 + rnd() * 0.45) * mm,
                     q = place(r * 0.85);
                 if (q) spark(q[0], q[1], [r, r, r, r], r * 0.42);
+                if (i % 10 === 9) yield;
             }
             for (let i = 0; i < 70; i++) {
                 const r = (0.45 + rnd() * 0.25) * mm,
                     q = place(r * 0.9);
                 if (q) spark(q[0], q[1], [r, r, r, r], r * 0.42);
+                if (i % 10 === 9) yield;
             }
             for (let i = 0; i < 50; i++) {
                 const r = (0.25 + rnd() * 0.15) * mm,
@@ -193,9 +223,11 @@
                     x.arc(q[0], q[1], r, 0, Math.PI * 2);
                     x.fill();
                 }
+                if (i % 10 === 9) yield;
             }
-        }),
-    });
+        });
+        return { cvs };
+    };
     /* หัวใจ (ตามฟิล์มจริง): หัวใจ 3 ขนาด ตั้งตรง + สี่เหลี่ยมจิ๋วเส้นประ
        หัวใจ 1 ดวง = ร่องหัวใจซ้อนกันละเอียดจากจุดกลางถึงขอบ → ตอนเอียง วงที่สว่างย่อ/ขยายต่อเนื่อง 35% ↔ 95% ของดวง
        (ไม่เป็นชั้น) · ตอนไม่โดนไฟเห็นเป็นแผ่นหัวใจใสจางๆ ขอบนูนสีเงิน
@@ -218,6 +250,7 @@
     const HEART_HOFF = 0.42;
     /* ความเร็ว: ย่อ/ขยายครบรอบทุก ~37° ของการเอียง · สีเลื่อนครบวงทุก ~75° */
     const HEART_SPD = 1.5;
+    const HEART_TINT = 0.6; // ความเข้มสีบนพื้นสว่าง
     const HEART_DS = 0.2; // ความหนาเส้น (สัดส่วนของขนาดดวง) ≈ 0.8 มม. ที่หัวใจ 8 มม.
     const heartRGB = (f) => {
         f = ((f % 1) + 1) % 1;
@@ -244,10 +277,10 @@
     };
     /* ตำแหน่งลาย (สุ่มมีเมล็ด ได้ลายเดิมทุกครั้ง) · ชั้น 0 = สี่เหลี่ยม · 1 = แผ่นหัวใจทึบ + สี่เหลี่ยม (ทำเงาใส)
        list = หัวใจ [cx, cy, ครึ่งความกว้าง] เป็นสัดส่วนของความกว้างการ์ด */
-    MASK_BUILD.heart = () => {
+    MASK_BUILD.heart = function* () {
         const list = [];
-        const cvs = holoMask(
-            (x0, mm, rnd, place, xs) => {
+        const cvs = yield* holoMask(
+            function* (x0, mm, rnd, place, xs) {
                 const W = x0.canvas.width;
                 const box = (x, cx, cy, sz) => {
                     x.save();
@@ -276,6 +309,7 @@
                         xs[1].globalAlpha = 1;
                         xs[1].lineWidth = 0.22 * mm * Math.max(0.6, Math.min(1, w / (8 * mm)));
                         xs[1].stroke(p);
+                        if (i % 4 === 3) yield;
                     }
                 for (let i = 0; i < 75; i++) {
                     const sz = (1.25 + rnd() * 0.5) * mm,
@@ -286,6 +320,7 @@
                         box(xs[1], q[0], q[1], sz);
                         xs[1].globalAlpha = 1;
                     }
+                    if (i % 15 === 14) yield;
                 }
             },
             2,
@@ -387,10 +422,10 @@
                 x.fill(ring(a, b), 'evenodd');
             };
             band(-1, 1, 0.04, 0); // ฟุ้งจางๆ
-            band(-0.7, 0.7, 0.05, 0);
-            band(-0.5, 0.5, 0.75, 0); // เนื้อเส้น (ยังโปร่ง เห็นรูปทะลุ)
-            band(-0.46, -0.26, 0.5, -0.018); // ขอบใน
-            band(0.26, 0.46, 0.5, 0.018); // ขอบนอก
+            band(-0.7, 0.7, 0.07, 0);
+            band(-0.5, 0.5, 0.85, 0); // เนื้อเส้น (ยังโปร่ง เห็นรูปทะลุ)
+            band(-0.46, -0.26, 0.6, -0.018); // ขอบใน
+            band(0.26, 0.46, 0.6, 0.018); // ขอบนอก
             // จุดที่ไฟหลักตก: กลางเส้นวาวขาวเงิน (ขอบยังเป็นสี)
             const d = Math.hypot(((fx * 100 - kx) / 60) * 1, ((fy * CARD_AR * 100 - ky) / 45) * 1),
                 sp = Math.max(0, Math.min(1, 1 - d));
@@ -405,13 +440,16 @@
             sx.fill(ring(-0.58, -0.47), 'evenodd');
             sx.fill(ring(0.47, 0.58), 'evenodd');
         }
+        // สีเส้นแสงซ้ำลงชั้น multiply (จางๆ) → เห็นลายรุ้งบนพื้นขาว/รูปสีอ่อน (screen อย่างเดียวหายบนขาว)
+        sx.globalAlpha = HEART_TINT;
+        sx.drawImage(g.cv, 0, 0);
         x.globalAlpha = sx.globalAlpha = 1;
     }
     /* ละอองดาว (ตามฟิล์มจริง): ละอองละเอียดมาก (~0.3 มม. หลายพันเม็ด ความสว่างต่างกัน) + ดาว 5 แฉกเล็ก (~1.5 มม.)
        ชั้น 0 = ละออง · 1 = ดาว */
-    MASK_BUILD.dust = () => ({
-        cvs: holoMask(
-            (x0, mm, rnd, place, xs) => {
+    MASK_BUILD.dust = function* () {
+        const cvs = yield* holoMask(
+            function* (x0, mm, rnd, place, xs) {
                 const W = x0.canvas.width,
                     H = x0.canvas.height,
                     xd = xs[0];
@@ -421,6 +459,7 @@
                     xd.beginPath();
                     xd.arc(rnd() * W, rnd() * H, r, 0, Math.PI * 2);
                     xd.fill();
+                    if (i % 400 === 399) yield;
                 }
                 xd.globalAlpha = 1;
                 // ดาววาดลงชั้น 1 และเจาะละอองตรงที่เป็นดาวออก (บนฟิล์มจริงในดาวไม่มีละออง)
@@ -444,12 +483,14 @@
                         x.closePath();
                         x.fill();
                     }
+                    if (i % 10 === 9) yield;
                 }
                 xd.globalCompositeOperation = 'source-over';
             },
             2,
-        ),
-    });
+        );
+        return { cvs };
+    };
     /* ดาว: สีรุ้งไล่ช้าๆ ทั้งใบ (ราว 1 รอบสีต่อความยาวการ์ด ดาวใกล้กันสีเดียวกัน) สีเลื่อนตามมุมเอียง
        × ช่วงแสงเป็นวงกว้างครึ่งใบที่เลื่อนตามมุม (นอกวงเหลือเงาเทาเงิน) · ใกล้กลางวงแสงดาววาบเป็นสีขาวเงิน */
     const STAR_HUE =
@@ -975,7 +1016,7 @@
         face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
-        const extra = c.dust || c.rainbow ? 2 : c.stars ? 1 : 0;
+        const extra = c.dust || c.rainbow ? 2 : c.stars || c.hearts ? 1 : 0;
         if (extra && !rings.length) {
             rings = [0, 1, 2, 3].map(() => {
                 const r = document.createElement('span');
@@ -1095,7 +1136,9 @@
             sh.style.opacity = '0';
             // เว้นที่ให้ประกาย: ขาวในภาพลดลงราว 8% (ฟิล์มจริงทำให้ขาวเป็นขาวอมเงิน) ส่วนมืดแทบไม่เปลี่ยน
             base.style.filter = 'brightness(.92)';
-            glitOn(face);
+            // รูปย่อ: เตรียมประกายตอนเครื่องว่าง (ไม่ถ่วงตอนเปิดหน้า)
+            if (face.closest('.pv-thumb')) calm(() => face._coat && face._coat[0] === id && glitOn(face));
+            else glitOn(face);
             return;
         }
         if (c.dust) {
@@ -1163,6 +1206,17 @@
             t.style.opacity = '1';
             t.style.filter = 'saturate(1.6) brightness(1.3)';
             setLitMask(t, boxes, 100, 75, 40, 30);
+            // สี่เหลี่ยมบนส่วนสว่างของรูป: สีเดียวกันแบบปกติจางๆ (screen อย่างเดียวหายบนพื้นขาว)
+            const bx = rings[0];
+            bx.style.background = HEART_HUE;
+            bx.style.backgroundBlendMode = '';
+            bx.style.backgroundSize = '100% 200%';
+            bx.style.backgroundRepeat = 'repeat';
+            bx.style.backgroundPosition = pos(HEART_HOFF * 200);
+            bx.style.mixBlendMode = 'normal';
+            bx.style.opacity = '.4';
+            bx.style.filter = 'saturate(1.4)';
+            setLitMask(bx, boxes, 100, 75, 40, 30);
             p.style.display = '';
             p.style.background = '#e9e8f2';
             p.style.backgroundSize = '';
@@ -1229,9 +1283,10 @@
     let wmMade = 0,
         wmUrl = '';
     function makeWM() {
+        if (!(front.classList.contains('wm') || back.classList.contains('wm'))) return;
         const W = frontBase.clientWidth,
             H = frontBase.clientHeight;
-        if (!W || !H || !(front.classList.contains('wm') || back.classList.contains('wm'))) return;
+        if (!W || !H) return;
         wmMade = W;
         const k = Math.min(3, window.devicePixelRatio || 1) * 1.5,
             c = document.createElement('canvas');
@@ -1335,6 +1390,7 @@
             if (done) done();
             layout();
         };
+        if (done) t.onerror = () => scene.classList.remove('picking'); // ไฟล์เปิดไม่ได้
         t.src = url;
     }
     let wmW = 0;
@@ -1396,7 +1452,7 @@
                 layoutFace(F.back);
             }
         } else if (!Q('img.fill', backBase)) backBase.innerHTML = `<img class="fill" src="${SHOP_BACK}" alt="ด้านหลัง">`;
-        $('pvUpBack').classList.toggle('corner', d.backPrinted && src.back === 'user');
+        $('pvUpBack').classList.toggle('used', d.backPrinted && src.back === 'user');
     }
     function paintCoats() {
         const d = derived();
@@ -1405,10 +1461,11 @@
     }
 
     /* ===== หมุนและแสง ===== */
-    let ry = -16,
-        rx = 6,
+    let ry = 0, // เปิดหน้า: การ์ดหันตรงรอก่อน (เอียงโชว์เมื่อหน้าโหลดเสร็จ)
+        rx = 0,
         mode = 'view',
         sweeping = 0,
+        introT = 0, // รอบรอเอียงตอนเปิดหน้า (เพิ่มค่า = ยกเลิกที่รออยู่)
         side = 'front',
         pressed = null;
     function render() {
@@ -1448,11 +1505,13 @@
     function sweep() {
         if (reduced() || !scene.offsetParent) return;
         sweepT = performance.now();
+        introT++; // เอียงแล้ว ไม่ต้องรอเอียงตอนเปิดหน้าอีก
         cancelAnimationFrame(sweeping);
         card.classList.remove('snap');
         const y0 = nearest(),
             t0 = performance.now(),
             D = 1700;
+        busyUntil = t0 + D + 100;
         const step = (t) => {
             const p = Math.min(1, (t - t0) / D);
             ry = y0 - Math.sin(p * Math.PI * 2) * (1 - p * 0.5) * 30; // หันเข้าหาไฟหลักก่อน
@@ -1496,6 +1555,7 @@
         if (e.target.closest('button,input')) return;
         scene.setPointerCapture(e.pointerId);
         pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        introT++; // ลูกค้าจับการ์ดเองแล้ว ไม่เอียงโชว์
         cancelAnimationFrame(sweeping);
         card.classList.remove('snap');
         hideHint();
@@ -1581,8 +1641,11 @@
     });
 
     /* ===== ใส่รูป (อ่านในเครื่อง ไม่ส่งไปไหน) ===== */
+    let got = false; // เลือกไฟล์แล้ว (รอรูปขึ้น)
     const pick = (f, cb) => {
+        got = true;
         if (f && f.type.startsWith('image/')) cb(URL.createObjectURL(f));
+        else pickEnd();
     };
     const markUploaded = () => {
         try {
@@ -1596,12 +1659,14 @@
         markUploaded();
         hideHint();
         setImage(F.front, url, () => {
+            pickEnd();
             refresh();
             setMode('edit', 'front');
         });
     }
     function useBack(url) {
         setImage(F.back, url, () => {
+            pickEnd();
             userBack = url;
             src.back = 'user';
             foilImgB = null;
@@ -1618,8 +1683,32 @@
             setMode('edit', 'back');
         });
     }
-    $('pvUpFront').addEventListener('click', () => $('pvFileFront').click());
-    $('pvUpBack').addEventListener('click', () => $('pvFileBack').click());
+    /* กำลังเลือกรูป: ไอคอนใส่รูปโผล่กลางรูป จนรูปใหม่ขึ้น หรือปิดหน้าเลือกรูปโดยไม่เลือก */
+    let picking = 0;
+    const pickEnd = () => {
+        clearTimeout(picking);
+        picking = 0;
+        scene.classList.remove('picking');
+    };
+    function choose(input) {
+        got = false;
+        scene.classList.add('picking');
+        clearTimeout(picking);
+        picking = setTimeout(pickEnd, 60000);
+        // ยกเลิก: บางเครื่องไม่มี event cancel → กลับมาที่หน้าแล้วไม่มีไฟล์ = ยกเลิก
+        window.addEventListener(
+            'focus',
+            () =>
+                setTimeout(() => {
+                    if (!got) pickEnd();
+                }, 1200),
+            { once: true },
+        );
+        input.click();
+    }
+    ['pvFileFront', 'pvFileBack'].forEach((id) => $(id).addEventListener('cancel', pickEnd));
+    $('pvUpFront').addEventListener('click', () => choose($('pvFileFront')));
+    $('pvUpBack').addEventListener('click', () => choose($('pvFileBack')));
     $('pvFileFront').addEventListener('change', (e) => {
         pick(e.target.files[0], useFront);
         e.target.value = '';
@@ -1680,8 +1769,43 @@
             snapTo(editSide === 'front' ? Math.round(ry / 360) * 360 : Math.round((ry - 180) / 360) * 360 + 180, 0);
             $('pvZoom').value = E().zoom;
             layout();
+            dockInView();
         }
         tools();
+    }
+    /* ===== แถบสรุปราคาที่ลอยอยู่ล่างจอ (มือถือ) ไม่บังแถบปุ่มการ์ด =====
+       แถบปุ่มอยู่หลังแถบลอยเมื่อไหร่ แถบลอยหลบลงไป · เลื่อนจอจนแถบปุ่มพ้นแล้วแถบลอยกลับมา */
+    const dock = Q('#photocard .pv-dock');
+    const floatBar = () => {
+        const b = Q('#photocard .pcx-bar');
+        if (!b) return null;
+        const cs = getComputedStyle(b);
+        return cs.position === 'fixed' ? { b, top: innerHeight - parseFloat(cs.bottom) - b.offsetHeight, nav: parseFloat(cs.bottom) } : { b };
+    };
+    let avoidQ = 0;
+    function barAvoid() {
+        avoidQ = 0;
+        const f = floatBar();
+        if (!f) return;
+        let away = false;
+        if (f.top !== undefined && !f.b.classList.contains('open') && $('photocard').classList.contains('active')) {
+            const r = dock.getBoundingClientRect();
+            away = r.height > 0 && r.bottom > f.top - 6 && r.top < innerHeight;
+        }
+        if (f.b.classList.contains('pv-away') !== away) {
+            f.b.classList.toggle('pv-away', away);
+            f.b.toggleAttribute('inert', away);
+        }
+    }
+    const avoidSoon = () => avoidQ || (avoidQ = requestAnimationFrame(barAvoid));
+    addEventListener('scroll', avoidSoon, { passive: true });
+    addEventListener('resize', avoidSoon);
+    // เข้าโหมดจัดรูป: เลื่อนจอให้เห็นแถบซูม/ปุ่มเสร็จ (ไม่ให้อยู่หลังแถบเมนูล่าง)
+    function dockInView() {
+        const f = floatBar();
+        if (!f || f.top === undefined) return;
+        const by = dock.getBoundingClientRect().bottom - (innerHeight - f.nav - 10);
+        if (by > 0) scrollBy({ top: by, behavior: reduced() ? 'auto' : 'smooth' });
     }
     function tools() {
         const d = derived(),
@@ -1691,8 +1815,9 @@
             foilHere = !!COATS[coat].foil && ready(coat);
         const hasFile = onBack ? !!foilImgB : !!foilImgF,
             ed = mode === 'edit';
-        show($('pvUpBtn'), !userFace && !ed);
-        setLb($('pvUpBtn'), onBack ? 'ใส่รูปด้านหลัง' : 'ใส่รูป');
+        // ปุ่มใส่รูปอยู่ที่เดิมเสมอ (หลังใส่แล้ว = เปลี่ยนรูป) · ลำดับ: ใส่รูป > จัดรูป > ฟอยล์ > พลิก > รีเซ็ต
+        show($('pvUpBtn'), !ed);
+        setLb($('pvUpBtn'), userFace ? 'เปลี่ยนรูป' : onBack ? 'ใส่รูปด้านหลัง' : 'ใส่รูป');
         const ab = $('pvAdjust');
         show(ab, userFace && (!onBack || d.backPrinted));
         ab.classList.toggle('on', ed);
@@ -1707,9 +1832,10 @@
         show($('pvReset'), (src.front === 'user' || src.back === 'user') && !ed);
         show($('pvFlip'), !ed);
         const vis = (id) => !$(id).classList.contains('gone');
-        let prim = ed ? 'pvAdjust' : userFace && foilHere && !hasFile ? 'pvFoilBtn' : vis('pvUpBtn') ? 'pvUpBtn' : vis('pvAdjust') ? 'pvAdjust' : 'pvFlip';
+        let prim = ed ? 'pvAdjust' : userFace && foilHere && !hasFile ? 'pvFoilBtn' : !userFace ? 'pvUpBtn' : vis('pvAdjust') ? 'pvAdjust' : 'pvFlip';
         if (pressed && vis(pressed)) prim = pressed;
         QA('.pv-tb').forEach((b) => b.classList.toggle('x', b.id === prim));
+        avoidSoon();
     }
     $('pvFlip').addEventListener('click', () => {
         hideHint();
@@ -1729,7 +1855,7 @@
     });
     $('pvUpBtn').addEventListener('click', () => {
         pressed = null;
-        $(side === 'back' ? 'pvFileBack' : 'pvFileFront').click();
+        choose($(side === 'back' ? 'pvFileBack' : 'pvFileFront'));
     });
     $('pvReset').addEventListener('click', (e) => {
         e.currentTarget.blur();
@@ -1851,7 +1977,7 @@
     let prev = null;
     function refresh() {
         pressed = null;
-        $('pvUpFront').classList.toggle('corner', src.front === 'user');
+        $('pvUpFront').classList.toggle('used', src.front === 'user');
         front.classList.toggle('wm', src.front === 'user');
         back.classList.toggle('wm', src.back === 'user');
         if ((src.front === 'user' || src.back === 'user') && wmMade !== frontBase.clientWidth) makeWM();
@@ -1887,6 +2013,35 @@
         if (localStorage.getItem('pvUploaded')) hideHint();
     } catch (e) {}
     /* เปิดหน้า: เอียงให้เห็นว่าหมุนได้ (ทุกครั้งที่เข้าหน้า) */
-    document.addEventListener('ccc:photocard-shown', () => setTimeout(sweep, 500));
-    setTimeout(sweep, 700);
+    document.addEventListener('ccc:photocard-shown', avoidSoon);
+    /* เปิดหน้า/รีเฟรช: การ์ดหันตรงรอก่อน จนรูปการ์ดขึ้น หน้าโหลดเสร็จ และเครื่องว่าง แล้วค่อยเอียงโชว์
+       (ระหว่างโหลดเครื่องยังทำงานหนัก เอียงตอนนั้นจะกระตุก) · รอนานสุด cap ms แล้วเอียงเลย */
+    function introSweep(cap) {
+        const run = ++introT;
+        let done = false;
+        const go = () => {
+            if (done || run !== introT) return;
+            done = true;
+            sweep();
+        };
+        setTimeout(go, cap);
+        const check = () => {
+            if (done || run !== introT) return;
+            if (!scene.classList.contains('ready') || document.readyState !== 'complete') return setTimeout(check, 100);
+            // เครื่องว่าง = เฟรมเดินลื่นติดกัน 8 เฟรม (ไม่มีงานหนักค้าง)
+            let n = 0,
+                last = 0;
+            const frame = (t) => {
+                if (done || run !== introT) return;
+                n = last && t - last < 50 ? n + 1 : 0;
+                last = t;
+                if (n >= 8) go();
+                else requestAnimationFrame(frame);
+            };
+            requestAnimationFrame(frame);
+        };
+        setTimeout(check, 300);
+    }
+    document.addEventListener('ccc:photocard-shown', () => introSweep(2500));
+    introSweep(3000);
 })();
