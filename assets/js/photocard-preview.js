@@ -28,44 +28,6 @@
         draw(c.getContext('2d'), n);
         return `url(${c.toDataURL()})`;
     };
-    /* กลิตเตอร์ (ตามฟิล์มจริง): เกล็ดโฮโลแกรมจิ๋วหนาแน่นมาก แต่ละเกล็ดคนละสี (ทอง เขียว ชมพู ฟ้า ขาว)
-       ปกติแทบไม่เห็น (เกล็ดจางๆ บนส่วนมืด) พอเอียงเข้ามุมแสง เกล็ดทั้งย่านสว่างวาบพร้อมกันเป็นพรมประกาย
-       แล้วดับเร็ว → แถบแสงกว้างที่กวาดผ่านการ์ดถี่ๆ ตามมุมเอียง (วูบวาบ) · 4 กลุ่มเกล็ด แถบเหลื่อมกันเล็กน้อย
-       ขอบแถบจึงระยิบไม่เรียบ · ชั้นที่ 5 = เกล็ดทั้งหมดสีเทาเงิน ทับจางๆ ให้เห็นบนพื้นสว่าง */
-    let glitter = null;
-    const GLITTER = () =>
-        glitter ||
-        (glitter = holoMask(
-            (x0, mm, rnd, place, xs) => {
-                const W = x0.canvas.width,
-                    H = x0.canvas.height,
-                    all = xs[4];
-                all.fillStyle = '#eeeef2';
-                for (let i = 0; i < 64000; i++) {
-                    const x = xs[i % 4],
-                        px = rnd() * W,
-                        py = rnd() * H,
-                        h = rnd();
-                    // สีเกล็ด: ขาว 30% · ที่เหลือสีโฮโลแกรม เน้นทอง/เขียว/ชมพู/ฟ้า
-                    x.fillStyle = h < 0.4 ? '#ffffff' : `hsl(${Math.floor(rnd() * 360)},${88 + Math.floor(rnd() * 12)}%,${58 + Math.floor(rnd() * 14)}%)`;
-                    x.globalAlpha = 0.7 + rnd() * 0.3;
-                    const d = rnd() < 0.55 ? 2 : rnd() < 0.75 ? 3 : 1;
-                    x.fillRect(px, py, d, d);
-                    all.globalAlpha = rnd() < 0.25 ? 0.5 + rnd() * 0.5 : 0.08;
-                    all.fillRect(px, py, d, d);
-                }
-            },
-            5,
-        ));
-    /* แถบแสงของกลิตเตอร์: เส้นทแยงซ้ำทุก 120% (สว่างกว้าง ~35%) เลื่อนตามมุมเอียงเร็ว ~7% ต่อหน่วย --px
-       นอกแถบเกล็ดยังเห็นจางๆ (.1) */
-    const GLIT_BAND = (k) => {
-        const o = `calc((var(--px,50) * 7 + var(--py,50) * 3 + ${k * 7}) * 1%)`;
-        return (
-            `repeating-linear-gradient(${106 + k * 9}deg,rgba(0,0,0,.06) ${o},rgba(0,0,0,.06) calc(${o} + 6%),#000 calc(${o} + 20%),#000 calc(${o} + 30%),` +
-            `rgba(0,0,0,.06) calc(${o} + 46%),rgba(0,0,0,.06) calc(${o} + 120%))`
-        );
-    };
     /* ลายฟิล์มโฮโลแกรม (ดาว/หัวใจ): วาดบน canvas ขนาดเทียบการ์ดกว้าง 55 มม.
        สุ่มแบบมีเมล็ด (ทุกครั้งได้ลายเดิม) วางไม่ให้ทับกัน → ใช้เป็น mask ของชั้นสี */
     const holoMask = (draw, layers = 1) => {
@@ -247,14 +209,6 @@
             2,
         ));
     /* ความสว่างของหัวใจแต่ละวงตามมุมเอียง: ไล่ เล็ก→ใหญ่→เล็ก (ค่า --h0..--h3 บนหน้าการ์ด) */
-    /* กลิตเตอร์: 4 กลุ่มเกล็ดวาบสลับกันถี่ๆ ตามมุมเอียง (ค่า --s0..--s3) */
-    function sparkVars(el, px, py) {
-        const v = (px + (py - 50) * 0.7) / 9;
-        for (let k = 0; k < 4; k++) {
-            const f = v + k / 4 - Math.floor(v + k / 4);
-            el.style.setProperty('--s' + k, Math.max(0, 1 - Math.abs(f - 0.5) * 4.4).toFixed(3));
-        }
-    }
     function ringVars(el, px, py) {
         const v = (px + (py - 50) * 0.5) / 56,
             u = 1 - Math.abs(2 * (v - Math.floor(v)) - 1),
@@ -344,6 +298,365 @@
     /* มันวาว (ฟิล์ม) กับไม่เคลือบ หน้าตาเหมือนกัน */
     const same = (k) => (k === 'glossy' ? 'none' : k);
 
+    /* ===== กลิตเตอร์ (ตามการ์ดจริง) — 2 ชั้น วาดบน canvas ทับรูป (screen) =====
+       ชั้น 1 เนื้อกากเพชร: จุด 1px (1 px ของ CSS ตรงตารางพิกเซลจริง) 30% ของพิกเซล สว่างกว่าพื้น +10..+35 เห็นตลอด
+              กระพริบเบาๆ ตามมุม · พื้นมืดเป็นทรายระยิบชัด ผิว/สีขาวแค่ชิมเมอร์จางๆ
+       ชั้น 2 จุดวิ้ง: 1 เกล็ดต่อ ~17 px² ทิศเกล็ดสุ่มรอบทิศ ความสว่าง = dot¹⁶ × ค่าประจำเกล็ด random³
+              (ส่วนใหญ่จาง จ้าจริงไม่กี่จุด) · แกน 1px คม · 3% ที่จ้าที่สุดมี glow 2px (40%) · 1% มีดาวสี่แฉกสั้น
+       ทุกเม็ดเป็นสีเงินขาว สีที่เห็นมาจากภาพที่พิมพ์อยู่ข้างใต้
+       ทิศแสงมาจากการเอียงการ์ด + เมาส์ (คอม) / ไจโร (มือถือ) + ลอยช้าๆ เมื่อไม่มีการขยับ */
+    /* สีเม็ด: เงินขาวอมอุ่นนิดๆ (ฟิล์มจริงไม่มีเกล็ดสี) และรับโทนจากภาพใต้เม็ดเล็กน้อย (ตามคลิปจริง) */
+    const GLIT_SILVER = [255, 250, 240],
+        GLIT_TINT = 0.3;
+    const GLIT_MIN = Math.pow(0.03, 1 / 16); // จุดวิ้งที่ความสว่าง < 0.03 ไม่วาด
+    const glitFaces = new Set();
+    let glitRaf = 0,
+        glitLast = 0;
+    const glitIn = { x: 0, y: 0, px: 0, py: 0, gx: 0, gy: 0 };
+    const seeded = (a) => () => {
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    /* เนื้อฟิล์ม: noise ละเอียดมาก คอนทราสต์ต่ำ (ไม่ขยับ) */
+    let glitTex = null;
+    const GLIT_TEX = () =>
+        glitTex ||
+        (glitTex = canvasUrl(128, (x, n) => {
+            const d = x.createImageData(n, n),
+                rnd = seeded(11);
+            for (let i = 0; i < d.data.length; i += 4) {
+                const v = 128 + (rnd() - 0.5) * 70;
+                d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+                d.data[i + 3] = 255;
+            }
+            x.putImageData(d, 0, 0);
+        }));
+    /* ทิศสุ่มรอบทิศบนครึ่งทรงกลม */
+    const hemi = (rnd, nx, ny, nz, i) => {
+        const z = rnd(),
+            f = rnd() * Math.PI * 2,
+            r = Math.sqrt(1 - z * z);
+        nx[i] = r * Math.cos(f);
+        ny[i] = r * Math.sin(f);
+        nz[i] = z;
+    };
+    /* ดาวสี่แฉกสั้น (แฉกไม่เกิน ~5px) */
+    function glitStar(dpr, [r, g, b]) {
+        const rs = Math.max(7, Math.round(10 * dpr)) | 1,
+            c = document.createElement('canvas');
+        c.width = c.height = rs;
+        const x = c.getContext('2d'),
+            w = Math.max(1, 0.6 * dpr),
+            col = `rgba(${Math.round((r + 255) / 2)},${Math.round((g + 255) / 2)},${Math.round((b + 255) / 2)},1)`;
+        const lh = x.createLinearGradient(0, 0, rs, 0),
+            lv = x.createLinearGradient(0, 0, 0, rs);
+        [lh, lv].forEach((l) => {
+            l.addColorStop(0, 'rgba(255,255,255,0)');
+            l.addColorStop(0.5, col);
+            l.addColorStop(1, 'rgba(255,255,255,0)');
+        });
+        x.fillStyle = lh;
+        x.fillRect(0, (rs - w) / 2, rs, w);
+        x.fillStyle = lv;
+        x.fillRect((rs - w) / 2, 0, w, rs);
+        return c;
+    }
+    function glitBuild(g, W, H, dpr) {
+        g.W = g.cv.width = W;
+        g.H = g.cv.height = H;
+        g.dpr = dpr;
+        g.img = g.ctx.createImageData(W, H);
+        g.u32 = new Uint32Array(g.img.data.buffer);
+        g.dust = new Uint32Array(W * H); // ชั้น 1 ที่คำนวณไว้ (อัปเดตทุก 3 เฟรม)
+        g.tick = 0;
+        const rnd = seeded(W * 7 + H);
+        // ชั้น 1: เนื้อกากเพชร (ตาราง 1px ของ CSS = q×q พิกเซลจริง)
+        const P = W * H,
+            q = (g.q = Math.max(1, Math.round(dpr))),
+            cw = Math.floor(W / q),
+            ch = Math.floor(H / q),
+            m = Math.round(cw * ch * 0.32),
+            d = (g.d = { n: m, idx: new Uint32Array(m), nx: new Float32Array(m), ny: new Float32Array(m), nz: new Float32Array(m), raw: new Uint8Array(m), base: new Float32Array(m), kr: new Float32Array(m), kg: new Float32Array(m), kb: new Float32Array(m) });
+        let k = 0;
+        for (let i = 0; i < cw * ch && k < m; i++) if (rnd() < 0.3) d.idx[k++] = ((i / cw) | 0) * q * W + (i % cw) * q;
+        d.n = k;
+        for (let i = 0; i < k; i++) {
+            hemi(rnd, d.nx, d.ny, d.nz, i);
+            d.raw[i] = 11 + Math.round(rnd() * 27);
+        }
+        // ชั้น 2: จุดวิ้ง
+        const n = Math.round(P / 17),
+            f = (g.f = { n, o: new Uint32Array(n), x: new Float32Array(n), y: new Float32Array(n), nx: new Float32Array(n), ny: new Float32Array(n), nz: new Float32Array(n), amp: new Float32Array(n), cr: new Uint8Array(n), cg: new Uint8Array(n), cb: new Uint8Array(n), str: new Float32Array(n) });
+        // แกน 1px คม (q×q พิกเซลจริง ไม่เบลอ) · glow 2px รอบแกน ความทึบ 40% → 15%
+        const core = [],
+            glow = [];
+        for (let y = -2 * q; y < 3 * q; y++)
+            for (let x = -2 * q; x < 3 * q; x++) {
+                const o = (y * W + x) * 4;
+                if (x >= 0 && x < q && y >= 0 && y < q) core.push(o);
+                else {
+                    const dx = Math.max(0, -x, x - q + 1) / q,
+                        dy = Math.max(0, -y, y - q + 1) / q,
+                        r = Math.hypot(dx, dy);
+                    if (r <= 2.05) glow.push(o, r <= 1.05 ? 0.4 : 0.15);
+                }
+            }
+        g.kc = core;
+        g.kg = glow;
+        const M = 3 * q;
+        for (let i = 0; i < n; i++) {
+            // ปัดตำแหน่งให้ตรงตารางพิกเซล
+            f.x[i] = Math.round((M + rnd() * (W - 2 * M)) / q) * q;
+            f.y[i] = Math.round((M + rnd() * (H - 2 * M)) / q) * q;
+            f.o[i] = (f.y[i] * W + f.x[i]) * 4;
+            hemi(rnd, f.nx, f.ny, f.nz, i);
+            f.amp[i] = Math.pow(rnd(), 3); // ความสว่างประจำเกล็ดแบบเบ้: ส่วนใหญ่จาง
+        }
+        g.star = glitStar(dpr, GLIT_SILVER);
+    }
+    /* ความแรงตามความสว่างของรูป (ทำครั้งเดียวต่อรูป/การจัดวาง) */
+    function glitLum(face, g) {
+        const base = Q('.pv-base', face),
+            img = Q('img', base),
+            gw = 64,
+            gh = Math.round((64 * g.H) / g.W);
+        let lum = null,
+            rgb = null;
+        if (img && img.complete && img.naturalWidth) {
+            try {
+                const c = document.createElement('canvas');
+                c.width = gw;
+                c.height = gh;
+                const x = c.getContext('2d'),
+                    f = face === front ? F.front : face === back ? F.back : null;
+                x.fillStyle = '#fff';
+                x.fillRect(0, 0, gw, gh);
+                if (!img.classList.contains('fill') && f && f.L.W) {
+                    const k = gw / f.L.W;
+                    x.drawImage(img, f.L.x * k, f.L.y * k, f.iw * f.L.s * k, f.ih * f.L.s * k);
+                } else {
+                    const s = Math.max(gw / img.naturalWidth, gh / img.naturalHeight);
+                    x.drawImage(img, (gw - img.naturalWidth * s) / 2, (gh - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+                }
+                const d = (rgb = x.getImageData(0, 0, gw, gh).data);
+                lum = new Float32Array(gw * gh);
+                for (let i = 0; i < lum.length; i++) lum[i] = (0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]) / 255;
+            } catch (e) {
+                lum = null;
+            }
+        } else if (img && !img.complete) img.addEventListener('load', () => face._gl && glitLum(face, face._gl), { once: true });
+        const cell = (x, y) => Math.min(gh - 1, ((y / g.H) * gh) | 0) * gw + Math.min(gw - 1, ((x / g.W) * gw) | 0),
+            at = (c) => (lum ? lum[c] : 0.15),
+            S = GLIT_SILVER,
+            T = GLIT_TINT;
+        // สีเม็ด = เงินขาว ผสมสีภาพตรงนั้น (ทำให้สว่างเต็มก่อน) 30%
+        const tint = (c, k) => {
+            if (!rgb) return S[k];
+            const r = rgb[c * 4],
+                gg = rgb[c * 4 + 1],
+                b = rgb[c * 4 + 2],
+                m = Math.max(r, gg, b);
+            return m < 12 ? S[k] : S[k] * (1 - T) + (([r, gg, b][k] * 255) / m) * T;
+        };
+        const d = g.d;
+        for (let i = 0; i < d.n; i++) {
+            const p = d.idx[i],
+                c = cell(p % g.W, (p / g.W) | 0);
+            d.base[i] = d.raw[i] * (0.2 + 0.8 * Math.pow(1 - at(c), 1.2));
+            d.kr[i] = tint(c, 0) / 255;
+            d.kg[i] = tint(c, 1) / 255;
+            d.kb[i] = tint(c, 2) / 255;
+        }
+        const f = g.f;
+        for (let i = 0; i < f.n; i++) {
+            const c = cell(f.x[i], f.y[i]);
+            f.str[i] = 0.15 + 0.85 * Math.pow(1 - at(c), 1.5);
+            f.cr[i] = tint(c, 0);
+            f.cg[i] = tint(c, 1);
+            f.cb[i] = tint(c, 2);
+        }
+        g.key = '';
+        g.lumV = (g.lumV || 0) + 1;
+    }
+    function glitOn(face) {
+        let g = face._gl;
+        if (!g) {
+            const cv = document.createElement('canvas');
+            cv.className = 'pv-glit';
+            cv.setAttribute('aria-hidden', 'true');
+            cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;image-rendering:auto';
+            Q('.pv-shine', face).after(cv);
+            g = face._gl = { cv, ctx: cv.getContext('2d'), thumb: !!face.closest('.pv-thumb'), W: 0, H: 0 };
+        }
+        g.cv.style.display = '';
+        const dpr = Math.min(3, window.devicePixelRatio || 1),
+            W = Math.round(face.clientWidth * dpr),
+            H = Math.round(face.clientHeight * dpr);
+        if (W && H && (W !== g.W || H !== g.H)) glitBuild(g, W, H, dpr);
+        if (g.W) glitLum(face, g);
+        glitFaces.add(face);
+        if (g.thumb) glitDraw(face, -11, 4, 0, 0);
+        else {
+            glitListen();
+            glitKick();
+        }
+    }
+    function glitOff(face) {
+        if (!face._gl) return;
+        face._gl.cv.style.display = 'none';
+        glitFaces.delete(face);
+    }
+    /* วาด 1 เฟรม: ang/rx = มุมเอียงการ์ด (องศา) · ox/oy = ส่วนเพิ่มจากเมาส์/ไจโร/ลอยช้าๆ */
+    function glitDraw(face, ang, rx, ox, oy) {
+        const g = face._gl;
+        if (!g || !g.W) return;
+        const D = Math.PI / 180,
+            hx = Math.sin((-ang + ox) * D),
+            hy = Math.sin((rx + oy) * D),
+            hz = Math.sqrt(Math.max(0, 1 - hx * hx - hy * hy)),
+            key = hx.toFixed(4) + ',' + hy.toFixed(4);
+        if (key === g.key) return;
+        g.key = key;
+        const u32 = g.u32,
+            px = g.img.data;
+        // ชั้น 1: เนื้อกากเพชร (กระพริบช้าๆ จึงคำนวณใหม่ทุก 3 เฟรม)
+        if (g.tick++ % 3 === 0 || g.dustKey !== g.lumV) {
+            g.dustKey = g.lumV;
+            const d = g.d,
+                B = g.dust;
+            B.fill(0);
+            const W = g.W,
+                q = g.q;
+            for (let i = 0; i < d.n; i++) {
+                let c = d.nx[i] * hx + d.ny[i] * hy + d.nz[i] * hz;
+                c = c > 0 ? c * c : 0;
+                const v = d.base[i] * (0.7 + 0.3 * c * c),
+                    u = 0xff000000 | ((v * d.kb[i]) << 16) | ((v * d.kg[i]) << 8) | (v * d.kr[i]),
+                    o = d.idx[i];
+                for (let y = 0; y < q; y++) B.fill(u, o + y * W, o + y * W + q);
+            }
+        }
+        u32.set(g.dust);
+        // ชั้น 2: จุดวิ้ง (บวกแสงลงพิกเซลโดยตรง)
+        const f = g.f,
+            stars = [];
+        for (let i = 0; i < f.n; i++) {
+            const c = f.nx[i] * hx + f.ny[i] * hy + f.nz[i] * hz;
+            if (c < GLIT_MIN) continue;
+            let p = c * c;
+            p *= p;
+            p *= p;
+            p *= p; // c¹⁶
+            const b = p * f.str[i] * f.amp[i];
+            if (b < 0.03) continue;
+            const o0 = f.o[i],
+                r = f.cr[i] * b * 1.25,
+                gg = f.cg[i] * b * 1.25,
+                bb = f.cb[i] * b * 1.25;
+            for (let j = 0; j < g.kc.length; j++) {
+                const o = o0 + g.kc[j];
+                px[o] += r;
+                px[o + 1] += gg;
+                px[o + 2] += bb;
+                px[o + 3] = 255;
+            }
+            // 3% ที่จ้าที่สุด: glow 2px รอบแกน
+            if (b > 0.55) {
+                const K = g.kg;
+                for (let j = 0; j < K.length; j += 2) {
+                    const o = o0 + K[j],
+                        w = K[j + 1];
+                    px[o] += r * w;
+                    px[o + 1] += gg * w;
+                    px[o + 2] += bb * w;
+                    px[o + 3] = 255;
+                }
+                if (b > 0.68) stars.push(i, b); // 1% ที่จ้าที่สุด: ดาวสี่แฉกสั้น
+            }
+        }
+        const x = g.ctx;
+        x.putImageData(g.img, 0, 0);
+        // ดาวสี่แฉกสั้นเฉพาะเกล็ดที่สว่างที่สุด
+        if (stars.length) {
+            x.globalCompositeOperation = 'lighter';
+            for (let j = 0; j < stars.length; j += 2) {
+                const i = stars[j],
+                    s = g.star;
+                x.globalAlpha = stars[j + 1] * 0.55;
+                x.drawImage(s, f.x[i] + g.q / 2 - s.width / 2, f.y[i] + g.q / 2 - s.height / 2);
+            }
+            x.globalAlpha = 1;
+            x.globalCompositeOperation = 'source-over';
+        }
+    }
+    function glitLoop(t) {
+        glitRaf = 0;
+        if (document.hidden || !scene.offsetParent) return;
+        if (t - glitLast < 40) {
+            glitRaf = requestAnimationFrame(glitLoop);
+            return;
+        }
+        glitLast = t;
+        const I = glitIn,
+            still = reduced();
+        I.x += (I.px + I.gx - I.x) * 0.15;
+        I.y += (I.py + I.gy - I.y) * 0.15;
+        const s = t / 1000,
+            ox = I.x + (still ? 0 : 3.2 * Math.sin(s * 0.55) + 1.4 * Math.sin(s * 1.3 + 2)),
+            oy = I.y + (still ? 0 : 2.6 * Math.sin(s * 0.41 + 1) + 1.1 * Math.sin(s * 1.1));
+        let any = false;
+        glitFaces.forEach((f) => {
+            if (!f.isConnected) return glitFaces.delete(f);
+            const g = f._gl;
+            if (g.thumb) return;
+            const ang = f._ang || 0;
+            if (Math.abs(ang) >= 90) {
+                if (g.key) {
+                    g.ctx.clearRect(0, 0, g.W, g.H);
+                    g.key = '';
+                }
+                return;
+            }
+            any = true;
+            if (f.clientWidth && (Math.min(3, window.devicePixelRatio || 1) !== g.dpr || Math.round(f.clientWidth * g.dpr) !== g.W)) glitOn(f);
+            glitDraw(f, ang, f._rx || 0, ox, oy);
+        });
+        if (any) glitRaf = requestAnimationFrame(glitLoop);
+    }
+    function glitKick() {
+        if (!glitRaf && glitFaces.size) glitRaf = requestAnimationFrame(glitLoop);
+    }
+    let glitListening = false;
+    function glitListen() {
+        if (glitListening) return;
+        glitListening = true;
+        // คอม: ตำแหน่งเมาส์บนการ์ดเลื่อนทิศแสงเล็กน้อย
+        scene.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse' || e.buttons) return;
+            const r = card.getBoundingClientRect();
+            glitIn.px = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / r.width)) * 10;
+            glitIn.py = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / r.height)) * 8;
+            glitKick();
+        });
+        scene.addEventListener('pointerleave', () => {
+            glitIn.px = glitIn.py = 0;
+        });
+        // มือถือ: เอียงเครื่อง (ไจโร) เลื่อนทิศแสง · ค่ากลางค่อยๆ ตามมุมที่ถือ
+        let g0 = null;
+        window.addEventListener('deviceorientation', (e) => {
+            if (e.gamma == null || e.beta == null) return;
+            if (!g0) g0 = { b: e.beta, g: e.gamma };
+            g0.b += (e.beta - g0.b) * 0.02;
+            g0.g += (e.gamma - g0.g) * 0.02;
+            glitIn.gx = Math.max(-25, Math.min(25, e.gamma - g0.g));
+            glitIn.gy = Math.max(-25, Math.min(25, e.beta - g0.b));
+            glitKick();
+        });
+        document.addEventListener('visibilitychange', glitKick);
+    }
+
     function setMask(el, img, size, repeat) {
         el.style.maskImage = el.style.webkitMaskImage = img;
         el.style.maskSize = el.style.webkitMaskSize = size;
@@ -360,7 +673,7 @@
         face.classList.toggle('coat-none', id === 'none' && !c.haze);
         // ชั้นวงหัวใจ (สร้างครั้งแรกที่ใช้ ต่อจาก .pv-tint)
         let rings = QA('.pv-ring', face);
-        const extra = c.hearts || c.glitter ? 4 : c.dust ? 2 : c.stars ? 1 : 0;
+        const extra = c.hearts ? 4 : c.dust ? 2 : c.stars ? 1 : 0;
         if (extra && !rings.length) {
             rings = RINGS.map(() => {
                 const r = document.createElement('span');
@@ -371,6 +684,7 @@
             }).reverse();
         }
         rings.forEach((r, k) => (r.style.display = k < extra ? '' : 'none'));
+        if (!c.glitter) glitOff(face);
         t.style.filter = '';
         t.style.backgroundBlendMode = '';
         setMask(p, 'none', 'auto', 'repeat');
@@ -446,37 +760,25 @@
             return;
         }
         if (c.glitter) {
-            const g = GLITTER();
-            // ตัวฟิล์ม: ม่านเทาอุ่นบางๆ (ส่วนดำยกเป็นเทาเข้ม) + แสงฝ้าเฉพาะมุมรับแสงแบบฟิล์มด้าน
+            // ตัวฟิล์ม: ยกเงาขึ้นนิดๆ (ขาว 4%) + เนื้อ noise ละเอียดคอนทราสต์ต่ำ (ไม่ขยับ) · ประกายวาดบน canvas
             t.style.display = '';
-            t.style.background = `${HAZE(0.07)},linear-gradient(rgba(150,138,130,.06),rgba(150,138,130,.06))`;
+            t.style.background = 'linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.04))';
             t.style.backgroundSize = '100% 100%';
             t.style.backgroundPosition = '0 0';
             t.style.mixBlendMode = 'normal';
             t.style.opacity = '1';
             t.style.filter = '';
             setMask(t, 'none', 'auto', 'repeat');
-            // เกล็ดทั้งหมดจางๆ (เห็นบนส่วนสว่างของรูป)
             p.style.display = '';
-            p.style.background = g[4];
-            p.style.backgroundSize = '100% 100%';
+            p.style.background = GLIT_TEX();
+            p.style.backgroundSize = '64px 64px';
             p.style.backgroundPosition = '0 0';
-            p.style.mixBlendMode = 'normal';
-            p.style.opacity = '.12';
+            p.style.mixBlendMode = 'overlay';
+            p.style.opacity = '.08';
             p.style.filter = '';
-            // 4 กลุ่มเกล็ด: ระยิบตามมุม (screen = สว่างวาบบนส่วนมืด)
-            rings.slice(0, 4).forEach((r, k) => {
-                r.style.background = g[k];
-                r.style.backgroundSize = '100% 100%';
-                r.style.backgroundPosition = '0 0';
-                r.style.backgroundBlendMode = '';
-                r.style.mixBlendMode = 'screen';
-                r.style.opacity = `calc(.7 + var(--s${k},0)*.3)`;
-                r.style.filter = 'brightness(1.8) saturate(1.2)';
-                setMask(r, GLIT_BAND(k), '100% 100%', 'no-repeat');
-            });
             sh.style.opacity = '0';
             base.style.filter = '';
+            glitOn(face);
             return;
         }
         if (c.dust) {
@@ -682,9 +984,10 @@
             y = H / 2 - dh / 2 + f.oy * W;
         f.L = { W, H, s, x, y };
         f.img.classList.remove('fill');
-        f.img.style.width = f.iw + 'px';
-        f.img.style.height = f.ih + 'px';
-        f.img.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+        // วางรูปที่ขนาดที่แสดงจริง (ไม่ใช้ scale() ย่อรูปใหญ่) เบราว์เซอร์จะย่อรูปแบบคมชัด ไม่แตกเป็นพิกเซลตอนเอียง
+        f.img.style.width = dw + 'px';
+        f.img.style.height = dh + 'px';
+        f.img.style.transform = `translate(${x}px,${y}px)`;
     }
     function layout() {
         layoutFace(F.front);
@@ -791,10 +1094,12 @@
             const q = Math.min(1, (Math.abs(ang) + Math.abs(rx) * 0.8) / 50);
             el.style.setProperty('--g', (q * q * (3 - 2 * q)).toFixed(3));
             ringVars(el, Math.max(0, Math.min(100, 50 - ang * 1.8)), Math.max(0, Math.min(100, 50 + rx * 2.4)));
-            sparkVars(el, Math.max(0, Math.min(100, 50 - ang * 1.8)), Math.max(0, Math.min(100, 50 + rx * 2.4)));
+            el._ang = ang;
+            el._rx = rx;
         };
         set(front, a);
         set(back, b);
+        glitKick();
         const s = Math.abs(a) < 90 ? 'front' : 'back';
         if (s !== side) {
             side = s;
@@ -1140,7 +1445,6 @@
         f.style.setProperty('--py', 40);
         f.style.setProperty('--g', 0.85);
         ringVars(f, 30, 40);
-        sparkVars(f, 30, 40);
     });
     $('pvThumbs').addEventListener('click', (e) => {
         const b = e.target.closest('.pv-thumb');
