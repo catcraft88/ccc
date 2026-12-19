@@ -8816,11 +8816,81 @@ html body .pcx-page .pv-stage {
 @media (max-width: 600px) {
   html body .pcx-page .pv-stage { aspect-ratio: 1/1.33; }
 }
+/* มือถือ: ปัดนิ้วขึ้น (จอเลื่อนลง) แถบบน+เมนูล่างหลบ · ปัดลงโผล่กลับ (สคริปต์ใส่ body.bars-hide)
+   แถบสรุปราคาไม่หาย เลื่อนลงไปแทนที่เมนูล่าง (--bar-dy) */
+@media (max-width: 767px) {
+  html body header,
+  html body #bottomNav { transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html body.bars-hide header { transform: translateY(calc(-100% - 12px)); }
+  html body.bars-hide #bottomNav { transform: translateY(calc(100% + 16px + env(safe-area-inset-bottom))); }
+  html body.bars-hide { --bar-dy: 64px; }
+}
+/* มือถือ: แถบสรุปราคาเป็นกระจกใสแบบเดียวกับแถบบน/เมนูล่าง (.lg-glass)
+   ตัวหนังสือชัดแบบ iOS: เบลอ+เพิ่มสีพื้นหลังให้เป็นสีเรียบ · ตัวหนังสือเข้มขึ้น หนาขึ้น มีเรืองขาวบางๆ รอบตัว */
+@media (max-width: 767px) {
+  html body .pcx-page .pcx-bar {
+    isolation: isolate;
+    background: linear-gradient(160deg, var(--lgx-tint), var(--lgx-tint2));
+    -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.04);
+    backdrop-filter: blur(14px) saturate(190%) brightness(1.04);
+  }
+  /* Chromium: แสงหักเหที่ขอบแบบเดียวกับเมนูล่าง (#lgRefract) */
+  html body .pcx-page .pcx-bar.is-refract {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: url(#lgRefractBar) saturate(190%);
+  }
+  html body .pcx-page .pcx-bar::before,
+  html body .pcx-page .pcx-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  html body .pcx-page .pcx-bar::before {
+    z-index: -1;
+    background:
+      radial-gradient(120% 70% at 20% -10%, rgba(255, 255, 255, 0.55), transparent 55%),
+      radial-gradient(90% 60% at 100% 120%, rgba(255, 255, 255, 0.18), transparent 60%);
+    opacity: 0.9;
+  }
+  html body .pcx-page .pcx-bar::after {
+    padding: 1px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  html body.dark-theme .pcx-page .pcx-bar::before { opacity: 0.35; }
+  html body.dark-theme .pcx-page .pcx-bar::after { opacity: 0.45; }
+  html body .pcx-page .pcx-bar-total,
+  html body .pcx-page .pcx-bar-sub,
+  html body .pcx-page .pcx-bar-chev,
+  html body .pcx-page .pcx-bar-details,
+  html body .pcx-page .pcx-bar-warn {
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.8), 0 0 5px rgba(255, 255, 255, 0.6);
+  }
+  html body .pcx-page .pcx-bar-total { color: #ec5f86; }
+  html body .pcx-page .pcx-bar-sub { color: #3e3656; font-weight: 500; }
+  html body .pcx-page .pcx-bar-chev { color: #4a4262; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.7)); }
+  html body .pcx-page .pcx-bar-details { color: #3e3656; }
+  html body.dark-theme .pcx-page .pcx-bar-total,
+  html body.dark-theme .pcx-page .pcx-bar-sub,
+  html body.dark-theme .pcx-page .pcx-bar-chev,
+  html body.dark-theme .pcx-page .pcx-bar-details,
+  html body.dark-theme .pcx-page .pcx-bar-warn {
+    text-shadow: 0 0 1px rgba(20, 14, 40, 0.8), 0 0 5px rgba(20, 14, 40, 0.6);
+  }
+  html body.dark-theme .pcx-page .pcx-bar-total { color: #ff9fb6; }
+  html body.dark-theme .pcx-page .pcx-bar-sub,
+  html body.dark-theme .pcx-page .pcx-bar-details { color: #ece8f8; }
+  html body.dark-theme .pcx-page .pcx-bar-chev { color: #ddd6f2; filter: drop-shadow(0 0 2px rgba(20, 14, 40, 0.7)); }
+}
 /* แถบสรุปราคาลอย (มือถือ): หลบลงเมื่อแถบปุ่มการ์ดอยู่ข้างหลัง (สคริปต์ใส่ .pv-away) */
 @media (max-width: 767px) {
-  html body .pcx-page .pcx-bar { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s, visibility 0s; }
+  html body .pcx-page .pcx-bar { transform: translateY(var(--bar-dy, 0px)); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s, visibility 0s; }
   html body .pcx-page .pcx-bar.pv-away {
-    transform: translateY(24px) scale(0.96);
+    transform: translateY(calc(var(--bar-dy, 0px) + 24px)) scale(0.96);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -10725,6 +10795,11 @@ try {
       <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"></feGaussianBlur>
       <feDisplacementMap in="blur" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
     </filter>
+    <filter id="lgRefractBar" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="lgMapBar" x="0" y="0" width="100" height="70" preserveAspectRatio="none" result="map"></feImage>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"></feGaussianBlur>
+      <feDisplacementMap in="blur" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
     <radialGradient id="lgIgBg" cx=".3" cy="1.07" r="1.3"><stop offset="0" stop-color="#fdf497"></stop><stop offset=".05" stop-color="#fdf497"></stop><stop offset=".45" stop-color="#fd5949"></stop><stop offset=".6" stop-color="#d6249f"></stop><stop offset=".9" stop-color="#285AEB"></stop></radialGradient>
     <linearGradient id="lgMailBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a6f2"></stop><stop offset="1" stop-color="#8ec5ee"></stop></linearGradient>
   </defs>
@@ -10952,7 +11027,7 @@ function loadPhotocardPreview() {
     if (document.getElementById('pvScript')) return;
     const script = document.createElement('script');
     script.id = 'pvScript';
-    script.src = 'assets/js/photocard-preview.js?v=24';
+    script.src = 'assets/js/photocard-preview.js?v=25';
     script.defer = true;
     document.head.appendChild(script);
 }
@@ -10968,6 +11043,7 @@ function showPage(pageId, options) {
     });
     clearMainNavActive();
     nextPage.classList.add('active');
+    if (window.cccBarsShow) window.cccBarsShow();
     updateProductNavState(pageId);
     closeProductMenuSmooth();
     const activeNav = document.getElementById('nav-' + pageId);
@@ -16972,6 +17048,118 @@ cccWithData(function (D) {
             el.textContent = (same ? '' : 'เริ่ม ') + min.toLocaleString('th-TH') + '฿';
         });
     });
+})();
+</script>
+<script>
+/* มือถือ: แถบบน + เมนูล่างหลบตอนปัดนิ้วขึ้น (จอเลื่อนลง) โผล่กลับตอนปัดลง แบบแอปทั่วไป
+   ไม่หลบ: อยู่บนสุดของหน้า · เปิดเมนู/ค้นหา/รายละเอียดสรุปราคาอยู่ · กำลังพิมพ์ (คีย์บอร์ดเลื่อนจอเอง) */
+(function () {
+    const mq = window.matchMedia('(max-width: 767px)');
+    let lastY = window.scrollY,
+        acc = 0,
+        hidden = false;
+    function set(h) {
+        if (h === hidden) return;
+        hidden = h;
+        document.body.classList.toggle('bars-hide', h);
+    }
+    const menuOpen = () =>
+        document.body.classList.contains('product-menu-open') ||
+        !!document.querySelector('.lg-sheet.is-open, header.search-open, .page-section.active .pcx-bar.open');
+    const typing = () => {
+        const a = document.activeElement;
+        return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'range';
+    };
+    window.addEventListener(
+        'scroll',
+        function () {
+            const y = window.scrollY,
+                d = y - lastY;
+            lastY = y;
+            if (!mq.matches || y < 60 || menuOpen()) {
+                acc = 0;
+                return set(false);
+            }
+            // เด้งเกินขอบบน/ล่าง (iOS) หรือคีย์บอร์ดเลื่อนจอ: ไม่นับ
+            if (y > document.documentElement.scrollHeight - window.innerHeight || typing()) return;
+            if (d > 0 !== acc > 0) acc = 0;
+            acc += d;
+            if (acc > 10) set(true);
+            else if (acc < -10) set(false);
+        },
+        { passive: true },
+    );
+    mq.addEventListener && mq.addEventListener('change', () => set(false));
+    // เปลี่ยนหน้า: แถบกลับมาก่อนเสมอ (หน้าใหม่เริ่มบนสุด)
+    window.cccBarsShow = function () {
+        acc = 0;
+        set(false);
+        glassScan();
+    };
+
+    // แถบสรุปราคา: แสงหักเหที่ขอบแบบเดียวกับเมนูล่าง (เฉพาะ Chromium) · แผนที่ตามขนาด/มุมโค้งของแถบ ตอนย่อ/ขยาย
+    const brands = navigator.userAgentData && navigator.userAgentData.brands;
+    const canRefract = !!brands && brands.some((b) => /Chromium/.test(b.brand));
+    const fe = document.getElementById('lgMapBar');
+    const maps = {};
+    let mapKey = '';
+    function mapUrl(W, H, R) {
+        const key = W + 'x' + H + 'r' + R;
+        if (maps[key]) return maps[key];
+        const cv = document.createElement('canvas');
+        cv.width = W;
+        cv.height = H;
+        const g = cv.getContext('2d');
+        const img = g.createImageData(W, H);
+        const edge = 18;
+        for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+                // ระยะถึงขอบสี่เหลี่ยมมุมโค้ง และทิศชี้ออกด้านนอก
+                const cx = Math.max(R, Math.min(W - R, x + 0.5));
+                const cy = Math.max(R, Math.min(H - R, y + 0.5));
+                const dx = x + 0.5 - cx;
+                const dy = y + 0.5 - cy;
+                const len = Math.hypot(dx, dy);
+                const d = len ? R - len : edge;
+                let m = d < edge ? 1 - Math.max(0, d) / edge : 0;
+                m = m * m;
+                const o = (y * W + x) * 4;
+                img.data[o] = len ? 128 - (dx / len) * m * 127 : 128;
+                img.data[o + 1] = len ? 128 - (dy / len) * m * 127 : 128;
+                img.data[o + 2] = 128;
+                img.data[o + 3] = 255;
+            }
+        }
+        g.putImageData(img, 0, 0);
+        return (maps[key] = cv.toDataURL());
+    }
+    function glassFit(bar) {
+        const W = Math.round(bar.offsetWidth),
+            H = Math.round(bar.offsetHeight);
+        if (!mq.matches || !W || !H) return;
+        const R = Math.min(parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0, H / 2);
+        const key = W + 'x' + H + 'r' + R;
+        if (key !== mapKey) {
+            mapKey = key;
+            fe.setAttribute('href', mapUrl(W, H, R));
+            fe.setAttribute('width', W);
+            fe.setAttribute('height', H);
+        }
+        bar.classList.add('is-refract');
+    }
+    const ro =
+        canRefract && fe && window.ResizeObserver
+            ? new ResizeObserver((es) => es.forEach((e) => glassFit(e.target)))
+            : null;
+    function glassScan() {
+        if (!ro) return;
+        document.querySelectorAll('.pcx-page .pcx-bar:not([data-glass])').forEach(function (bar) {
+            bar.dataset.glass = '';
+            ro.observe(bar);
+        });
+    }
+    glassScan();
+    window.addEventListener('load', glassScan);
 })();
 </script>
 </body></html>
