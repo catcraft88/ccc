@@ -8841,6 +8841,7 @@ html body .pcx-page .pv-stage::after {
   margin-top: 3px;
   aspect-ratio: 55/85;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 .pv-card.snap { transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .pv-face {
@@ -10950,7 +10951,7 @@ function loadPhotocardPreview() {
     if (document.getElementById('pvScript')) return;
     const script = document.createElement('script');
     script.id = 'pvScript';
-    script.src = 'assets/js/photocard-preview.js?v=15';
+    script.src = 'assets/js/photocard-preview.js?v=16';
     script.defer = true;
     document.head.appendChild(script);
 }
