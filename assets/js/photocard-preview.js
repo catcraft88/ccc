@@ -1790,8 +1790,9 @@
     const floatBar = () => {
         const b = Q('#photocard .pcx-bar');
         if (!b) return null;
-        const cs = getComputedStyle(b);
-        return cs.position === 'fixed' ? { b, top: innerHeight - parseFloat(cs.bottom) - b.offsetHeight, nav: parseFloat(cs.bottom) } : { b };
+        const cs = getComputedStyle(b),
+            dy = parseFloat(cs.getPropertyValue('--bar-dy')) || 0; // เมนูล่างหลบอยู่ = แถบลงไปแทนที่
+        return cs.position === 'fixed' ? { b, top: innerHeight - parseFloat(cs.bottom) + dy - b.offsetHeight, nav: parseFloat(cs.bottom) - dy } : { b };
     };
     let avoidQ = 0;
     function barAvoid() {
